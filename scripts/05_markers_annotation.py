@@ -8,20 +8,12 @@ from common import DIRS, ensure_dirs, load_params
 
 
 PBMC_MARKERS = {
-    "IL7R": "CD4 T cells",
-    "CD3D": "T cells",
-    "CD3E": "T cells",
-    "NKG7": "NK cells",
-    "GNLY": "NK cells",
-    "MS4A1": "B cells",
-    "CD79A": "B cells",
-    "LYZ": "monocytes",
-    "S100A8": "monocytes",
-    "FCGR3A": "FCGR3A monocytes",
-    "MS4A7": "FCGR3A monocytes",
-    "FCER1A": "dendritic cells",
-    "CST3": "dendritic cells",
-    "PPBP": "megakaryocytes",
+    "T": {"CD3D", "CD3E", "TRAC", "CD3G", "TRBC1", "TRBC2"},
+    "NK-like": {"KLRD1", "GNLY", "KLRF1", "NCR1"},
+    "B": {"MS4A1", "CD79A", "CD79B", "BANK1"},
+    "Myeloid": {"LYZ", "S100A8", "S100A9", "LST1", "MS4A7", "FCN1"},
+    "DC-like": {"FCER1A", "CD1C", "CLEC10A"},
+    "Platelet-like": {"PF4", "PPBP", "GP9", "ITGA2B"},
 }
 
 
@@ -49,13 +41,11 @@ def export_rank_genes(adata, groupby: str, n_genes: int) -> pd.DataFrame:
 def infer_simple_labels(markers: pd.DataFrame) -> dict[str, str]:
     labels = {}
     for cluster, table in markers.groupby("cluster"):
-        top = table.head(30)
-        votes = {}
-        for gene in top["gene"]:
-            label = PBMC_MARKERS.get(gene)
-            if label:
-                votes[label] = votes.get(label, 0) + 1
-        labels[cluster] = max(votes, key=votes.get) if votes else f"cluster {cluster}"
+        top = set(table[table.logfoldchange > 0].head(30).gene)
+        hits = {k: sorted(top & panel) for k, panel in PBMC_MARKERS.items()}
+        candidates = [k for k, genes in hits.items() if len(genes) >= 2]
+        label = candidates[0] if len(candidates) == 1 else "Review"
+        labels[cluster] = label
     return labels
 
 
@@ -71,12 +61,20 @@ def main() -> None:
     markers.to_csv(DIRS["tables_markers"] / f"markers_{groupby}.tsv", sep="\t", index=False)
 
     labels = infer_simple_labels(markers)
+    if params["dataset"]["source"] != "scanpy_pbmc3k":
+        labels = dict.fromkeys(labels, "Review")
     adata.obs["cell_type_guess"] = adata.obs[groupby].map(labels).astype("category")
     pd.Series(labels, name="cell_type_guess").to_csv(
         DIRS["tables_markers"] / "cluster_cell_type_guess.tsv",
         sep="\t",
         header=True,
     )
+
+    panel = sorted((set.union(*PBMC_MARKERS.values()) | {"NKG7", "GZMB", "CCL5"}) & set(adata.var_names))
+    if panel:
+        sc.pl.dotplot(adata, panel, groupby=groupby, show=False)
+        plt.savefig(DIRS["fig_umap"] / "marker_check.png", dpi=160, bbox_inches="tight")
+        plt.close("all")
 
     sc.pl.umap(adata, color=["cell_type_guess"], legend_loc="on data", show=False)
     plt.savefig(DIRS["fig_umap"] / "umap_cell_type_guess.png", dpi=180, bbox_inches="tight")

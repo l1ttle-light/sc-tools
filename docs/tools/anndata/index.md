@@ -22,19 +22,19 @@ AnnData 是 Python/scverse 生态里的核心数据容器。Scanpy、scvi-tools�
 ## 推荐阅读顺序
 
 <div class="path-grid">
-  <a href="/tools/anndata/object-structure-io">
+  <a :href="$docPath('/tools/anndata/object-structure-io.html')">
     <strong>对象结构与读写</strong>
     <span>理解 X、obs、var、layers、raw、obsm、varm、obsp 和 uns，并学会保存 h5ad。</span>
   </a>
-  <a href="/tools/scanpy/">
+  <a :href="$docPath('/tools/scanpy/')">
     <strong>Scanpy 教程</strong>
     <span>把 AnnData 放入真实分析流程，看每一步结果写入哪些字段。</span>
   </a>
-  <a href="/tools/scvi-tools/">
+  <a :href="$docPath('/tools/scvi-tools/')">
     <strong>scvi-tools 教程</strong>
     <span>理解 scvi-tools 为什么要求保留原始计数和批次/协变量元数据。</span>
   </a>
-  <a href="/practice/raw-matrix-to-report">
+  <a :href="$docPath('/practice/raw-matrix-to-report.html')">
     <strong>实战模板</strong>
     <span>查看本地流程如何在 layers、obs、obsm 和 uns 之间保存结果。</span>
   </a>

@@ -4,7 +4,13 @@ channels:
   - bioconda
 dependencies:
   - python=3.11
-  - scanpy>=1.10
+  - scanpy=1.11.2
+  - r-base>=4.4
+  - bioconductor-scdblfinder
+  - bioconductor-dropletutils
+  - bioconductor-edger
+  - r-xgboost
+  - bioconductor-singlecellexperiment
   - anndata
   - pandas
   - numpy

@@ -1,0 +1,579 @@
+[
+  {
+    "name": "T 细胞",
+    "group": "免疫细胞",
+    "desc": "适应性免疫核心细胞，负责细胞毒性、辅助、调节和记忆反应。",
+    "genes": [
+      "CD3D",
+      "CD3E",
+      "CD2",
+      "TRAC",
+      "LCK"
+    ],
+    "check": "对照 NK 群体的受体谱；CD2 并非 T 细胞专有。",
+    "slug": "t",
+    "related": "nk",
+    "family": "淋巴系"
+  },
+  {
+    "name": "CD4 T 细胞",
+    "group": "免疫细胞",
+    "desc": "辅助性 T 细胞，调控 B 细胞、髓系细胞和细胞毒反应。",
+    "genes": [
+      "CD3D",
+      "CD4",
+      "IL7R",
+      "CCR7",
+      "LTB"
+    ],
+    "check": "IL7R 与 CCR7 也可见于初始 CD8 T 细胞，应同时核对 CD4 与 CD8B。",
+    "slug": "cd4-t",
+    "related": "treg",
+    "family": "淋巴系"
+  },
+  {
+    "name": "CD8 T 细胞",
+    "group": "免疫细胞",
+    "desc": "包括初始、记忆和效应等状态，部分具有细胞毒性。",
+    "genes": [
+      "CD3D",
+      "CD8A",
+      "CD8B",
+      "GZMK",
+      "CCL5"
+    ],
+    "check": "先确认 T 谱系；CD8A 也可能见于 NK 细胞，不能仅据此推定杀伤功能。",
+    "slug": "cd8-t",
+    "related": "nk",
+    "family": "淋巴系"
+  },
+  {
+    "name": "细胞毒性 T / NK 样 T 细胞",
+    "group": "免疫细胞",
+    "desc": "表达细胞毒分子，参与杀伤反应。",
+    "genes": [
+      "NKG7",
+      "GNLY",
+      "GZMB",
+      "PRF1",
+      "CTSW"
+    ],
+    "check": "与 NK 细胞共享细胞毒性程序，需检查 TRAC 和 CD3 复合物。",
+    "slug": "cytotoxic-t",
+    "related": "nk",
+    "family": "淋巴系"
+  },
+  {
+    "name": "调节性 T 细胞（Treg）",
+    "group": "免疫细胞",
+    "desc": "免疫抑制和耐受维持。",
+    "genes": [
+      "FOXP3",
+      "IL2RA",
+      "CTLA4",
+      "TIGIT",
+      "IKZF2"
+    ],
+    "check": "排除近期活化的常规 T 细胞，不以 IL2RA 单独命名。",
+    "slug": "treg",
+    "related": "cd4-t",
+    "family": "淋巴系"
+  },
+  {
+    "name": "耗竭样 T 细胞",
+    "group": "免疫细胞",
+    "desc": "慢性抗原刺激下的功能受限状态，常见于肿瘤和慢性感染。",
+    "genes": [
+      "PDCD1",
+      "LAG3",
+      "HAVCR2",
+      "TIGIT",
+      "TOX",
+      "CXCL13"
+    ],
+    "check": "先区分近期活化和持续刺激，再结合多个抑制受体与克隆型。",
+    "slug": "exhausted-t",
+    "related": "cytotoxic-t",
+    "family": "淋巴系"
+  },
+  {
+    "name": "自然杀伤细胞（NK）",
+    "group": "免疫细胞",
+    "desc": "先天样淋巴细胞，识别应激或低 MHC 细胞并执行杀伤。",
+    "genes": [
+      "NKG7",
+      "GNLY",
+      "KLRD1",
+      "FCGR3A",
+      "PRF1"
+    ],
+    "check": "与细胞毒性 T 细胞对照；一个细胞未检出 CD3D 并不足以排除 T 谱系。",
+    "slug": "nk",
+    "related": "cytotoxic-t",
+    "family": "淋巴系"
+  },
+  {
+    "name": "B 细胞",
+    "group": "免疫细胞",
+    "desc": "抗体产生前体、抗原提呈和体液免疫。",
+    "genes": [
+      "MS4A1",
+      "CD79A",
+      "CD79B",
+      "BANK1",
+      "CD74"
+    ],
+    "check": "浆细胞可下调 MS4A1，需结合分泌程序。",
+    "slug": "b",
+    "related": "plasma",
+    "family": "淋巴系"
+  },
+  {
+    "name": "浆细胞",
+    "group": "免疫细胞",
+    "desc": "分泌抗体的终末分化 B 细胞。",
+    "genes": [
+      "MZB1",
+      "XBP1",
+      "SDC1",
+      "JCHAIN",
+      "IGKC",
+      "IGHG1"
+    ],
+    "check": "游离免疫球蛋白转录本可能污染其他群，检查分泌装置相关基因。",
+    "slug": "plasma",
+    "related": "b",
+    "family": "淋巴系"
+  },
+  {
+    "name": "单核细胞",
+    "group": "免疫细胞",
+    "desc": "循环髓系细胞，可迁入组织并参与炎症或分化为巨噬细胞。",
+    "genes": [
+      "LYZ",
+      "S100A8",
+      "S100A9",
+      "FCN1",
+      "LST1"
+    ],
+    "check": "与中性粒细胞共享 S100A8/A9，结合 FCN1 和粒细胞标志。",
+    "slug": "monocyte",
+    "related": "macrophage",
+    "family": "髓系"
+  },
+  {
+    "name": "巨噬细胞",
+    "group": "免疫细胞",
+    "desc": "组织驻留或募集的吞噬细胞，参与清除、修复、抗原提呈和炎症调控。",
+    "genes": [
+      "C1QA",
+      "C1QB",
+      "C1QC",
+      "APOE",
+      "CD68",
+      "MARCO"
+    ],
+    "check": "与单核细胞呈连续变化，结合组织和吞噬、脂质相关程序。",
+    "slug": "macrophage",
+    "related": "monocyte",
+    "family": "髓系"
+  },
+  {
+    "name": "树突细胞",
+    "group": "免疫细胞",
+    "desc": "抗原提呈和 T 细胞启动。",
+    "genes": [
+      "FCER1A",
+      "CLEC10A",
+      "CD1C",
+      "CST3",
+      "LILRA4",
+      "IRF8"
+    ],
+    "check": "CD1C 和 LILRA4 分别提示不同亚型，不要求全部标志共表达。",
+    "slug": "dendritic",
+    "related": "monocyte",
+    "family": "抗原提呈细胞"
+  },
+  {
+    "name": "中性粒细胞",
+    "group": "免疫细胞",
+    "desc": "急性炎症和抗菌反应中的粒细胞。",
+    "genes": [
+      "S100A8",
+      "S100A9",
+      "FCGR3B",
+      "CSF3R",
+      "CXCR2"
+    ],
+    "check": "结合 FCGR3B 与 CSF3R；注意样本分离对粒细胞捕获的影响。",
+    "slug": "neutrophil",
+    "related": "monocyte",
+    "family": "髓系"
+  },
+  {
+    "name": "肥大细胞",
+    "group": "免疫细胞",
+    "desc": "过敏、屏障免疫和组织炎症。",
+    "genes": [
+      "TPSAB1",
+      "TPSB2",
+      "CPA3",
+      "KIT",
+      "MS4A2"
+    ],
+    "check": "与嗜碱性粒细胞比较 KIT 和颗粒相关基因。",
+    "slug": "mast",
+    "related": "neutrophil",
+    "family": "髓系"
+  },
+  {
+    "name": "上皮细胞",
+    "group": "上皮、内皮和基质细胞",
+    "desc": "覆盖组织表面或腺体结构，承担屏障、分泌和吸收功能。",
+    "genes": [
+      "EPCAM",
+      "KRT8",
+      "KRT18",
+      "KRT19",
+      "CDH1"
+    ],
+    "check": "角蛋白不能区分正常与恶性上皮，需独立证据。",
+    "slug": "epithelial",
+    "related": "basal",
+    "family": "上皮"
+  },
+  {
+    "name": "基底细胞",
+    "group": "上皮、内皮和基质细胞",
+    "desc": "上皮干/祖细胞样群体，参与组织更新。",
+    "genes": [
+      "KRT5",
+      "KRT14",
+      "TP63",
+      "KRT15"
+    ],
+    "check": "鳞状上皮也可表达 KRT5，结合组织位置。",
+    "slug": "basal",
+    "related": "epithelial",
+    "family": "上皮"
+  },
+  {
+    "name": "纤毛上皮细胞",
+    "group": "上皮、内皮和基质细胞",
+    "desc": "纤毛运动和黏液清除，常见于呼吸道和生殖道。",
+    "genes": [
+      "FOXJ1",
+      "PIFO",
+      "TPPP3",
+      "CAPS",
+      "DNAH5"
+    ],
+    "check": "检查多种轴丝结构基因是否共同富集。",
+    "slug": "ciliated",
+    "related": "secretory",
+    "family": "上皮"
+  },
+  {
+    "name": "分泌细胞 / 杯状细胞",
+    "group": "上皮、内皮和基质细胞",
+    "desc": "分泌黏液或屏障相关蛋白。",
+    "genes": [
+      "MUC5AC",
+      "MUC5B",
+      "TFF3",
+      "AGR2",
+      "SPDEF"
+    ],
+    "check": "分泌程序具有器官特异性，优先对照同一组织的上皮。",
+    "slug": "secretory",
+    "related": "ciliated",
+    "family": "上皮"
+  },
+  {
+    "name": "内皮细胞",
+    "group": "上皮、内皮和基质细胞",
+    "desc": "血管内皮，参与屏障、血管生成、凝血和免疫细胞迁移。",
+    "genes": [
+      "PECAM1",
+      "VWF",
+      "KDR",
+      "EMCN",
+      "CDH5"
+    ],
+    "check": "与血小板共享部分黏附分子，联合检查 CDH5、KDR。",
+    "slug": "endothelial",
+    "related": "lymphatic",
+    "family": "血管内皮"
+  },
+  {
+    "name": "淋巴管内皮细胞",
+    "group": "上皮、内皮和基质细胞",
+    "desc": "淋巴管内皮，参与组织液回流和免疫细胞运输。",
+    "genes": [
+      "PROX1",
+      "LYVE1",
+      "PDPN",
+      "FLT4",
+      "CCL21"
+    ],
+    "check": "LYVE1 也可出现在巨噬细胞，需内皮谱系支持。",
+    "slug": "lymphatic",
+    "related": "endothelial",
+    "family": "淋巴管内皮"
+  },
+  {
+    "name": "成纤维细胞",
+    "group": "上皮、内皮和基质细胞",
+    "desc": "产生细胞外基质、参与修复、纤维化和微环境塑形。",
+    "genes": [
+      "COL1A1",
+      "COL1A2",
+      "DCN",
+      "LUM",
+      "COL3A1"
+    ],
+    "check": "与周细胞比较基质合成和血管壁相关程序。",
+    "slug": "fibroblast",
+    "related": "myofibroblast",
+    "family": "间质"
+  },
+  {
+    "name": "肌成纤维细胞",
+    "group": "上皮、内皮和基质细胞",
+    "desc": "收缩性和细胞外基质重塑更强的成纤维细胞状态。",
+    "genes": [
+      "ACTA2",
+      "TAGLN",
+      "MYL9",
+      "COL1A1",
+      "POSTN"
+    ],
+    "check": "ACTA2 也可见于平滑肌，核对胶原合成与收缩程序。",
+    "slug": "myofibroblast",
+    "related": "smooth-muscle",
+    "family": "间质"
+  },
+  {
+    "name": "周细胞",
+    "group": "上皮、内皮和基质细胞",
+    "desc": "包绕微血管，调节血管稳定性和屏障功能。",
+    "genes": [
+      "RGS5",
+      "PDGFRB",
+      "CSPG4",
+      "MCAM",
+      "NOTCH3"
+    ],
+    "check": "与平滑肌比较 RGS5、CSPG4 与 MYH11 的相对分布。",
+    "slug": "pericyte",
+    "related": "smooth-muscle",
+    "family": "血管壁"
+  },
+  {
+    "name": "平滑肌细胞",
+    "group": "上皮、内皮和基质细胞",
+    "desc": "血管或器官壁平滑肌收缩。",
+    "genes": [
+      "ACTA2",
+      "MYH11",
+      "TAGLN",
+      "CNN1",
+      "TPM2"
+    ],
+    "check": "TAGLN 也可见于肌成纤维细胞，应结合成熟收缩标志。",
+    "slug": "smooth-muscle",
+    "related": "pericyte",
+    "family": "血管壁"
+  },
+  {
+    "name": "神经元",
+    "group": "神经系统相关细胞",
+    "desc": "神经信号传递。",
+    "genes": [
+      "SNAP25",
+      "RBFOX3",
+      "SYT1",
+      "TUBB3",
+      "MAP2"
+    ],
+    "check": "确认神经元谱系后再看递质类型；脑区会影响标志组合。",
+    "slug": "neuron",
+    "related": "excitatory",
+    "family": "神经元"
+  },
+  {
+    "name": "兴奋性神经元",
+    "group": "神经系统相关细胞",
+    "desc": "谷氨酸能兴奋性神经元。",
+    "genes": [
+      "SLC17A7",
+      "SLC17A6",
+      "CAMK2A",
+      "SATB2"
+    ],
+    "check": "SATB2 不是所有脑区的通用标志。",
+    "slug": "excitatory",
+    "related": "inhibitory",
+    "family": "神经元"
+  },
+  {
+    "name": "抑制性神经元",
+    "group": "神经系统相关细胞",
+    "desc": "GABA 能抑制性神经元。",
+    "genes": [
+      "GAD1",
+      "GAD2",
+      "SLC6A1",
+      "DLX1",
+      "DLX2"
+    ],
+    "check": "对照谷氨酸能程序及脑区特异图谱。",
+    "slug": "inhibitory",
+    "related": "excitatory",
+    "family": "神经元"
+  },
+  {
+    "name": "星形胶质细胞",
+    "group": "神经系统相关细胞",
+    "desc": "支持神经元、调节代谢和突触环境。",
+    "genes": [
+      "GFAP",
+      "AQP4",
+      "ALDH1L1",
+      "SLC1A3"
+    ],
+    "check": "GFAP 对反应性状态敏感，联合 AQP4、SLC1A3。",
+    "slug": "astrocyte",
+    "related": "oligodendrocyte",
+    "family": "胶质"
+  },
+  {
+    "name": "少突胶质细胞",
+    "group": "神经系统相关细胞",
+    "desc": "形成中枢神经系统髓鞘。",
+    "genes": [
+      "MBP",
+      "MOG",
+      "PLP1",
+      "MAG",
+      "MOBP"
+    ],
+    "check": "髓鞘相关转录本也可能是环境背景。",
+    "slug": "oligodendrocyte",
+    "related": "astrocyte",
+    "family": "胶质"
+  },
+  {
+    "name": "小胶质细胞",
+    "group": "神经系统相关细胞",
+    "desc": "中枢神经系统驻留免疫细胞。",
+    "genes": [
+      "P2RY12",
+      "CX3CR1",
+      "TMEM119",
+      "AIF1",
+      "C1QA"
+    ],
+    "check": "与浸润髓系细胞对照；活化时稳态标志可能降低。",
+    "slug": "microglia",
+    "related": "macrophage",
+    "family": "中枢驻留髓系"
+  },
+  {
+    "name": "红系细胞",
+    "group": "血液和其他常见细胞",
+    "desc": "负责血红蛋白表达和氧运输。",
+    "genes": [
+      "HBB",
+      "HBA1",
+      "HBA2",
+      "ALAS2",
+      "GYPA"
+    ],
+    "check": "血红蛋白信号可能来自游离 RNA，核对 GYPA 等非珠蛋白标志。",
+    "slug": "erythroid",
+    "related": "platelet",
+    "family": "红系"
+  },
+  {
+    "name": "巨核细胞 / 血小板",
+    "group": "血液和其他常见细胞",
+    "desc": "血小板生成和凝血相关。",
+    "genes": [
+      "PPBP",
+      "PF4",
+      "GP9",
+      "ITGA2B",
+      "NRGN"
+    ],
+    "check": "考虑血小板黏附造成的混合信号，不能仅凭 PPBP 判定巨核细胞。",
+    "slug": "platelet",
+    "related": "erythroid",
+    "family": "巨核系"
+  },
+  {
+    "name": "造血干/祖细胞",
+    "group": "血液和其他常见细胞",
+    "desc": "具备多谱系分化潜能。",
+    "genes": [
+      "CD34",
+      "SPINK2",
+      "PROM1",
+      "AVP",
+      "GATA2"
+    ],
+    "check": "CD34 也可见于内皮细胞，联查血液谱系与内皮程序。",
+    "slug": "progenitor",
+    "related": "endothelial",
+    "family": "造血祖细胞"
+  },
+  {
+    "name": "脂肪细胞",
+    "group": "血液和其他常见细胞",
+    "desc": "脂质储存和内分泌调节。",
+    "genes": [
+      "ADIPOQ",
+      "FABP4",
+      "PLIN1",
+      "LPL",
+      "LEP"
+    ],
+    "check": "FABP4 不是脂肪细胞专属，结合 ADIPOQ 和脂质储存程序。",
+    "slug": "adipocyte",
+    "related": "fibroblast",
+    "family": "脂肪组织"
+  },
+  {
+    "name": "肝细胞",
+    "group": "血液和其他常见细胞",
+    "desc": "肝脏代谢、解毒和血浆蛋白合成。",
+    "genes": [
+      "ALB",
+      "APOA1",
+      "TTR",
+      "CYP3A4",
+      "FGB"
+    ],
+    "check": "ALB 可能来自环境背景，检查多种肝脏代谢相关基因。",
+    "slug": "hepatocyte",
+    "related": "epithelial",
+    "family": "肝实质"
+  },
+  {
+    "name": "增殖中细胞",
+    "group": "血液和其他常见细胞",
+    "desc": "细胞周期活跃状态，不一定是独立细胞类型。",
+    "genes": [
+      "MKI67",
+      "TOP2A",
+      "STMN1",
+      "PCNA",
+      "CENPF"
+    ],
+    "check": "增殖是跨谱系状态；需保留原有细胞类型标签。",
+    "slug": "cycling",
+    "related": "progenitor",
+    "family": "跨谱系状态"
+  }
+]

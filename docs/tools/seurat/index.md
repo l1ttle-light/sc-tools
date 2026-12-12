@@ -5,19 +5,19 @@ Seurat 是 R 生态中最常用的单细胞分析框架之一。官方教程以 
 如果 Scanpy 是 Python/scverse 主线，Seurat 就是 R 生态主线。许多公开数据、论文补充代码和湿实验团队仍大量使用 Seurat。因此学习 Seurat 的价值不仅在于会跑 R 代码，也在于能读懂他人的分析对象和中间结果。
 
 <div class="path-grid">
-  <a href="/tools/seurat/pbmc-workflow">
+  <a :href="$docPath('/tools/seurat/pbmc-workflow.html')">
     <strong>PBMC 标准流程</strong>
     <span>参考官方 PBMC 教程，整理 CreateSeuratObject、QC、NormalizeData、PCA、UMAP、细胞群和标志基因。</span>
   </a>
-  <a href="/tools/scanpy/">
+  <a :href="$docPath('/tools/scanpy/')">
     <strong>与 Scanpy 对照</strong>
     <span>把 Seurat 对象和 AnnData 对照起来，理解元数据、降维结果、assay 和 layer。</span>
   </a>
-  <a href="/tools/common-tools/">
+  <a :href="$docPath('/tools/common-tools/')">
     <strong>后续工具</strong>
     <span>细胞注释、空间组学、CNV 推断和通路活性分析可以接在 Seurat 或 Scanpy 后面。</span>
   </a>
-  <a href="/references/">
+  <a :href="$docPath('/references/')">
     <strong>参考资料</strong>
     <span>查看 Seurat 官方教程和单细胞最佳实践资料。</span>
   </a>

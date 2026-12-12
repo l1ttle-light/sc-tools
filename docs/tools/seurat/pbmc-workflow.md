@@ -96,7 +96,18 @@ cluster.markers <- FindAllMarkers(
 
 ## 自检问题
 
-1. `nFeature_RNA`、`nCount_RNA` 和 `percent.mt` 分别对应什么 QC 含义？
-2. `FindVariableFeatures()` 会影响后续哪些步骤？
-3. `resolution` 变大时细胞群数量会如何变化？
-4. Seurat 对象和 AnnData 互转时最容易丢哪些信息？
+::: details 1. `nFeature_RNA`、`nCount_RNA` 和 `percent.mt` 分别对应什么 QC 含义？
+依次为检测到的特征数、总计数、线粒体计数占比。
+:::
+
+::: details 2. `FindVariableFeatures()` 会影响后续哪些步骤？
+改变进入主成分分析的特征，间接影响近邻图与分区。
+:::
+
+::: details 3. `resolution` 变大时细胞群数量会如何变化？
+通常会得到更细的社区，但数量不保证严格单调。
+:::
+
+::: details 4. Seurat 对象和 AnnData 互转时最容易丢哪些信息？
+检查矩阵方向、基因编号、计数层、细胞元数据及降维坐标是否对齐。
+:::

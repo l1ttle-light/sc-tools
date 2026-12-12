@@ -46,9 +46,12 @@ adata.write_h5ad("data/processed/sample_01_raw_counts.h5ad")
 adata = sc.read_h5ad("data/processed/sample_01_raw_counts.h5ad")
 ```
 
-## 切片与 copy
+## 切片与复制
+
+下面使用[实战 P1](/practice/raw-matrix-to-report) 已计算质控指标与高变基因的对象，不能直接接在上方的读取步骤之后。
 
 ```python
+adata = sc.read_h5ad("data/processed/processed_scanpy.h5ad")
 filtered = adata[adata.obs["pct_counts_mt"] < 10, adata.var["highly_variable"]].copy()
 ```
 
@@ -73,7 +76,18 @@ Python 与 R 生态互转常用 `.h5ad`、`.h5seurat`、`.h5` 或 loom 等格式
 
 ## 自检问题
 
-1. `adata.obs` 和 `adata.var` 分别对应矩阵的哪个维度？
-2. 为什么 scvi-tools 这类模型通常需要原始计数？
-3. `obsm["X_umap"]` 和 `uns["rank_genes_groups"]` 分别是什么类型的结果？
-4. 什么时候该用 `.copy()`？
+::: details 1. `adata.obs` 和 `adata.var` 分别对应矩阵的哪个维度？
+分别是细胞和基因，均与主矩阵相应轴对齐。
+:::
+
+::: details 2. 为什么 scvi-tools 这类模型通常需要原始计数？
+模型的计数分布是为未经过对数转换的观测设计的。
+:::
+
+::: details 3. `obsm["X_umap"]` 和 `uns["rank_genes_groups"]` 分别是什么类型的结果？
+前者通常为细胞坐标数组，后者是含排名和统计量的结构化结果。
+:::
+
+::: details 4. 什么时候该用 `.copy()`？
+准备独立修改切片时显式复制，避免误解视图与原对象的关系。
+:::

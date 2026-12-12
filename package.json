@@ -4,8 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "predev": "node scripts/package-examples.mjs",
+    "prebuild": "node scripts/package-examples.mjs",
     "dev": "vitepress dev docs --host 127.0.0.1",
     "build": "vitepress build docs",
+    "postbuild": "node scripts/check-site.mjs",
     "preview": "vitepress preview docs --host 127.0.0.1"
   },
   "keywords": [],

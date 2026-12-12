@@ -11,13 +11,14 @@ def main() -> None:
     params = load_params()
     adata = sc.read_h5ad(DIRS["data_interim"] / "03_normalized_hvg.h5ad")
 
-    sc.tl.pca(
-        adata,
+    adata.obsm["X_pca"] = sc.pp.pca(
+        adata.obsm.pop("scaled_hvg"),
         n_comps=params["pca"]["n_comps"],
         random_state=params["pca"]["random_state"],
     )
     sc.pp.neighbors(
         adata,
+        use_rep="X_pca",
         n_neighbors=params["neighbors"]["n_neighbors"],
         n_pcs=params["neighbors"]["n_pcs"],
         random_state=params["neighbors"]["random_state"],
@@ -39,7 +40,7 @@ def main() -> None:
     plt.close("all")
 
     adata.write_h5ad(DIRS["data_interim"] / "04_clustered.h5ad")
-    adata.write_h5ad(DIRS["data_processed"] / "processed_scanpy.h5ad")
+
     print(adata)
 
 

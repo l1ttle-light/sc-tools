@@ -5,19 +5,19 @@ inferCNV 是常用于从单细胞 RNA-seq 表达矩阵中推断大尺度拷贝�
 它的核心用途不是精确替代 DNA 层面的 CNV 检测，而是帮助区分恶性细胞和非恶性参考细胞，或观察肿瘤亚克隆结构。结论应尽量与 WGS/WES、拷贝数实验或肿瘤标志基因互相验证。
 
 <div class="path-grid">
-  <a href="/tools/infercnv/cnv-workflow">
+  <a :href="$docPath('/tools/infercnv/cnv-workflow.html')">
     <strong>CNV 推断流程</strong>
     <span>准备计数矩阵、细胞注释、基因排序文件和参考细胞群，并运行 inferCNV。</span>
   </a>
-  <a href="/biology/central-dogma-omics">
+  <a :href="$docPath('/biology/central-dogma-omics.html')">
     <strong>基因组与转录组关系</strong>
     <span>理解表达推断 CNV 的假设和局限。</span>
   </a>
-  <a href="/tools/common-tools/">
+  <a :href="$docPath('/tools/common-tools/')">
     <strong>同类工具</strong>
     <span>CopyKAT, HoneyBADGER, CONICSmat 等也常用于肿瘤 CNV 推断。</span>
   </a>
-  <a href="/references/">
+  <a :href="$docPath('/references/')">
     <strong>参考资料</strong>
     <span>查看 inferCNV 官方文档和肿瘤单细胞分析实践资料。</span>
   </a>

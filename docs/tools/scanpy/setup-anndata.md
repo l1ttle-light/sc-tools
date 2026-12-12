@@ -9,7 +9,7 @@ Scanpy 的第一关不是聚类，而是理解数据被放在哪里。只要 Ann
 ```bash
 conda create -n scverse python=3.11
 conda activate scverse
-pip install scanpy
+pip install "scanpy[leiden]==1.11.2" scikit-image
 ```
 
 ## 读取 10x 数据
@@ -63,7 +63,18 @@ adata.var_names_make_unique()
 
 ## 自检问题
 
-1. 为什么读取基因符号后还要让 var names 唯一？
-2. `adata.obs` 和 `adata.var` 分别代表什么维度？
-3. 什么情况下应该把原始计数放到 `layers["counts"]`？
-4. 为什么真实项目里需要记录 Scanpy 和 AnnData 版本？
+::: details 1. 为什么读取基因符号后还要让 var names 唯一？
+重复的基因符号会造成索引歧义，唯一化后仍应保留原始基因编号。
+:::
+
+::: details 2. `adata.obs` 和 `adata.var` 分别代表什么维度？
+obs 按细胞排列，var 按基因排列。
+:::
+
+::: details 3. 什么情况下应该把原始计数放到 `layers["counts"]`？
+归一化前保留，便于计数模型、样本汇总和后续复核。
+:::
+
+::: details 4. 为什么真实项目里需要记录 Scanpy 和 AnnData 版本？
+版本可能改变参数默认值、对象结构或计算后端。
+:::

@@ -43,13 +43,13 @@
   <text class="label" x="644" y="222">3. 多样性惩罚</text>
   <text class="code" x="644" y="252">O: 观察到的组成</text>
   <text class="code" x="644" y="276">E: 期望组成</text>
-  <text class="small" x="644" y="300">鼓励每个细胞群混合批次。</text>
+  <text class="small" x="644" y="300">鼓励群内批次混合</text>
 
   <rect class="node" x="374" y="370" width="196" height="128" rx="12"/>
   <text class="label" x="398" y="408">4. 岭回归校正</text>
-  <text class="small" x="398" y="438">估计每个细胞群的批次效应。</text>
-  <text class="code" x="398" y="464">moe_correct_ridge_cpp()</text>
-  <text class="small" x="398" y="488">保留截距，只移除协变量效应。</text>
+  <text class="small" x="398" y="438">逐群估计批次效应</text>
+  <text class="code" x="398" y="464">拟合批次回归系数</text>
+  <text class="small" x="398" y="488">保留群中心截距</text>
 
   <rect class="accent" x="620" y="370" width="196" height="128" rx="12"/>
   <text class="label" x="644" y="408">5. 细胞级校正量</text>

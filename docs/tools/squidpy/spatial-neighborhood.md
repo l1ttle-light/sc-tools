@@ -8,8 +8,10 @@ Squidpy 的基本工作流是：读取空间 AnnData，确认坐标字段，构�
 import scanpy as sc
 import squidpy as sq
 
-adata = sq.datasets.visium_hne_adata()
+adata = sq.datasets.visium_hne_adata_crop()
 ```
+
+这里使用小鼠脑组织切片的子区域，基因符号区分大小写，`cluster` 是已提供的点位注释。参见 [P5 的实测对照](/practice/spatial)。
 
 真实项目中，10x Visium 数据通常可以通过 Scanpy/Squidpy 读入，并把空间坐标存入 `adata.obsm["spatial"]`。
 
@@ -39,7 +41,7 @@ sq.pl.nhood_enrichment(adata, cluster_key="cluster")
 sq.gr.spatial_autocorr(
     adata,
     mode="moran",
-    genes=["CXCL13", "MS4A1", "CD3D"],
+    genes=["Mbp", "Snap25", "Gad1"],
 )
 ```
 
@@ -54,7 +56,7 @@ Moran's I 可用于判断基因表达是否有空间聚集模式。实践中应�
 
 <div class="check-grid">
   <article>
-    <strong>空间图</strong>
+    <strong>空间邻接矩阵</strong>
     <span>通常保存在 obsp/uns 中，用于后续邻域和空间统计。</span>
   </article>
   <article>
@@ -73,7 +75,18 @@ Moran's I 可用于判断基因表达是否有空间聚集模式。实践中应�
 
 ## 自检问题
 
-1. `adata.obsm["spatial"]` 里的坐标代表点位还是单细胞？
-2. 空间图的邻居定义是否适合你的平台？
-3. 邻域富集能否单独证明细胞间通讯？
-4. 空间自相关高的基因是否可能由组织区域组成驱动？
+::: details 1. `adata.obsm["spatial"]` 里的坐标代表点位还是单细胞？
+由平台和分割决定，传统 Visium 通常是点位，成像分割数据可为细胞中心。
+:::
+
+::: details 2. 空间图的邻居定义是否适合你的平台？
+网格用阵列拓扑，自由坐标检查单位、密度与半径；不同切片分开建图。
+:::
+
+::: details 3. 邻域富集能否单独证明细胞间通讯？
+不能。邻近可能来自共享组织区域，尚缺分子和功能证据。
+:::
+
+::: details 4. 空间自相关高的基因是否可能由组织区域组成驱动？
+可以。某类细胞区域性富集可使其标志呈现空间相关。
+:::

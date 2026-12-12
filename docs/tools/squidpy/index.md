@@ -5,19 +5,19 @@ Squidpy 是 scverse 生态中的空间组学分析工具，常用于空间转录
 空间分析的关键不是把 UMAP 换成组织图片，而是把“细胞状态在哪里”和“哪些细胞彼此相邻”纳入解释。
 
 <div class="path-grid">
-  <a href="/tools/squidpy/spatial-neighborhood">
+  <a :href="$docPath('/tools/squidpy/spatial-neighborhood.html')">
     <strong>空间邻域与图分析</strong>
     <span>构建空间图，计算邻域富集和空间自相关。</span>
   </a>
-  <a href="/biology/sequencing-principles">
+  <a :href="$docPath('/biology/sequencing-principles.html')">
     <strong>空间测序原理</strong>
     <span>回到空间转录组平台差异，理解分辨率、捕获效率和坐标含义。</span>
   </a>
-  <a href="/tools/anndata/">
+  <a :href="$docPath('/tools/anndata/')">
     <strong>AnnData 空间字段</strong>
     <span>理解 obsm["spatial"]、uns["spatial"] 和图像元数据如何保存。</span>
   </a>
-  <a href="/references/">
+  <a :href="$docPath('/references/')">
     <strong>参考资料</strong>
     <span>查看 Squidpy 官方教程和空间组学实践资料。</span>
   </a>

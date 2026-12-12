@@ -22,3 +22,9 @@ __pycache__/
 # local env files
 .env
 .env.*
+
+/imc.h5ad
+
+/docs/public/examples.zip
+
+/visium.h5ad

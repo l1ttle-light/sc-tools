@@ -29,10 +29,10 @@ inferCNV 通常在 R 中运行，需要三个核心输入：原始计数矩阵�
 library(infercnv)
 
 infercnv_obj <- CreateInfercnvObject(
-  raw_counts_matrix = "counts_matrix.tsv",
-  annotations_file = "cell_annotations.tsv",
+  raw_counts_matrix = "results/infercnv/counts_matrix.tsv",
+  annotations_file = "results/infercnv/cell_annotations.tsv",
   delim = "\t",
-  gene_order_file = "gene_order.tsv",
+  gene_order_file = "results/infercnv/gene_order.tsv",
   ref_group_names = c("T_cells", "Myeloid", "Fibroblast")
 )
 
@@ -48,11 +48,16 @@ infercnv_obj <- infercnv::run(
 
 ## 从 AnnData/Scanpy 导出输入
 
+P1 的外周血对象只演示数据格式，不是肿瘤样本。请改用人工复核过的肿瘤数据，确认含完整基因计数和 `cell_type`。不要把 `cell_type_guess` 直接更名作为真值。以下稠密表导出只适合小数据；从项目根目录运行。
+
 ```python
+from pathlib import Path
 import pandas as pd
 import scanpy as sc
 
-adata = sc.read_h5ad("data/processed/processed_scanpy.h5ad")
+adata = sc.read_h5ad("data/processed/tumor_reviewed.h5ad")
+assert "cell_type" in adata.obs and not adata.obs["cell_type"].isna().any()
+Path("results/infercnv").mkdir(parents=True, exist_ok=True)
 counts = adata.layers["counts"].T
 
 pd.DataFrame(
@@ -87,7 +92,18 @@ adata.obs[["cell_type"]].to_csv(
 
 ## 自检问题
 
-1. 你的参考细胞群是否足够可信？
-2. 计数矩阵是否保留了原始表达信息？
-3. 基因排序文件是否和基因符号/基因 ID 匹配？
-4. CNV 模式是否在细胞群内一致，而不是由低质量细胞驱动？
+::: details 1. 你的参考细胞群是否足够可信？
+核对参考细胞身份、样本来源以及潜在异常，尝试更换参考做敏感性分析。
+:::
+
+::: details 2. 计数矩阵是否保留了原始表达信息？
+应保留广泛基因覆盖的原始计数，不能只用高变基因或标准化残差。
+:::
+
+::: details 3. 基因排序文件是否和基因符号/基因 ID 匹配？
+同时检查物种、基因组版本、编号体系及重叠比例。
+:::
+
+::: details 4. CNV 模式是否在细胞群内一致，而不是由低质量细胞驱动？
+比较同类细胞中的连续区段和样本分布，并排查测序深度与低质量效应。
+:::

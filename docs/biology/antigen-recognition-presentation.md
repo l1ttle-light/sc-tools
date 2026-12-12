@@ -1,6 +1,6 @@
 # 抗原识别与抗原提呈
 
-适应性免疫的精细识别依赖两套受体逻辑：B 细胞受体（BCR）和抗体可以直接识别天然抗原表面；T 细胞受体（TCR）通常识别肽-MHC 复合物。抗原提呈则把细胞内外蛋白加工成 T 细胞能读懂的信号 [1]。
+适应性免疫的精细识别依赖两套受体逻辑：B 细胞受体（BCR）和抗体可以直接识别天然抗原表面；T 细胞受体（TCR）通常识别肽-MHC 复合物。抗原提呈则把细胞内外蛋白加工成 T 细胞能读懂的信号 <a id="cite-1-1" href="#ref-1">[1]</a>。
 
 ## BCR 和 TCR 的差异
 
@@ -37,8 +37,8 @@
 
 <div class="check-grid">
   <article>
-    <strong>抗原呈递能力</strong>
-    <span>看 `HLA-DRA`, `HLA-DRB1`, `HLA-DPA1`, `HLA-DPB1`, `B2M`, `HLA-A/B/C` 等，不只看细胞类型名字。</span>
+    <strong>抗原提呈能力</strong>
+    <span>看 <code>HLA-DRA</code>, <code>HLA-DRB1</code>, <code>HLA-DPA1</code>, <code>HLA-DPB1</code>, <code>B2M</code>, <code>HLA-A/B/C</code> 等，不只看细胞类型名字。</span>
   </article>
   <article>
     <strong>成熟树突细胞</strong>
@@ -56,11 +56,23 @@
 
 ## 自检问题
 
-1. 为什么 CD8 T 细胞通常读 MHC-I，而 CD4 T 细胞通常读 MHC-II？
-2. 交叉提呈解决了什么免疫学问题？
-3. BCR 识别抗原和 TCR 识别抗原的本质差异是什么？
-4. 在单细胞数据中，为什么 HLA 高表达不一定意味着有效 T 细胞启动？
+::: details 1. 为什么 CD8 T 细胞通常读 MHC-I，而 CD4 T 细胞通常读 MHC-II？
+发育选择使共受体与相应 MHC 类别匹配，CD8 偏向 I 类，CD4 偏向 II 类。
+:::
+
+::: details 2. 交叉提呈解决了什么免疫学问题？
+使外源抗原进入 I 类提呈途径，为初始 CD8 T 细胞启动提供条件。
+:::
+
+::: details 3. BCR 识别抗原和 TCR 识别抗原的本质差异是什么？
+BCR 可结合天然表位，多数常规 TCR 识别肽与 MHC 组成的复合物。
+:::
+
+::: details 4. 在单细胞数据中，为什么 HLA 高表达不一定意味着有效 T 细胞启动？
+转录量不代表特定肽已装载，也不能说明共刺激与细胞接触充分。
+:::
+
 
 ## 参考资料
 
-[1] Murphy, K. & Weaver, C. *Janeway's Immunobiology*. 9th ed. Garland Science (2017). 中文版：《詹韦免疫生物学：原书第九版》，科学出版社，2022。
+<span id="ref-1">[1]</span> Murphy, K. & Weaver, C. *Janeway's Immunobiology*. 9th ed. Garland Science (2017). 中文版：《詹韦免疫生物学：原书第九版》，科学出版社，2022。 [↩](#cite-1-1)

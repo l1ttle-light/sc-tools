@@ -46,6 +46,8 @@
   </article>
 </div>
 
+[专题：免疫器官、信号与耐受](./immune-states) · [从一张配对图读干扰素应答](/practice/paired)
+
 ## 推荐阅读顺序
 
 1. 先读 [常见细胞类型](/biology/common-cell-types)，知道单细胞图上的主要免疫细胞是谁。
@@ -63,4 +65,4 @@
 
 ## 参考资料
 
-[1] Murphy, K. & Weaver, C. *Janeway's Immunobiology*. 9th ed. Garland Science (2017). 中文版：《詹韦免疫生物学：原书第九版》，科学出版社，2022。
+<span id="ref-1">[1]</span> Murphy, K. & Weaver, C. *Janeway's Immunobiology*. 9th ed. Garland Science (2017). 中文版：《詹韦免疫生物学：原书第九版》，科学出版社，2022。

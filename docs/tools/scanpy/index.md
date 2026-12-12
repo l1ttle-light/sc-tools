@@ -1,6 +1,6 @@
 # Scanpy 教程
 
-Scanpy 是 Python 生态中最常用的单细胞 RNA-seq 分析框架之一。官方基础教程以 PBMC3k 数据为例，展示了从读取表达矩阵到聚类、标志基因和细胞类型注释的完整路径。
+Scanpy 是 Python 生态中最常用的单细胞 RNA-seq 分析框架之一。本页参考[官方 PBMC3k 经典工作流](https://scanpy.scverse.org/en/stable/tutorials/basics/clustering-2017.html)，展示了从读取表达矩阵到聚类、标志基因和细胞类型注释的完整路径。
 
 本教程以官方教程为主线，同时补充一些实践判断：QC 阈值不要机械照抄、过滤最好按样本分布看、双细胞和低质量细胞要分开理解、归一化选择要服务下游任务。
 
@@ -22,19 +22,19 @@ Scanpy 是 Python 生态中最常用的单细胞 RNA-seq 分析框架之一。�
 ## 推荐阅读顺序
 
 <div class="path-grid">
-  <a href="/tools/scanpy/setup-anndata">
+  <a :href="$docPath('/tools/scanpy/setup-anndata.html')">
     <strong>环境与数据结构</strong>
     <span>安装 Scanpy，理解 AnnData 的核心字段，知道结果会被写到哪里。</span>
   </a>
-  <a href="/tools/scanpy/qc-preprocessing">
+  <a :href="$docPath('/tools/scanpy/qc-preprocessing.html')">
     <strong>质控与预处理</strong>
     <span>计算 QC 指标、处理双细胞、归一化、log1p、高变基因选择和标准化。</span>
   </a>
-  <a href="/tools/scanpy/clustering-annotation">
+  <a :href="$docPath('/tools/scanpy/clustering-annotation.html')">
     <strong>降维、聚类与注释</strong>
     <span>PCA、邻居图、UMAP、Leiden、标志基因和细胞类型命名。</span>
   </a>
-  <a href="/tools/scanpy/practical-notes">
+  <a :href="$docPath('/tools/scanpy/practical-notes.html')">
     <strong>经验与排坑</strong>
     <span>常见误区、参数记录、批次效应、保存结果和复现检查。</span>
   </a>
@@ -58,7 +58,7 @@ adata = adata[adata.obs.pct_counts_mt < 5].copy()
 sc.pp.normalize_total(adata, target_sum=1e4)
 sc.pp.log1p(adata)
 sc.pp.highly_variable_genes(adata, min_mean=0.0125, max_mean=3, min_disp=0.5)
-adata.raw = adata
+adata.raw = adata.copy()
 adata = adata[:, adata.var.highly_variable].copy()
 sc.pp.scale(adata, max_value=10)
 

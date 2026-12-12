@@ -26,7 +26,7 @@ sc.pp.calculate_qc_metrics(
 
 <div class="doc-callout important">
   <strong>阈值应该从分布出发</strong>
-  <p>官方教程会给出教学阈值，但真实项目中更稳的做法是按样本、组织和实验批次分别画 violin/scatter，再结合背景知识设定过滤逻辑。</p>
+  <p>官方教程会给出教学阈值，但真实项目中更稳的做法是按样本、组织和实验批次分别画小提琴图和散点图，再结合背景知识设定过滤逻辑。</p>
 </div>
 
 ## 过滤低质量细胞和低表达基因
@@ -48,7 +48,7 @@ adata = adata[
 Scanpy 官方教程示例中会使用 Scrublet 思路进行双细胞检测。实践上建议把双细胞分数作为证据之一，而不是唯一判决。
 
 ```python
-sc.pp.scrublet(adata)
+sc.pp.scrublet(adata)  # 可选的独立教学示例，P1 使用 scDblFinder
 ```
 
 <div class="doc-callout warning">
@@ -76,15 +76,27 @@ sc.pp.highly_variable_genes(
 ## Scale 与回归
 
 ```python
+adata.raw = adata.copy()
 sc.pp.regress_out(adata, ["total_counts", "pct_counts_mt"])
 sc.pp.scale(adata, max_value=10)
 ```
 
-回归掉总计数或线粒体比例在教程中常见，但不应无脑使用。因为这些技术指标有时和真实细胞状态相关，过度回归可能擦掉生物信号。
+这里先备份对数归一化矩阵，供[标志基因排序](./clustering-annotation)使用。回归掉总计数或线粒体比例在教程中常见，但不应无脑使用。因为这些技术指标有时和真实细胞状态相关，过度回归可能擦掉生物信号。
 
 ## 自检问题
 
-1. 为什么 QC 阈值最好按样本分别检查？
-2. `normalize_total` 和 `log1p` 分别解决什么问题？
-3. 高变基因选择影响后续哪些步骤？
-4. 为什么线粒体比例不能简单等同于“坏细胞比例”？
+::: details 1. 为什么 QC 阈值最好按样本分别检查？
+不同样本的测序深度、组织和制备质量不同；整体门槛可能选择性删除某个样本。
+:::
+
+::: details 2. `normalize_total` 和 `log1p` 分别解决什么问题？
+前者调整每个细胞的总计数尺度，后者计算 log(1+x) 以压缩动态范围。
+:::
+
+::: details 3. 高变基因选择影响后续哪些步骤？
+影响参与降维的特征，从而影响邻居、聚类与布局。
+:::
+
+::: details 4. 为什么线粒体比例不能简单等同于“坏细胞比例”？
+线粒体比例受组织代谢需求及胞质 RNA 保留量共同影响。
+:::

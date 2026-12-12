@@ -1,9 +1,20 @@
 # 参考资料
 
+## 常用术语
+
+| 缩写 | 中文 | 延伸 |
+|---|---|---|
+| UMI | 唯一分子标识符 | [测序原理](/biology/sequencing-principles) |
+| QC / HVG | 质量控制 / 高变基因 | [案例 P1](/practice/raw-matrix-to-report) |
+| PCA / UMAP | 主成分分析 / 统一流形逼近与投影 | [降维原理](/algorithms/) |
+| FDR | 错误发现率 | [统计推断](/statistics/counts) |
+| VAE / ELBO | 变分自编码器 / 证据下界 | [scVI](/algorithms/scvi/) |
+| BCR / TCR | B 细胞受体 / T 细胞受体 | [抗原识别](/biology/antigen-recognition-presentation) |
+
 ## 官方资料
 
 - [Scanpy documentation](https://scanpy.readthedocs.io/)
-- [Scanpy PBMC3k clustering tutorial](https://scanpy.readthedocs.io/en/latest/tutorials/basics/clustering.html)
+- [Scanpy PBMC3k clustering tutorial](https://scanpy.scverse.org/en/stable/tutorials/basics/clustering-2017.html)
 - [AnnData documentation](https://anndata.readthedocs.io/)
 - [AnnData getting started tutorial](https://anndata.readthedocs.io/en/stable/tutorials/notebooks/getting-started.html)
 - [scverse project](https://scverse.org/)
@@ -15,7 +26,7 @@
 - [CellTypist documentation](https://celltypist.readthedocs.io/)
 - [Squidpy documentation](https://squidpy.readthedocs.io/)
 - [inferCNV documentation](https://github.com/broadinstitute/infercnv)
-- [CellChat tutorial](https://htmlpreview.github.io/?https://github.com/sqjin/CellChat/blob/master/tutorial/CellChat-vignette.html)
+- [CellChat tutorial](https://github.com/jinworks/CellChat)
 - [CellPhoneDB documentation](https://cellphonedb.readthedocs.io/)
 - [NicheNet tutorial](https://github.com/saeyslab/nichenetr)
 - [LIANA documentation](https://liana-py.readthedocs.io/)
@@ -30,7 +41,7 @@
 - Wang, Z., Gerstein, M. & Snyder, M. RNA-Seq: a revolutionary tool for transcriptomics. *Nature Reviews Genetics* 10, 57-63 (2009). [Nature Reviews Genetics](https://www.nature.com/articles/nrg2484)
 - Aebersold, R. & Mann, M. Mass-spectrometric exploration of proteome structure and function. *Nature* 537, 347-355 (2016). [Nature](https://www.nature.com/articles/nature19949)
 - Human Microbiome Project Consortium. Structure, function and diversity of the healthy human microbiome. *Nature* 486, 207-214 (2012). [Nature](https://www.nature.com/articles/nature11234)
-- Thienpont, B. et al. Methods and applications for single-cell and spatial multi-omics. *Nature Reviews Genetics* 24, 494-515 (2023). [Nature Reviews Genetics](https://www.nature.com/articles/s41576-023-00580-2)
+- Vandereyken, K. et al. Methods and applications for single-cell and spatial multi-omics. *Nature Reviews Genetics* 24, 494-515 (2023). [Nature Reviews Genetics](https://www.nature.com/articles/s41576-023-00580-2)
 - Baysoy, A. et al. The technological landscape and applications of single-cell multi-omics. *Nature Reviews Molecular Cell Biology* (2023). [Nature Reviews Molecular Cell Biology](https://www.nature.com/articles/s41580-023-00615-w)
 
 ## 测序技术

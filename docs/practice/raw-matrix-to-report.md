@@ -1,223 +1,77 @@
-# 原始矩阵到 h5ad、标志基因表、UMAP 图和 QC 报告
+# P1 · 从计数矩阵到质控报告
 
-这个模板默认使用 Scanpy 内置的公开 PBMC3k 数据集，方便快速验证环境和流程。真实项目中也可以把 `config/parameters.yaml` 的 `dataset.source` 改成 `tenx_mtx`，再在 `config/samples.tsv` 指向 10x Genomics 输出的 `raw_feature_bc_matrix` 或 `filtered_feature_bc_matrix`。
+**问题：**一张分成八个群的图，是否说明血液中刚好有八种细胞？本例用公开 PBMC3k 外周血单个核细胞，分别追踪质控、图聚类和候选注释。它不是多供体比较实验。
 
-## 推荐目录结构
+[脚本与运行环境](./) · [Scanpy 教学数据](https://scanpy.scverse.org/en/1.11.x/generated/scanpy.datasets.pbmc3k.html)
 
-```text
-single-cell-project/
-  README.md
-  environment.yml
-  config/
-    parameters.yaml
-    samples.tsv
-  data/
-    raw/
-      sample_01/raw_feature_bc_matrix/
-      sample_02/raw_feature_bc_matrix/
-    interim/
-    processed/
-  scripts/
-    00_check_inputs.py
-    01_create_h5ad.py
-    02_qc_filter.py
-    03_normalize_hvg.py
-    04_pca_neighbors_umap.py
-    05_markers_annotation.py
-    06_export_report_assets.py
-  notebooks/
-    01_qc_exploration.ipynb
-    02_annotation_review.ipynb
-  results/
-    figures/
-      qc/
-      umap/
-    tables/
-      markers/
-      qc/
-    reports/
-  logs/
-```
+## 三种输入
 
-当前仓库已经创建了对应的 `config/`、`scripts/`、`data/`、`results/`、`logs/` 和 `notebooks/` 目录。
+| 来源 | 程序如何处理 |
+|---|---|
+| 默认 PBMC3k | 已识别细胞的原始计数，不再判别液滴 |
+| 10x 过滤矩阵 | 样本表路径以 `filtered_feature_bc_matrix` 结尾，从细胞质控开始 |
+| 10x 未过滤矩阵 | 路径以 `raw_feature_bc_matrix` 结尾，逐通道运行 EmptyDrops，记录所有条形码的判别结果 |
 
-<div class="doc-callout important">
-  <strong>原始数据不可改，处理结果可再生</strong>
-  <p>`data/raw` 应该只读保存；中间文件和结果都应该能由脚本重新生成。这样参数调整不会污染原始数据。</p>
-</div>
+切换 10x 输入时设置 `dataset.source: tenx_mtx`。每行对应一个独立捕获通道，`sample_id` 在模板中须唯一，另保留真实供体映射。仅限相同物种、参考注释和带 MT- 前缀的人类基因符号。原始液滴分支的背景上限 100、FDR 0.01 是教学起点，不能泛化。本次实测为默认 PBMC3k，未使用未过滤液滴。Python 3.10、Scanpy 1.11.2、AnnData 0.11.4、scDblFinder 1.20.2。参见[液滴与细胞](../methods/qc)。
 
-## 配置文件
+::: details 样本表与参数（直接来自配置文件）
+<<< ../../config/samples.tsv
 
-`config/samples.tsv`
+<<< ../../config/parameters.yaml
+:::
 
-```text
-sample_id	group	batch	path
-sample_01	control	batch1	data/raw/sample_01/raw_feature_bc_matrix
-sample_02	treatment	batch1	data/raw/sample_02/raw_feature_bc_matrix
-```
-
-`config/parameters.yaml` 已经放在项目根目录。默认配置如下：
-
-```yaml
-qc:
-  min_genes: 200
-  min_cells: 3
-  max_pct_mt: 5
-  max_genes_by_counts: 2500
-normalization:
-  target_sum: 10000
-  log1p: true
-hvg:
-  flavor: seurat
-  min_mean: 0.0125
-  max_mean: 3
-  min_disp: 0.5
-pca:
-  n_comps: 50
-neighbors:
-  n_neighbors: 10
-  n_pcs: 40
-clustering:
-  method: leiden
-  resolution: 1.0
-  random_state: 0
-markers:
-  groupby: leiden
-  method: wilcoxon
-```
-
-## 脚本职责
-
-<div class="flow-strip">
-  <span>检查输入和样本表</span>
-  <span>读取 10x 并合并样本</span>
-  <span>计算 QC 并过滤</span>
-  <span>归一化和 HVG</span>
-  <span>PCA、邻居图、UMAP、Leiden</span>
-  <span>计算标志基因</span>
-  <span>导出图表</span>
-  <span>生成报告素材</span>
-</div>
-
-## 最小脚本骨架
-
-```python
-# scripts/01_create_h5ad.py
-from pathlib import Path
-import pandas as pd
-import scanpy as sc
-
-samples = pd.read_csv("config/samples.tsv", sep="\t")
-adatas = []
-
-for row in samples.itertuples(index=False):
-    adata = sc.read_10x_mtx(row.path, var_names="gene_symbols")
-    adata.var_names_make_unique()
-    adata.obs["sample_id"] = row.sample_id
-    adata.obs["group"] = row.group
-    adata.obs["batch"] = row.batch
-    adata.obs_names = [f"{row.sample_id}_{x}" for x in adata.obs_names]
-    adatas.append(adata)
-
-combined = sc.concat(adatas, join="outer", label="sample_id_from_concat", fill_value=0)
-Path("data/interim").mkdir(parents=True, exist_ok=True)
-combined.write_h5ad("data/interim/01_raw_counts.h5ad")
-```
-
-```python
-# scripts/02_qc_filter.py
-import scanpy as sc
-
-adata = sc.read_h5ad("data/interim/01_raw_counts.h5ad")
-adata.layers["counts"] = adata.X.copy()
-
-adata.var["mt"] = adata.var_names.str.startswith(("MT-", "mt-"))
-sc.pp.calculate_qc_metrics(adata, qc_vars=["mt"], inplace=True)
-
-sc.pp.filter_cells(adata, min_genes=200)
-sc.pp.filter_genes(adata, min_cells=3)
-adata = adata[adata.obs["pct_counts_mt"] < 15].copy()
-
-adata.write_h5ad("data/interim/02_qc_filtered.h5ad")
-```
-
-```python
-# scripts/04_pca_neighbors_umap.py
-import scanpy as sc
-
-adata = sc.read_h5ad("data/interim/03_normalized_hvg.h5ad")
-sc.tl.pca(adata, n_comps=50, random_state=0)
-sc.pp.neighbors(adata, n_neighbors=10, n_pcs=40, random_state=0)
-sc.tl.umap(adata, random_state=0)
-sc.tl.leiden(adata, resolution=1.0, random_state=0)
-
-adata.write_h5ad("data/processed/processed_scanpy.h5ad")
-```
-
-## 输出物清单
-
-<div class="check-grid">
-  <article>
-    <strong>处理后的 h5ad</strong>
-    <span><code>data/processed/processed_scanpy.h5ad</code>, 包含 QC、归一化、PCA、UMAP、细胞群和标志基因结果。</span>
-  </article>
-  <article>
-    <strong>标志基因表</strong>
-    <span><code>results/tables/markers/markers_leiden.tsv</code>, 记录每个细胞群的 gene、score、logfoldchange、p-value 和调整后 p-value。</span>
-  </article>
-  <article>
-    <strong>UMAP 图</strong>
-    <span><code>results/figures/umap/umap_leiden.png</code>, <code>umap_sample_id.png</code>, and <code>umap_cell_type_guess.png</code>.</span>
-  </article>
-  <article>
-    <strong>QC 报告</strong>
-    <span><code>results/reports/qc_report.html</code>, 记录过滤前后细胞数、QC 分布、参数和软件版本。</span>
-  </article>
-</div>
-
-## 一条命令线
+## 运行与目录
 
 ```bash
-conda env create -f environment.yml
-conda activate sc-tools-pbmc
 bash scripts/run_pbmc_pipeline.sh
 ```
 
-这条命令会按顺序生成：
+| 步骤 | 关键产物 |
+|---|---|
+| 00、01 · 输入和版本 | `logs/environment_versions.json`、`data/interim/01_raw_counts.h5ad` |
+| 02 · 质控 | `01_qc_flagged.h5ad`、`02_qc_filtered.h5ad`、`results/tables/qc/cell_audit.tsv` |
+| 03、04 · 归一化和建图 | `03_normalized_hvg.h5ad`、`04_clustered.h5ad` |
+| 05 · 标志基因和候选类型 | `data/processed/processed_scanpy.h5ad`、`results/tables/markers/markers_leiden.tsv` |
+| 06 · 汇总 | `results/reports/qc_report.html`、`results/reports/run_summary.json` |
 
-```text
-data/interim/01_raw_counts.h5ad
-data/interim/02_qc_filtered.h5ad
-data/interim/03_normalized_hvg.h5ad
-data/interim/04_clustered.h5ad
-data/processed/processed_scanpy.h5ad
-results/tables/qc/qc_summary.tsv
-results/tables/markers/markers_leiden.tsv
-results/figures/qc/qc_violin.png
-results/figures/qc/qc_counts_vs_mt.png
-results/figures/umap/umap_leiden.png
-results/figures/umap/umap_sample_id.png
-results/figures/umap/umap_cell_type_guess.png
-results/reports/qc_report.html
-```
+报告引用相邻的 `results/figures/` 目录，转移时需保留整个 `results/`。最终对象的 `X` 是过滤后全基因的对数归一化矩阵，`layers["counts"]` 为相同维度的计数。回归和缩放仅用于主成分输入。
 
-## QC 报告应该包含什么
+## 质控决定
 
-<div class="flow-strip">
-  <span>每个样本原始细胞数</span>
-  <span>过滤后细胞数</span>
-  <span>n_genes 分布</span>
-  <span>total_counts 分布</span>
-  <span>pct_counts_mt 分布</span>
-  <span>样本/批次 UMAP</span>
-  <span>细胞群标志基因摘要</span>
-  <span>参数和软件版本</span>
-</div>
+![质控前后对比，虚线为教学阈值](/cases/qc_violin.png)
 
-## 判断流程是否成功
+输入 2,700 个细胞、32,738 个基因。中位检测基因数 817，线粒体比例中位数 2.03%。沿用 PBMC 教学阈值做基线：低于 200 个基因的有 0 个，达到 2,500 个基因的有 5 个，线粒体比例不低于 5% 的有 57 个。过滤后 2,638 个细胞、13,656 个基因，其中 1,826 个高变基因。
 
-1. 每个样本都有合理数量的细胞保留，没有某个样本被阈值整体清空。
-2. QC 指标的过滤前后分布能解释，不只是“因为教程这么写”。
-3. UMAP 不应只按测序批次分开；如果分开，要先考虑批次或样本差异。
-4. 标志基因与细胞群命名有一致证据，不能只靠一个标志基因。
-5. 所有输出都能由脚本从原始数据重新生成。
+scDblFinder 另标记 129 个疑似双细胞，保留以便复核，并非确认的双细胞。血红蛋白转录本占比只作背景提示；没有空液滴参考，未进行环境 RNA 去污染。这些标记也意味着当前结果只能作探索。
+
+## 聚类与候选标签
+
+![PBMC3k 的 Leiden 聚类结果](/cases/umap_leiden.png)
+
+对照同一群体的多种标志，而不是挑一个基因定名。表中为本次运行的 Wilcoxon 标准化统计量，表示相对其余细胞的排序差异，不是细胞类型概率。为展示明确与模糊案例，分别选取 B 细胞候选群及两个共享 NKG7 的群。
+
+| 群 | 基因与统计量 | 判断 |
+|---|---|---|
+| 2 | CD79A 27.88，CD74 28.84 | 结合 B 谱系组合，候选 B 细胞 |
+| 3 | NKG7 22.33，CD3D 14.93 | T 谱系证据与细胞毒性信号共存 |
+| 5 | NKG7 20.44，GNLY 19.86 | 规则未给出唯一结论，保留待复核 |
+
+![按细胞群查看多种标志的检出比例与平均表达](/cases/marker_check.png)
+
+脚本在每群前 30 个正向候选中匹配预设组合，只有一个谱系达到至少两个匹配时才命名。第 0 和第 5 群保留 `Review`。规则仅用于本例，其他输入默认全部待复核。结果列为 `cell_type_guess`，不会冒充人工确认的 `cell_type`。
+
+## 源码核对
+
+::: details 细胞识别与双细胞标记
+<<< ../../scripts/droplets.R
+:::
+
+::: details 质控、过滤和图表
+<<< ../../scripts/02_qc_filter.py
+:::
+
+::: details 标志排序与候选规则
+<<< ../../scripts/05_markers_annotation.py
+:::
+
+[回到细胞图谱](/biology/common-cell-types) · [为什么用样本而非细胞来比较](./paired)

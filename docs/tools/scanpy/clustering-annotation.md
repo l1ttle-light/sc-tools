@@ -42,14 +42,18 @@ sc.pl.umap(adata, color=["leiden"])
 
 ## 标志基因
 
+本节接续[预处理](./qc-preprocessing)，`raw` 保存的是对数归一化快照。P1 脚本的最终对象则直接使用对数归一化的 `X`，不设置 `use_raw=True`。[函数说明](https://scanpy.scverse.org/en/1.11.x/generated/scanpy.tl.rank_genes_groups.html)
+
 ```python
-sc.tl.rank_genes_groups(adata, "leiden", method="wilcoxon")
+sc.tl.rank_genes_groups(adata, "leiden", method="wilcoxon", use_raw=True)
 sc.pl.rank_genes_groups(adata, n_genes=25, sharey=False)
 ```
 
 标志基因是注释细胞类型的证据，而不是直接答案。更可靠的注释通常来自多种证据：经典标志基因、差异基因、样本来源、已知组织结构、参考图谱和自动注释工具。
 
 ## 命名细胞类型
+
+以下编号是语法示例，不是 P1 的注释结果。仅在人工复核后使用对应的映射表。
 
 ```python
 cluster_to_cell_type = {
@@ -69,7 +73,18 @@ sc.pl.umap(adata, color=["cell_type"])
 
 ## 自检问题
 
-1. PCA、邻居图、UMAP、Leiden 之间是什么关系？
-2. 为什么 UMAP 上看起来分开的点群不一定等于真实细胞类型？
-3. `resolution` 变大后细胞群变多，应该如何判断是否合理？
-4. 标志基因注释为什么需要结合组织背景？
+::: details 1. PCA、邻居图、UMAP、Leiden 之间是什么关系？
+PCA 提供坐标，邻居图保存局部关系，UMAP 与 Leiden 分别产生布局和分区。
+:::
+
+::: details 2. 为什么 UMAP 上看起来分开的点群不一定等于真实细胞类型？
+二维布局会失真，批次和参数也可能形成分离。
+:::
+
+::: details 3. `resolution` 变大后细胞群变多，应该如何判断是否合理？
+比较不同种子、分辨率、供体覆盖与标志组合，检查新群是否稳定。
+:::
+
+::: details 4. 标志基因注释为什么需要结合组织背景？
+同一基因可在不同谱系或组织状态中表达，需结合正反证据。
+:::

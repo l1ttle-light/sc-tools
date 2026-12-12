@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { useData, useRouter } from 'vitepress'
+import { useData, useRouter, withBase } from 'vitepress'
 
 const { page } = useData()
 const router = useRouter()
@@ -13,7 +13,7 @@ function goBack() {
     return
   }
 
-  router.go('/')
+  router.go(withBase('/'))
 }
 </script>
 

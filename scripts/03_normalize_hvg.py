@@ -22,16 +22,17 @@ def main() -> None:
         max_mean=hvg["max_mean"],
         min_disp=hvg["min_disp"],
     )
-    adata.raw = adata
-    adata = adata[:, adata.var["highly_variable"]].copy()
+    # Keep full log expression and raw counts; only the PCA input is scaled.
+    hvg_data = adata[:, adata.var["highly_variable"]].copy()
 
     regress_vars = params.get("scale", {}).get("regress_out", [])
     if regress_vars:
-        sc.pp.regress_out(adata, regress_vars)
-    sc.pp.scale(adata, max_value=params["scale"]["max_value"])
+        sc.pp.regress_out(hvg_data, regress_vars)
+    sc.pp.scale(hvg_data, max_value=params["scale"]["max_value"])
 
+    adata.obsm["scaled_hvg"] = hvg_data.X
     adata.write_h5ad(DIRS["data_interim"] / "03_normalized_hvg.h5ad")
-    print(f"HVG matrix: {adata.n_obs} cells x {adata.n_vars} genes")
+    print(f"Full matrix: {adata.n_obs} cells x {adata.n_vars} genes")
 
 
 if __name__ == "__main__":

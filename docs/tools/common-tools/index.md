@@ -6,7 +6,7 @@
 
 <div class="check-grid">
   <article>
-    <strong><a href="/tools/celltypist/">CellTypist</a></strong>
+    <strong><a :href="$docPath('/tools/celltypist/')">CellTypist</a></strong>
     <span>Python 自动注释工具，适合免疫细胞注释迁移。输出需要标志基因和组织背景复核。</span>
   </article>
   <article>
@@ -27,7 +27,7 @@
 
 <div class="check-grid">
   <article>
-    <strong><a href="/tools/squidpy/">Squidpy</a></strong>
+    <strong><a :href="$docPath('/tools/squidpy/')">Squidpy</a></strong>
     <span>scverse 空间分析工具，覆盖空间图、邻域富集、图像特征和配体-受体分析。</span>
   </article>
   <article>
@@ -48,7 +48,7 @@
 
 <div class="check-grid">
   <article>
-    <strong>CellChat</strong>
+    <strong><a :href="$docPath('/tools/cellchat.html')">CellChat</a></strong>
     <span>R 工具，用配体-受体数据库推断细胞群间通讯网络，适合微环境和免疫互作分析。</span>
   </article>
   <article>
@@ -137,7 +137,7 @@
 
 <div class="check-grid">
   <article>
-    <strong><a href="/tools/infercnv/">inferCNV</a></strong>
+    <strong><a :href="$docPath('/tools/infercnv/')">inferCNV</a></strong>
     <span>从表达矩阵推断大尺度 CNV，常用于区分恶性与非恶性细胞。</span>
   </article>
   <article>
@@ -205,7 +205,7 @@
   </article>
   <article>
     <strong>edgeR / DESeq2 pseudobulk</strong>
-    <span>按样本聚合做伪 bulk 差异表达，通常比细胞层面的差异表达更贴近实验设计。</span>
+    <span>按样本聚合做伪批量差异表达，通常比细胞层面的差异表达更贴近实验设计。</span>
   </article>
   <article>
     <strong>Milo</strong>
@@ -230,7 +230,7 @@
 - [CellTypist documentation](https://celltypist.readthedocs.io/)
 - [Squidpy documentation](https://squidpy.readthedocs.io/)
 - [inferCNV documentation](https://github.com/broadinstitute/infercnv)
-- [CellChat tutorial](https://htmlpreview.github.io/?https://github.com/sqjin/CellChat/blob/master/tutorial/CellChat-vignette.html)
+- [CellChat tutorial](https://github.com/jinworks/CellChat)
 - [CellPhoneDB documentation](https://cellphonedb.readthedocs.io/)
 - [NicheNet tutorial](https://github.com/saeyslab/nichenetr)
 - [LIANA documentation](https://liana-py.readthedocs.io/)

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -9,16 +10,17 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
+OUTPUT = Path(os.environ.get("SC_OUTPUT", ROOT)).resolve()
 DIRS = {
-    "data_raw": ROOT / "data" / "raw",
-    "data_interim": ROOT / "data" / "interim",
-    "data_processed": ROOT / "data" / "processed",
-    "fig_qc": ROOT / "results" / "figures" / "qc",
-    "fig_umap": ROOT / "results" / "figures" / "umap",
-    "tables_qc": ROOT / "results" / "tables" / "qc",
-    "tables_markers": ROOT / "results" / "tables" / "markers",
-    "reports": ROOT / "results" / "reports",
-    "logs": ROOT / "logs",
+    "data_raw": OUTPUT / "data" / "raw",
+    "data_interim": OUTPUT / "data" / "interim",
+    "data_processed": OUTPUT / "data" / "processed",
+    "fig_qc": OUTPUT / "results" / "figures" / "qc",
+    "fig_umap": OUTPUT / "results" / "figures" / "umap",
+    "tables_qc": OUTPUT / "results" / "tables" / "qc",
+    "tables_markers": OUTPUT / "results" / "tables" / "markers",
+    "reports": OUTPUT / "results" / "reports",
+    "logs": OUTPUT / "logs",
 }
 
 

@@ -5,19 +5,19 @@ scvi-tools 是 scverse 生态中的深度生成模型工具箱，常用于批次
 官方快速入门和教程的核心思路是：准备 AnnData，保留原始计数，把批次/协变量元数据放进 obs，用 `setup_anndata()` 告诉模型数据在哪里，然后训练 `SCVI` 或其它模型。
 
 <div class="path-grid">
-  <a href="/tools/scvi-tools/integration-latent-space">
+  <a :href="$docPath('/tools/scvi-tools/integration-latent-space.html')">
     <strong>整合与潜空间</strong>
     <span>学习 setup_anndata、SCVI 模型训练、潜在表示、邻居图、UMAP 和聚类。</span>
   </a>
-  <a href="/tools/anndata/">
+  <a :href="$docPath('/tools/anndata/')">
     <strong>AnnData 基础</strong>
     <span>理解 scvi-tools 为什么依赖 layers、obs 和原始计数。</span>
   </a>
-  <a href="/tools/scanpy/">
+  <a :href="$docPath('/tools/scanpy/')">
     <strong>Scanpy 对接</strong>
     <span>用 Scanpy 做 QC 和可视化，用 scvi-tools 学经过批次校正的潜空间。</span>
   </a>
-  <a href="/references/">
+  <a :href="$docPath('/references/')">
     <strong>参考资料</strong>
     <span>查看 scvi-tools 官方文档、模型论文和实践教程。</span>
   </a>

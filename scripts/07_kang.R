@@ -1,0 +1,55 @@
+# Reanalyse the released Kang18_8vs8 annotations, without reassigning cell types.
+suppressPackageStartupMessages({
+    library(SingleCellExperiment)
+    library(edgeR)
+})
+dir <- file.path(Sys.getenv("SC_OUTPUT", "."), "results", "kang")
+dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+file <- file.path(dir, "kang.rda")
+if (!file.exists(file)) download.file("https://experimenthub.bioconductor.org/fetch/2259", file, mode = "wb")
+stopifnot(tools::md5sum(file) == "b890d4b6a805f6f7be00e89927d4b34e")
+x <- get(load(file))
+x <- x[, which(x$multiplets == "singlet" & !is.na(x$ind) & !is.na(x$cell))]
+tab <- as.data.frame(table(donor=x$ind, condition=x$stim, cell=x$cell))
+write.csv(tab, file.path(dir, "composition.csv"), row.names = FALSE)
+a <- x[, x$cell == "CD14+ Monocytes"]
+groups <- split(seq_len(ncol(a)), interaction(a$ind, a$stim, drop=TRUE))
+meta <- do.call(rbind, lapply(groups, function(i)
+    data.frame(donor=factor(a$ind[i[1]]), condition=a$stim[i[1]], cells=length(i))))
+stopifnot(all(table(meta$donor,meta$condition)==1), nrow(meta)==16, min(meta$cells)>=20)
+counts_by_sample <- vapply(groups, function(i) Matrix::rowSums(counts(a)[,i]), numeric(nrow(a)))
+rownames(counts_by_sample) <- rownames(a)
+design <- model.matrix(~ donor + condition, meta)
+y <- DGEList(counts_by_sample)
+y <- calcNormFactors(y[filterByExpr(y, design=design),,keep.lib.sizes=FALSE])
+fit <- glmQLFit(estimateDisp(y, design), design)
+test <- glmQLFTest(fit, coef="conditionstim")
+tt <- topTags(test, n=Inf)$table
+write.csv(tt, file.path(dir, "cd14_de.csv"))
+write.csv(meta, file.path(dir, "samples.csv"))
+saveRDS(counts_by_sample, file.path(dir, "pseudobulk.rds"))
+genes <- c("ISG15", "MX1", "CD14")
+print(tt[genes,])
+print(dim(tt))
+print(range(meta$cells))
+logcpm <- cpm(y, log=TRUE)
+png(file.path(dir, "paired.png"), width=1500,height=640,res=155)
+par(mfrow=c(1,3), mar=c(4,4,3,1))
+for (g in genes) {
+    z <- matrix(logcpm[g,], ncol=2, byrow=FALSE)
+    stopifnot(identical(meta$donor[1:8],meta$donor[9:16]))
+    print(c(g, sum(z[,2]>z[,1])))
+    matplot(t(z), type="b", lty=1, pch=16, lwd=2, col="#10766FA0", xaxt="n",
+            xlab="", ylab="log2 CPM", main=g, bty="l", xlim=c(.85,2.15))
+    axis(1,1:2,c("Control","IFN-beta"))
+}
+dev.off()
+capture.output(sessionInfo(),file=file.path(dir,"versions.txt"))
+# Compact public benchmark for the optional integration exercise.
+set.seed(42)
+idx <- unlist(lapply(split(seq_len(ncol(x)), interaction(x$ind,x$cell,x$stim)), function(i)
+    if (length(i)>24) sample(i,24) else i))
+b <- x[,idx]
+m <- counts(b)
+Matrix::writeMM(m[Matrix::rowSums(m)>0,], file.path(dir,"benchmark.mtx"))
+write.csv(as.data.frame(colData(b))[,c("ind","stim","cell")],file.path(dir,"benchmark.csv"),row.names=FALSE)

@@ -1,23 +1,23 @@
 # CellTypist 教程
 
-CellTypist 是常用的自动细胞类型注释工具，适合把 query single-cell RNA-seq 数据映射到已有 reference model。它在免疫细胞注释场景里尤其常见，因为官方和社区模型覆盖了不少免疫细胞状态。
+CellTypist 是常用的自动细胞类型注释工具，适合把 待注释的单细胞转录组数据映射到已有参考模型。它在免疫细胞注释场景里尤其常见，因为官方和社区模型覆盖了不少免疫细胞状态。
 
 CellTypist 的定位不是替代人工注释，而是给出一个可复核的第一版标签：它能帮助快速发现主要细胞类型、检查细胞群是否合理、辅助发现疑似双细胞或不确定细胞群。最终结论仍要回到标志基因、组织背景和实验设计。
 
 <div class="path-grid">
-  <a href="/tools/celltypist/annotation-workflow">
+  <a :href="$docPath('/tools/celltypist/annotation-workflow.html')">
     <strong>自动注释流程</strong>
     <span>从 AnnData 输入、模型选择、annotate 到 majority voting 和结果回写。</span>
   </a>
-  <a href="/tools/scanpy/clustering-annotation">
+  <a :href="$docPath('/tools/scanpy/clustering-annotation.html')">
     <strong>与标志基因注释对照</strong>
     <span>把 CellTypist 标签和 Leiden 细胞群、标志基因一起检查。</span>
   </a>
-  <a href="/tools/common-tools/">
+  <a :href="$docPath('/tools/common-tools/')">
     <strong>其它注释工具</strong>
     <span>SingleR、Azimuth、Garnett、scmap 等工具也可用于注释迁移。</span>
   </a>
-  <a href="/references/">
+  <a :href="$docPath('/references/')">
     <strong>参考资料</strong>
     <span>查看 CellTypist 官方文档和细胞注释实践资料。</span>
   </a>

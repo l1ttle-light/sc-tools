@@ -33,7 +33,7 @@
 
 ## scRNA-seq 的基本原理
 
-多数高通量 scRNA-seq 流程可以拆成五步：单细胞分隔、mRNA 捕获、反转录、细胞条形码和 UMI 标记、测序后按条形码还原表达矩阵。Tang 等人在 2009 年展示了单细胞 mRNA-seq 的早期路线，后续微流控和液滴技术让单细胞转录组进入高通量阶段 [1]。
+多数高通量 scRNA-seq 流程可以拆成五步：单细胞分隔、mRNA 捕获、反转录、细胞条形码和 UMI 标记、测序后按条形码还原表达矩阵。Tang 等人在 2009 年展示了单细胞 mRNA-seq 的早期路线，后续微流控和液滴技术让单细胞转录组进入高通量阶段 <a id="cite-1-1" href="#ref-1">[1]</a>。
 
 <div class="flow-strip">
   <span>分隔单细胞</span>
@@ -52,15 +52,15 @@ UMI 用随机分子标签标记原始 RNA 分子，帮助区分 PCR 扩增副本
 
 ## ATAC-seq 与染色质开放
 
-ATAC-seq 使用 Tn5 转座酶优先进入开放染色质区域，并把测序接头插入这些区域。Buenrostro 等人在 2013 年提出 ATAC-seq 后，它迅速成为低输入量染色质可及性分析的重要方法 [2]。单细胞 ATAC-seq 则把调控层面的异质性拆到单细胞分辨率。
+ATAC-seq 使用 Tn5 转座酶优先进入开放染色质区域，并把测序接头插入这些区域。Buenrostro 等人在 2013 年提出 ATAC-seq 后，它迅速成为低输入量染色质可及性分析的重要方法 <a id="cite-2-1" href="#ref-2">[2]</a>。单细胞 ATAC-seq 则把调控层面的异质性拆到单细胞分辨率。
 
 ## 空间转录组
 
-空间转录组回答“表达状态在组织中在哪里”。Stahl 等人 2016 年提出的 spatial transcriptomics 使用带空间条形码的阵列捕获组织切片中的 RNA [3]。这类方法牺牲或调整了某些分辨率、捕获效率和覆盖度，但换来了组织结构信息。
+空间转录组回答“表达状态在组织中在哪里”。Stahl 等人 2016 年提出的 spatial transcriptomics 使用带空间条形码的阵列捕获组织切片中的 RNA <a id="cite-3-1" href="#ref-3">[3]</a>。这类方法牺牲或调整了某些分辨率、捕获效率和覆盖度，但换来了组织结构信息。
 
 ## 多组学测序
 
-CITE-seq 通过寡核苷酸标记抗体同时读取 RNA 和表面蛋白，适合免疫细胞注释 [4]。10x Multiome 等方法则把 RNA 和 ATAC 放在同一细胞中联合测量，适合调控解释。
+CITE-seq 通过寡核苷酸标记抗体同时读取 RNA 和表面蛋白，适合免疫细胞注释 <a id="cite-4-1" href="#ref-4">[4]</a>。10x Multiome 等方法则把 RNA 和 ATAC 放在同一细胞中联合测量，适合调控解释。
 
 <div class="doc-callout warning">
   <strong>技术选择决定问题边界</strong>
@@ -69,17 +69,29 @@ CITE-seq 通过寡核苷酸标记抗体同时读取 RNA 和表面蛋白，适合
 
 ## 自检问题
 
-1. 条形码和 UMI 分别解决什么问题？
-2. 为什么 scRNA-seq 计数矩阵不是原始生物分子状态的完整复制？
-3. ATAC-seq 的信号为什么可以反映染色质开放？
-4. 空间转录组和基于组织解离的 scRNA-seq 各自失去了什么信息？
+::: details 1. 条形码和 UMI 分别解决什么问题？
+细胞条形码区分来源液滴，UMI 区分原始分子及其扩增副本。
+:::
+
+::: details 2. 为什么 scRNA-seq 计数矩阵不是原始生物分子状态的完整复制？
+捕获与测序只抽到了部分分子，解离、扩增和比对也会影响计数。
+:::
+
+::: details 3. ATAC-seq 的信号为什么可以反映染色质开放？
+转座酶较容易接近开放区域；插入偏好与测序深度也会影响信号。
+:::
+
+::: details 4. 空间转录组和基于组织解离的 scRNA-seq 各自失去了什么信息？
+解离会丢失原位置；空间平台的分辨率或捕获效率可能有限，一个点位不一定对应单个细胞。
+:::
+
 
 ## 参考文献
 
-[1] Tang, F. et al. mRNA-Seq whole-transcriptome analysis of a single cell. *Nature Methods* 6, 377-382 (2009). [Nature Methods](https://www.nature.com/articles/nmeth.1315)
+<span id="ref-1">[1]</span> Tang, F. et al. mRNA-Seq whole-transcriptome analysis of a single cell. *Nature Methods* 6, 377-382 (2009). [Nature Methods](https://www.nature.com/articles/nmeth.1315) [↩](#cite-1-1)
 
-[2] Buenrostro, J. D. et al. Transposition of native chromatin for fast and sensitive epigenomic profiling of open chromatin. *Nature Methods* 10, 1213-1218 (2013). [Nature Methods](https://www.nature.com/articles/nmeth.2688)
+<span id="ref-2">[2]</span> Buenrostro, J. D. et al. Transposition of native chromatin for fast and sensitive epigenomic profiling of open chromatin. *Nature Methods* 10, 1213-1218 (2013). [Nature Methods](https://www.nature.com/articles/nmeth.2688) [↩](#cite-2-1)
 
-[3] Stahl, P. L. et al. Visualization and analysis of gene expression in tissue sections by spatial transcriptomics. *Science* 353, 78-82 (2016). [Science](https://www.science.org/doi/10.1126/science.aaf2403)
+<span id="ref-3">[3]</span> Stahl, P. L. et al. Visualization and analysis of gene expression in tissue sections by spatial transcriptomics. *Science* 353, 78-82 (2016). [Science](https://www.science.org/doi/10.1126/science.aaf2403) [↩](#cite-3-1)
 
-[4] Stoeckius, M. et al. Simultaneous epitope and transcriptome measurement in single cells. *Nature Methods* 14, 865-868 (2017). [Nature Methods](https://www.nature.com/articles/nmeth.4380)
+<span id="ref-4">[4]</span> Stoeckius, M. et al. Simultaneous epitope and transcriptome measurement in single cells. *Nature Methods* 14, 865-868 (2017). [Nature Methods](https://www.nature.com/articles/nmeth.4380) [↩](#cite-4-1)

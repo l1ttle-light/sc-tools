@@ -1,6 +1,6 @@
 # Harmony
 
-Harmony 是一个用于整合单细胞数据的无监督算法。它的核心思想很明确：不直接修改基因表达矩阵，而是在 PCA 等低维表示上学习批次/协变量校正，让细胞在低维空间中更多按生物状态聚集，而不是按实验批次、供体、测序平台或组织来源分开 [1]。
+Harmony 是一个用于整合单细胞数据的无监督算法。它的核心思想很明确：不直接修改基因表达矩阵，而是在 PCA 等低维表示上学习批次/协变量校正，让细胞在低维空间中更多按生物状态聚集，而不是按实验批次、供体、测序平台或组织来源分开 <a id="cite-1-1" href="#ref-1">[1]</a>。
 
 这篇页面基于论文 *Fast, sensitive and accurate integration of single-cell data with Harmony* 和官方 GitHub 仓库代码整理。
 
@@ -21,7 +21,7 @@ Harmony 是一个用于整合单细胞数据的无监督算法。它的核心思
 
 Harmony 解决的是“多个单细胞数据集放在一起时，低维空间被批次/协变量主导”的问题。它把 PCA 低维表示和细胞元数据作为输入，输出一个校正后的低维表示。后续的邻居图、UMAP、聚类、轨迹分析都应基于这个校正结果运行。
 
-它不输出校正后的计数，也不应该把 Harmony 低维表示当作新的表达矩阵去做基因层面的差异表达。论文讨论里明确建议：差异表达这类问题应使用能显式处理批次的统计模型，例如包含批次/协变量的线性模型或混合效应模型 [1]。
+它不输出校正后的计数，也不应该把 Harmony 低维表示当作新的表达矩阵去做基因层面的差异表达。论文讨论里明确建议：差异表达这类问题应使用能显式处理批次的统计模型，例如包含批次/协变量的线性模型或混合效应模型 <a id="cite-1-2" href="#ref-1">[1]</a>。
 
 <div class="doc-callout important">
   <strong>一句话理解</strong>
@@ -201,7 +201,7 @@ sc.tl.leiden(adata)
 
 ## 9. 结果解释与质控
 
-Harmony 的结果要同时看批次混合和生物学保留。论文提出 LISI 指标：iLISI 用于衡量局部邻域中的数据集混合程度，cLISI 用于衡量细胞类型是否被错误混合 [1]。直观检查时，可以画：
+Harmony 的结果要同时看批次混合和生物学保留。论文提出 LISI 指标：iLISI 用于衡量局部邻域中的数据集混合程度，cLISI 用于衡量细胞类型是否被错误混合 <a id="cite-1-3" href="#ref-1">[1]</a>。直观检查时，可以画：
 
 1. 按 `batch`、`donor`、`platform` 着色的 UMAP。
 2. 按已知 `cell_type` 或经典标志基因着色的 UMAP。
@@ -232,10 +232,12 @@ Harmony 的结果要同时看批次混合和生物学保留。论文提出 LISI 
   </article>
 </div>
 
+[P3 · 使用 harmonypy 0.0.10 的实测比较](/practice/integration)
+
 ## 参考文献
 
-[1] Korsunsky, I. et al. Fast, sensitive and accurate integration of single-cell data with Harmony. *Nature Methods* 16, 1289-1296 (2019). [Nature Methods](https://www.nature.com/articles/s41592-019-0619-0)
+<span id="ref-1">[1]</span> Korsunsky, I. et al. Fast, sensitive and accurate integration of single-cell data with Harmony. *Nature Methods* 16, 1289-1296 (2019). [Nature Methods](https://www.nature.com/articles/s41592-019-0619-0) [↩1](#cite-1-1) [↩2](#cite-1-2) [↩3](#cite-1-3)
 
-[2] Harmony GitHub repository. [immunogenomics/harmony](https://github.com/immunogenomics/harmony)
+<span id="ref-2">[2]</span> Harmony GitHub repository. [immunogenomics/harmony](https://github.com/immunogenomics/harmony)
 
-[3] LISI GitHub repository. [immunogenomics/LISI](https://github.com/immunogenomics/LISI)
+<span id="ref-3">[3]</span> LISI GitHub repository. [immunogenomics/LISI](https://github.com/immunogenomics/LISI)

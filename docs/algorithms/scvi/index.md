@@ -1,6 +1,6 @@
 # scVI
 
-scVI，全称 single-cell variational inference（单细胞变分推断），是一个面向 scRNA-seq 计数数据的深度生成模型。它用 VAE 风格的层级贝叶斯模型，把每个细胞编码到低维潜空间，同时用 ZINB 或 NB 这类计数似然显式描述测序深度、过度离散、掉落事件和批次效应 [1]。
+scVI，全称 single-cell variational inference（单细胞变分推断），是一个面向 scRNA-seq 计数数据的深度生成模型。它用 VAE 风格的层级贝叶斯模型，把每个细胞编码到低维潜空间，同时用 ZINB 或 NB 这类计数似然显式描述测序深度、过度离散、掉落事件和批次效应 <a id="cite-1-1" href="#ref-1">[1]</a>。
 
 ## 1. 算法基本信息
 
@@ -18,7 +18,7 @@ scVI，全称 single-cell variational inference（单细胞变分推断），是
 
 ## 2. 算法作用
 
-scVI 的目标不是只做一个 UMAP 前的降维工具，而是用同一个概率模型服务多个任务：批次校正、可视化、聚类、归一化、表达插补和差异表达。论文的核心动机是：scRNA-seq 的技术噪声、文库大小差异、批次效应和掉落事件都会影响下游解释，因此最好把这些不确定性放进模型里，而不是每个任务换一套互不一致的经验方法 [1]。
+scVI 的目标不是只做一个 UMAP 前的降维工具，而是用同一个概率模型服务多个任务：批次校正、可视化、聚类、归一化、表达插补和差异表达。论文的核心动机是：scRNA-seq 的技术噪声、文库大小差异、批次效应和掉落事件都会影响下游解释，因此最好把这些不确定性放进模型里，而不是每个任务换一套互不一致的经验方法 <a id="cite-1-2" href="#ref-1">[1]</a>。
 
 与 Harmony 不同，scVI 直接以原始计数数据为主要输入，并学习一个生成模型；与普通自编码器不同，scVI 输出的是分布参数和后验不确定性，而不仅是一个确定性的低维表示。
 
@@ -103,7 +103,7 @@ x -> l_encoder -> ql, library
 
 在当前代码 `VAE.generative()` 中，`gene_likelihood == "zinb"` 时会构造 `ZeroInflatedNegativeBinomial(mu=px_rate, theta=px_r, zi_logits=px_dropout)`；若设置为 `"nb"`，则构造 `NegativeBinomial(mu=px_rate, theta=px_r)`。
 
-### 5.4 Loss：ELBO
+### 5.4 损失函数：证据下界
 
 scVI 最大化 ELBO，代码里等价地最小化：
 
@@ -111,7 +111,7 @@ scVI 最大化 ELBO，代码里等价地最小化：
 loss = reconstruction_loss + KL_z + KL_l
 ```
 
-其中 reconstruction loss 是观测 count 在生成分布下的负 log likelihood；`KL_z` 约束 `q(z | x)` 不要偏离标准正态先验；`KL_l` 约束 library size posterior 不要偏离 batch-specific prior。当前 `VAE.loss()` 对应：
+重构损失是观测计数在生成分布下的负对数似然。`KL_z` 约束潜变量后验与标准正态先验的偏离；仅当学习文库大小时，`KL_l` 才约束其后验与批次相关先验的偏离。当前 `VAE.loss()` 对应：
 
 ```text
 reconst_loss = -px.log_prob(x)
@@ -136,7 +136,7 @@ loss = mean(reconst_loss + weighted_KL)
 import scanpy as sc
 import scvi
 
-adata = sc.read_h5ad("data/raw/pbmc.h5ad")
+adata = sc.read_h5ad("data/interim/02_qc_filtered.h5ad")
 
 scvi.model.SCVI.setup_anndata(
     adata,
@@ -160,7 +160,8 @@ sc.tl.umap(adata)
 sc.tl.leiden(adata)
 
 normalized = model.get_normalized_expression()
-de = model.differential_expression(groupby="cell_type", group1="B cell")
+if "cell_type" in adata.obs and "B cell" in adata.obs["cell_type"].values:
+    de = model.differential_expression(groupby="cell_type", group1="B cell")
 ```
 
 ## 8. 参数解释
@@ -181,7 +182,7 @@ scVI 的潜空间可以用于批次整合、邻居图、UMAP 和聚类；归一�
 
 1. `X_scVI` 上 UMAP 是否保留已知细胞类型和标志基因。
 2. 批次是否被合理混合，而不是把真实条件效应抹平。
-3. reconstruction loss 和 validation loss 是否收敛。
+3. 重构损失和验证损失 是否收敛。
 4. 归一化表达是否用于适合的任务，不要把去噪结果当作无噪声真实表达。
 5. 差异表达结果是否与原始计数、标志基因生物学和样本设计一致。
 
@@ -217,12 +218,14 @@ scVI 的潜空间可以用于批次整合、邻居图、UMAP 和聚类；归一�
 | 常见输出 | 潜空间、归一化表达、差异表达 | 校正后的低维表示 |
 | 训练成本 | 通常更高，GPU 更友好 | 较轻量，常规 CPU 可用 |
 
+[P3 · 使用 scvi-tools 1.3.1.post1 的实测比较](/practice/integration)
+
 ## 参考文献
 
-[1] Lopez, R. et al. Deep generative modeling for single-cell transcriptomics. *Nature Methods* 15, 1053-1058 (2018). [Nature Methods](https://www.nature.com/articles/s41592-018-0229-2)
+<span id="ref-1">[1]</span> Lopez, R. et al. Deep generative modeling for single-cell transcriptomics. *Nature Methods* 15, 1053-1058 (2018). [Nature Methods](https://www.nature.com/articles/s41592-018-0229-2) [↩1](#cite-1-1) [↩2](#cite-1-2)
 
-[2] scVI original repository. [YosefLab/scVI](https://github.com/YosefLab/scVI)
+<span id="ref-2">[2]</span> scVI original repository. [YosefLab/scVI](https://github.com/YosefLab/scVI)
 
-[3] scvi-tools repository. [scverse/scvi-tools](https://github.com/scverse/scvi-tools)
+<span id="ref-3">[3]</span> scvi-tools repository. [scverse/scvi-tools](https://github.com/scverse/scvi-tools)
 
-[4] scvi-tools model documentation. [scVI user guide](https://docs.scvi-tools.org/en/stable/user_guide/models/scvi.html)
+<span id="ref-4">[4]</span> scvi-tools model documentation. [scVI user guide](https://docs.scvi-tools.org/en/stable/user_guide/models/scvi.html)

@@ -73,7 +73,18 @@ sc.pl.umap(adata, color=["batch", "sample_id", "leiden_scvi"])
 
 ## 自检问题
 
-1. 为什么 SCVI 通常需要原始计数？
-2. `batch_key` 和 `categorical_covariate_keys` 的区别是什么？
-3. 为什么整合后还要检查标志基因？
-4. `X_scVI` 和 `X_pca` 在下游邻居图中扮演什么角色？
+::: details 1. 为什么 SCVI 通常需要原始计数？
+计数似然描述观测分子数，标准化后的负值或对数值不满足同一假设。
+:::
+
+::: details 2. `batch_key` 和 `categorical_covariate_keys` 的区别是什么？
+前者指定主要批次类别，后者注册额外分类协变量；都应先检查与条件的混杂。
+:::
+
+::: details 3. 为什么整合后还要检查标志基因？
+批次混合良好也可能伴随过度校正，需复核细胞身份和生物差异。
+:::
+
+::: details 4. `X_scVI` 和 `X_pca` 在下游邻居图中扮演什么角色？
+两者都是构图用坐标，前者为模型潜在表示，后者来自线性投影。
+:::

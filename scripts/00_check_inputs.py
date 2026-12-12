@@ -16,7 +16,7 @@ def main() -> None:
     if not samples_path.exists():
         raise FileNotFoundError("Missing config/samples.tsv")
 
-    samples = pd.read_csv(samples_path, sep="\t")
+    samples = pd.read_csv(samples_path, sep="\t", dtype=str)
     required = {"sample_id", "group", "batch", "path"}
     missing = required.difference(samples.columns)
     if missing:
@@ -31,8 +31,10 @@ def main() -> None:
         if missing_paths:
             raise FileNotFoundError(f"Missing 10x matrix paths: {missing_paths}")
 
+        if samples.empty or samples.isna().any().any() or not samples.sample_id.is_unique:
+            raise ValueError("Require complete records and a unique sample_id per capture.")
     versions = {}
-    for package in ["scanpy", "anndata", "pandas", "numpy", "scipy", "matplotlib"]:
+    for package in ["scanpy", "anndata", "pandas", "numpy", "scipy", "matplotlib", "igraph", "leidenalg", "scikit-learn", "umap-learn", "numba"]:
         try:
             versions[package] = metadata.version(package)
         except metadata.PackageNotFoundError:
