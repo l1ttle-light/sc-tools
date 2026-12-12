@@ -27,7 +27,7 @@
   <text class="label" x="72" y="160">1. 输入数据</text>
   <text class="code" x="72" y="192">X: 细胞 x 基因计数</text>
   <text class="code" x="72" y="218">s: 批次 / 协变量</text>
-  <text class="small" x="72" y="248">通常来自 AnnData 的 X 或 layer。</text>
+  <text class="small" x="72" y="248">取自 X 或计数层</text>
 
   <rect class="node" x="332" y="122" width="230" height="150" rx="12"/>
   <text class="label" x="356" y="160">2. 编码器</text>
@@ -39,7 +39,7 @@
   <text class="label" x="640" y="160">3. 潜变量</text>
   <text class="code" x="640" y="192">z: 低维细胞状态</text>
   <text class="code" x="640" y="218">l: 文库大小</text>
-  <text class="small" x="640" y="248">z 用于 UMAP、邻居图和聚类。</text>
+  <text class="small" x="640" y="248">z 用于构图与聚类</text>
 
   <rect class="node" x="900" y="122" width="230" height="150" rx="12"/>
   <text class="label" x="924" y="160">4. 解码器</text>
