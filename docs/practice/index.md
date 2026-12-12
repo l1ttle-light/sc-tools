@@ -14,15 +14,15 @@
 
 [下载本版案例脚本与配置](/examples.zip) · [项目仓库](https://github.com/l1ttle-light/sc-tools)
 
-在解压后的项目根目录执行。P1、P2、P4 和 P5 使用基础环境；P3 另需安装模型包。首次运行需要联网下载公开数据。已有结果会被同名文件替换，设置 §SC_OUTPUT§ 可分开存放。
+在解压后的项目根目录执行。P1、P2、P4 和 P5 使用基础环境；P3 另需安装模型包。首次运行需要联网下载公开数据。已有结果会被同名文件替换，设置 `SC_OUTPUT` 可分开存放。
 
-§§§bash
+```bash
 conda env create -f environment.yml
 conda activate sc-tools-pbmc
 bash scripts/run_pbmc_pipeline.sh
 Rscript --vanilla scripts/07_kang.R
 python scripts/09_spatial.py
 python scripts/10_visium.py
-§§§
+```
 
-本次复算使用现有 Python 3.10 与 R 4.4.2 环境，所附环境文件用于新建环境，并非完整依赖锁。不同平台或依赖版本可能改变聚类编号和模型结果。P1 的默认下载缓存在 §data/§，P2 的数据在 §results/kang/§，P4 的 §imc.h5ad§ 首次下载至输出根目录。
+本次复算使用现有 Python 3.10 与 R 4.4.2 环境，所附环境文件用于新建环境，并非完整依赖锁。不同平台或依赖版本可能改变聚类编号和模型结果。P1 的默认下载缓存在 `data/`，P2 的数据在 `results/kang/`，P4 的 `imc.h5ad` 首次下载至输出根目录。
