@@ -17,7 +17,18 @@ function open(event) {
   dialog.value.showModal()
 }
 let pictures = []
+let outlineObserver
+function followSection() {
+  const panel = document.querySelector('.VPDoc .aside-container')
+  const active = panel?.querySelector('.outline-link.active')
+  if (!active || !panel.clientHeight || panel.matches(':hover, :focus-within')) return
+  const { top, bottom } = active.getBoundingClientRect()
+  const box = panel.getBoundingClientRect()
+  if (bottom > box.bottom - 32) panel.scrollTop += bottom - box.bottom + 64
+  else if (top < box.top + 24) panel.scrollTop += top - box.top - 48
+}
 function cleanup() {
+  outlineObserver?.disconnect()
   for (const img of pictures) {
     img.removeEventListener('click', open)
     img.removeEventListener('keydown', open)
@@ -25,6 +36,12 @@ function cleanup() {
 }
 onContentUpdated(() => {
   cleanup()
+  const outline = document.querySelector('.VPDoc .aside-container')
+  if (outline) {
+    outlineObserver = new MutationObserver(followSection)
+    outlineObserver.observe(outline, { attributes: true, attributeFilter: ['class'], subtree: true })
+    followSection()
+  }
   pictures = document.querySelectorAll('.vp-doc img:not(a img)')
   for (const img of pictures) {
     img.tabIndex = 0

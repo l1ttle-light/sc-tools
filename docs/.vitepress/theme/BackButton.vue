@@ -1,4 +1,5 @@
 <script setup>
+import ReadingShelf from './ReadingShelf.vue'
 import { computed } from 'vue'
 import { useData, useRouter, withBase } from 'vitepress'
 import { atlas, navigation } from '../navigation.mjs'
@@ -46,5 +47,6 @@ function goBack() {
         <span v-else aria-current="page">{{ item.text }}</span>
       </template>
     </nav>
+    <ReadingShelf />
   </div>
 </template>

@@ -26,6 +26,33 @@ Rscript --vanilla scripts/07_kang.R
 
 [逐位去掉供体后重算这五个基因](./sensitivity) · [理解干扰素信号和标志变化](/biology/interferon)
 
+## 读出效应量，不把它当作每人的倍数
+
+P2 输出的 `logFC` 是模型在对数尺度的条件对比。换回倍数时用 `2^logFC`。例如 CD14 的 −2.476 对应约 0.180 倍，即在模型尺度上相对对照低约 82%。这既不是少了 82% 的单核细胞，也不是八个人各自都恰好下降 82%。
+
+ISG15 的 +7.667 对应约 203 倍。这个数会受对照基线很低的影响，不能只按倍数决定哪个基因最重要。先看八条配对线的绝对起点、方向和离散程度，再看校正值与[逐位剔除结果](./sensitivity)。
+
+### 从汇总表回查方向
+
+```r
+library(edgeR)
+y <- readRDS("results/kang/pseudobulk.rds")
+m <- read.csv("results/kang/samples.csv", row.names = 1)
+stopifnot(identical(colnames(y), rownames(m)))
+y <- y[rownames(read.csv("results/kang/cd14_de.csv", row.names = 1)), ]
+z <- cpm(calcNormFactors(DGEList(y)), log = TRUE)
+pair <- function(g) {
+  v <- tapply(z[g, ], list(m$donor, m$condition), mean)
+  d <- v[, "stim"] - v[, "ctrl"]
+  c(higher = sum(d > 0), lower = sum(d < 0), tied = sum(d == 0))
+}
+sapply(c("ISG15", "MX1", "CD14"), pair)
+```
+
+本次输出中，`ISG15` 和 `MX1` 各有 8 对升高、0 对降低，`CD14` 有 0 对升高、8 对降低，均无并列。这里直接比较每位供体两列的数值，与[去掉一位供体后重新拟合](./sensitivity)是两种不同的核查。
+
+配对图使用的是带先验计数的对数每百万计数，便于展示低表达值；模型检验使用的是计数、偏移和离散度。两套量回答相近但不相同的问题，所以逐人的图上差值取平均不必等于回归系数。
+
 ## 可以怎样表述
 
 在本组供体与既有注释下，CD14 阳性单核细胞显示一致的干扰素应答转录变化。不能把 CD14 表达下降解释为该类细胞绝对数量减少；也不能从这一批样本推断所有人群。若用 CD14 表达重新筛选处理组，还可能引入条件相关的选择偏差。

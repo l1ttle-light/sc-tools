@@ -481,6 +481,28 @@
 .vp-doc abbr { text-decoration: underline dotted var(--vp-c-brand-2); text-underline-offset: 3px; cursor: help; }
 .flow-strip span,.check-grid article,.path-grid a,.tool-grid a,.lesson-feature,.vp-doc p { overflow-wrap: anywhere; }
 .vp-doc table { font-size: 14px; }
+.vp-doc :is(th, td) { overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .vp-doc table {
+    overscroll-behavior-x: contain;
+    scrollbar-color: var(--vp-c-brand-2) var(--vp-c-default-soft);
+  }
+  .vp-doc table :is(th, td) {
+    padding: 8px 9px;
+    line-height: 1.6;
+    min-width: 6em;
+  }
+  .vp-doc table :is(th, td):first-child { min-width: 6.8em; }
+  .vp-doc table :is(th, td):last-child { min-width: 8em; }
+  .vp-doc table code { white-space: normal; }
+  .vp-doc table:has(th:nth-child(4)) :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    background: var(--vp-c-bg-soft);
+    box-shadow: 1px 0 var(--vp-c-divider);
+    max-width: 8em;
+  }
+}
 .vp-doc h2,.vp-doc h3 { letter-spacing: 0; }
 @media (min-width: 921px) and (max-width: 1440px) {
   .scanpy-panel { grid-template-columns: 1fr; }

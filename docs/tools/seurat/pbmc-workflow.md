@@ -94,6 +94,23 @@ cluster.markers <- FindAllMarkers(
   </article>
 </div>
 
+## 对账：从一个计数复原归一化表达
+
+在这个单文库的 Seurat v5 示例中，挑一个实际非零的基因，按前文的 `scale.factor` 手算。以下代码使用 [Seurat v5 的层接口](https://satijalab.org/seurat/articles/seurat5_essential_commands.html)。
+
+```r
+counts <- LayerData(pbmc, assay = "RNA", layer = "counts")
+expr <- LayerData(pbmc, assay = "RNA", layer = "data")
+cell <- colnames(counts)[1]
+gene <- rownames(counts)[which(counts[, cell] > 0)[1]]
+expect <- log1p(10000 * counts[gene, cell] / sum(counts[, cell]))
+print(c(gene = gene, cell = cell))
+stopifnot(isTRUE(all.equal(as.numeric(expect), as.numeric(expr[gene, cell]),
+                           tolerance = 1e-6)))
+```
+
+若不一致，先看 `Layers(pbmc[["RNA"]])`。多文库对象可能有多个以 `counts.` 开头的层，需指明同一文库的计数和表达层。再确认是否换过归一化方法或删过基因。这里分母是该细胞在**归一化当时**的总计数，不是选出的 2,000 个高变基因的和。`scale.data` 是按基因中心化、缩放后的值，不应该通过这项检查。
+
 ## 自检问题
 
 ::: details 1. `nFeature_RNA`、`nCount_RNA` 和 `percent.mt` 分别对应什么 QC 含义？

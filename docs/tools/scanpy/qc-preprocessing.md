@@ -83,6 +83,26 @@ sc.pp.scale(adata, max_value=10)
 
 这里先备份对数归一化矩阵，供[标志基因排序](./clustering-annotation)使用。回归掉总计数或线粒体比例在教程中常见，但不应无脑使用。因为这些技术指标有时和真实细胞状态相关，过度回归可能擦掉生物信号。
 
+## 同一个 5% 为什么不是同一个问题？
+
+教学例：一个条形码有 100 个计数，其中 5 个来自线粒体；另一个有 10,000 个计数，其中 500 个来自线粒体。两者都是 5%，但少捕获 1 个线粒体分子、其他分子不变时，前者变成 4/99，后者是 499/9,999。按上面的严格小于号，两个原始条形码都会被排除。先标记再统计边界附近各样本的损失，比直接覆盖对象更容易发现异常。
+
+### 高变基因到底读哪一层？
+
+上文的默认 `seurat` 路线使用对数归一化值。以下是**替代对照**，放在回归、缩放之前执行，不覆盖默认选择。`seurat_v3` 读取原始计数，需要额外安装 `scikit-misc`。[参数与输入要求](https://scanpy.scverse.org/en/1.11.x/generated/scanpy.pp.highly_variable_genes.html)
+
+```python
+first = set(adata.var_names[adata.var["highly_variable"]])
+alt = sc.pp.highly_variable_genes(
+    adata, layer="counts", flavor="seurat_v3",
+    n_top_genes=len(first), inplace=False,
+)
+second = set(alt.index[alt["highly_variable"]])
+print(len(first & second), len(first | second), sorted(first - second)[:8])
+```
+
+先让两套名单长度相近，再比较交集。若只在一套出现的基因主要来自某个样本，下一步查样本内均值和检出率，再决定是否分批选基因。两套名单不同并不能说明其中一套错了。
+
 ## 自检问题
 
 ::: details 1. 为什么 QC 阈值最好按样本分别检查？

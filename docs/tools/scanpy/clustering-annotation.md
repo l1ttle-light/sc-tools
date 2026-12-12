@@ -71,6 +71,23 @@ sc.pl.umap(adata, color=["cell_type"])
   <p>如果一个细胞群同时表达多个谱系标志基因，先标成不确定或混合，比强行命名更诚实。后续可以回查双细胞、批次、细胞周期或亚群分辨率。</p>
 </div>
 
+## 群号变了，细胞真的分开了吗？
+
+固定邻居图和随机种子，仅改变分辨率。先看每个旧群的去向，再看新群来自哪里。不要按编号直接匹配第 3 群和第 3 群。
+
+```python
+import pandas as pd
+
+for res, key in [(0.5, "low"), (1.0, "high")]:
+    sc.tl.leiden(adata, resolution=res, random_state=42, key_added=key)
+tab = pd.crosstab(adata.obs["low"], adata.obs["high"])
+print(tab)
+print(tab.div(tab.sum(axis=1), axis=0).round(2))
+print(tab.div(tab.sum(axis=0), axis=1).round(2))
+```
+
+假设旧群 A 的 100 个细胞有 90 个进入新群 X，按行是 90%；若 X 有 300 个细胞，按列 A 只占 30%。这说明 A 大多仍在一起，但 X 并不是 A 的简单改名。对于这种情况，回到全基因表达比较 X 内不同来源的细胞，并检查它们是否集中在同一文库。再读[邻居集合是否稳定](/algorithms/pca-knn#neighbor-overlap)，那里改变的是构图输入。
+
 ## 自检问题
 
 ::: details 1. PCA、邻居图、UMAP、Leiden 之间是什么关系？

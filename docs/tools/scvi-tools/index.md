@@ -44,6 +44,17 @@ scvi-tools 是 scverse 生态中的深度生成模型工具箱，常用于批次
   </article>
 </div>
 
+## 选模型前，先看每种观测是否真的存在
+
+| 手上的数据 | 可以先考虑 | 必须再核对 |
+| --- | --- | --- |
+| 只有 RNA 计数 | SCVI | 批次和条件有无交叉 |
+| RNA 外还有部分可靠类型标签 | SCANVI | 哪些是未知标签，参考是否覆盖目标谱系 |
+| RNA 和抗体衍生标签 | TOTALVI | 抗体面板、对应细胞、缺测与零值 |
+| RNA 与染色质可及性 | MULTIVI | 模态配对关系和特征顺序 |
+
+只拿到一种模态时，不要把全零数组补成另一种“已测量”的模态。未测量与测量后计数为零提供的证据不同。模型的选择应来自实际的观测设计，参见[模型目录](https://docs.scvi-tools.org/en/stable/api/models.html)。
+
 ## 资料来源
 
 - [scvi-tools documentation](https://docs.scvi-tools.org/)

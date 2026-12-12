@@ -32,3 +32,22 @@ head(edges[, c("source", "target", "ligand", "receptor", "prob", "pval")])
 先查单条边在各样本的表达覆盖，再比较 `obj@net$count`（条数）与 `obj@net$weight`（权重）。两张图排序不同并不矛盾。若一组缺失接收细胞，就不能把“没有估计值”当作通讯被抑制。
 
 [方法比较](/methods/interpretation) · [空间邻近的边界](/practice/spatial) · [官方仓库](https://github.com/jinworks/CellChat)
+
+## 从汇总结果回查一对细胞群
+
+下面接续上面的对象，按名称取出第一组发送者与接收者。先检查分数和置换结果两张数组是否共用同一套顺序，再比较过滤前后的项数。
+
+```r
+s <- obj@net$prob
+p <- obj@net$pval
+stopifnot(identical(dimnames(s), dimnames(p)))
+from <- dimnames(s)[[1]][1]
+to <- dimnames(s)[[2]][1]
+audit <- data.frame(pair = dimnames(s)[[3]],
+                    score = s[from, to, ], pval = p[from, to, ])
+audit$kept <- audit$score > 0 & audit$pval < 0.05
+print(head(audit[order(-audit$score), ]))
+print(c(recount = sum(audit$kept), network = obj@net$count[from, to]))
+```
+
+这里核对的是 P7 所用版本的默认汇总分支。若两个数不同，先对照版本、阈值是否包含等号、是否只选了部分信号通路以及是否重新汇总过。若目标配体受体对连第三维名称都找不到，应回查数据库和候选筛选，不能把它记为零分。

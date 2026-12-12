@@ -15,13 +15,17 @@ function visit(dir) {
     const ids = new Set()
     pages.set(file, ids)
     const page = new URL(relative(root, file), home)
-    const nav = { sections: 0, currentLinks: 0, crumbs: 0, back: 0 }
+    const nav = { sections: 0, currentLinks: 0, crumbs: 0, back: 0, save: 0 }
     function inspect(node, inSidebar = false) {
       const attr = name => node.props?.find(p => p.name === name)?.value?.content
       if (attr('id') === 'VPSidebarNav') inSidebar = true
       if (attr('aria-current') === 'location') nav.sections++
       if (attr('aria-current') === 'page') nav.crumbs++
       if (attr('class')?.split(' ').includes('page-back-button')) nav.back++
+      if (attr('class')?.split(' ').includes('save-page')) nav.save++
+      if (attr('class') === 'related-reading' && !node.children.some(c => c.tag === 'a')) {
+        errors.push([file, 'empty reading route'])
+      }
       for (const prop of node.props || []) {
         const value = prop.value?.content
         if (!value) continue
@@ -51,7 +55,7 @@ function visit(dir) {
       parseMode: 'html', isVoidTag: tag => /^(meta|link|input|br|img|hr|source|wbr)$/.test(tag)
     }))
     const expected = file === join(root, 'index.html') ? 0 : 1
-    if (nav.sections !== 1 || nav.back !== expected || nav.crumbs !== expected || nav.currentLinks !== expected) {
+    if (nav.sections !== 1 || nav.back !== expected || nav.save !== expected || nav.crumbs !== expected || nav.currentLinks !== expected) {
       errors.push([file, 'inconsistent navigation', nav])
     }
   }

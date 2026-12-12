@@ -61,6 +61,22 @@ adata.var_names_make_unique()
   </article>
 </div>
 
+## 读入后立即做一次对账
+
+在一个 10x 目录中，矩阵文件通常按基因 × 条形码存放，Scanpy 对象则是细胞 × 基因。不要仅凭“较大的那一维”猜方向：大队列里细胞数完全可能多于基因数。先对一行、一列和总数：
+
+```python
+import numpy as np
+
+assert adata.obs_names.is_unique and adata.var_names.is_unique
+print(adata.shape, adata.obs_names[:3], adata.var_names[:3])
+print(adata.var.head(3))
+print(adata.X[0, :].sum(), adata.X[:, 0].sum())
+assert np.isclose(adata.X.sum(axis=0).sum(), adata.X.sum(axis=1).sum())
+```
+
+最后一行只检查内部求和一致性，转置后也会通过。更有用的外部核对是：条形码文件行数是否等于 `n_obs`；若只读基因表达，特征文件要先排除抗体标签再与 `n_vars` 比。合并样本时相同条形码可重复出现，应以“文库编号 + 原条形码”作索引，并把两部分保留成单独的列。
+
 ## 自检问题
 
 ::: details 1. 为什么读取基因符号后还要让 var names 唯一？

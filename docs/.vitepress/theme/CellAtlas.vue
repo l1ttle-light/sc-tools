@@ -1,3 +1,8 @@
+<script>
+// Keep filter text in memory only, never in shareable URLs or analytics.
+const lastFilter = { query: '', group: '' }
+</script>
+
 <script setup>
 import { computed, ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import cells from './cells.json'
@@ -9,13 +14,24 @@ const selected = ref('')
 function locate() {
   selected.value = window.location.hash.slice(1)
   if (cells.some(cell => cell.slug === selected.value)) {
-    query.value = ''
-    group.value = ''
+    if (!filtered.value.some(cell => cell.slug === selected.value)) {
+      query.value = ''
+      group.value = ''
+    }
     nextTick(() => document.getElementById(selected.value)?.scrollIntoView())
   }
 }
-onMounted(() => { locate(); window.addEventListener('hashchange', locate) })
-onBeforeUnmount(() => window.removeEventListener('hashchange', locate))
+onMounted(() => {
+  query.value = lastFilter.query
+  group.value = lastFilter.group
+  locate()
+  window.addEventListener('hashchange', locate)
+})
+onBeforeUnmount(() => {
+  lastFilter.query = query.value
+  lastFilter.group = group.value
+  window.removeEventListener('hashchange', locate)
+})
 const groups = [...new Set(cells.map(c => c.group))]
 const filtered = computed(() => {
   const words = query.value.trim().toUpperCase().split(/[\s,，、]+/).filter(Boolean)

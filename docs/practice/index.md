@@ -36,3 +36,15 @@ python scripts/10_visium.py
 - **网络能否验证机制**：[CellChat 论文](/papers/cellchat) → [算法拆解](/algorithms/cellchat) → [P7 单样本网络](./communication)。从数据库候选读到置换阈值。
 
 完成 P2 并安装 P7 的额外依赖后运行 `Rscript --vanilla scripts/11_cellchat.R`。P6、P7 都已完成时，可用 `Rscript --vanilla scripts/13_case_tables.R` 导出两个交互图的汇总数据。
+
+## 七个案例之间，哪些结果能接着用？
+
+| 路线 | 固定什么 | 改变什么 | 对照文件或结果 |
+| --- | --- | --- | --- |
+| [P1](./raw-matrix-to-report) | 一个外周血样本的细胞 | 标志组合、主成分数 | 逐细胞共检出、邻居交集 |
+| [P2](./paired) → [P6](./sensitivity) | 同一套供体与细胞类型定义 | 每次移除一个完整配对 | 全模型与八组系数 |
+| [P3](./integration) | 同一批细胞 | 构图表示 | 混合程度和类型保留 |
+| [P4](./tumor) 与 [P5](./spatial) | 同一成像视野 | 统计分母和邻居数 | 细胞占比、空间结构 |
+| [P7](./communication) | 同一输入与候选库 | 置换次数 | 非零得分和通过条目 |
+
+P4 到 P5 沿用同一个成像视野，从细胞计数转到有方向的相邻关系。P5 后半的小鼠脑切片则是另一份数据，不能把点位对应到前面的单细胞。P2 到 P6 则需要保留同一套汇总计数与样本表。复算前先明确是要重建上游输入，还是只改变一项设置。

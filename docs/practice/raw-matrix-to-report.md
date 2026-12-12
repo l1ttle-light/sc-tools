@@ -60,6 +60,62 @@ scDblFinder 另标记 129 个疑似双细胞，保留以便复核，并非确认
 
 脚本在每群前 30 个正向候选中匹配预设组合，只有一个谱系达到至少两个匹配时才命名。第 0 和第 5 群保留 `Review`。规则仅用于本例，其他输入默认全部待复核。结果列为 `cell_type_guess`，不会冒充人工确认的 `cell_type`。
 
+## 同一细胞中的标志联合检出 {#joint-detection}
+
+标志表中的 `score` 比较群与群，不能给出同一个条形码里出现几个标志。要验证“第 3 群和第 5 群都富集 NKG7，所以都属于同一种细胞”这一说法，先回到过滤后的计数层。下面从最终对象读取五个基因，仅对这五列转为稠密矩阵。
+
+<script setup>
+import DetectionPlot from '../.vitepress/theme/DetectionPlot.vue'
+</script>
+
+<DetectionPlot />
+
+先选“单基因”：第 5 群 158 个细胞全部检出 NKG7，第 3 群是 290/317。换成“严格”，两群的相对顺序反过来。第 5 群从宽松的 70 个降至严格的 14 个，其中 51 个是检出 NKG7 和 CD3E、未检出 CD3D，另 5 个只满足相反的组合。这些细胞未必属于同一种生物学情况，需回查其他 T 细胞标志与每个条形码的测序深度。
+
+::: details 从 P1 最终对象复算图中全部数值
+
+```python
+import os
+from pathlib import Path
+import anndata as ad
+import pandas as pd
+
+root = Path(os.getenv("SC_OUTPUT", "."))
+a = ad.read_h5ad(root / "data/processed/processed_scanpy.h5ad")
+genes = ["NKG7", "GNLY", "CD3D", "CD3E", "KLRD1"]
+m = a[:, genes].layers["counts"]
+x = pd.DataFrame(m.toarray() if hasattr(m, "toarray") else m,
+                 columns=genes, index=a.obs_names).gt(0)
+x["宽松"] = x.NKG7 & (x.CD3D | x.CD3E)
+x["严格"] = x.NKG7 & x.CD3D & x.CD3E
+x["颗粒组合"] = x.NKG7 & x.GNLY
+x["总数"] = 1
+tables = {}
+for key, part in [("all", x), ("filtered", x[a.obs.doublet_call != "doublet"])]:
+    table = part.groupby(a.obs.leiden, observed=True).sum()
+    tables[key] = table[["总数", "NKG7", "宽松", "严格", "颗粒组合"]].rename(
+        columns={"总数": "total", "宽松": "either", "严格": "both", "颗粒组合": "pair"}
+    ).to_dict(orient="index")
+    print(table)
+```
+
+:::
+
+| 本次结果 | 第 3 群 | 第 5 群 |
+|---|---:|---:|
+| 总数 | 317 | 158 |
+| 宽松 / 严格 | 277 / 195 | 70 / 14 |
+| 颗粒组合 | 86 | 151 |
+| 暂去双细胞标记后，宽松 / 剩余总数 | 249 / 286 | 63 / 148 |
+
+复算时若编号不同，先用群大小和多个标志对齐，再比较结果。`KLRD1` 在两群各检出 47 和 88 个，绝对数要配合分母阅读。第 5 群的颗粒组合很突出，但仍有 T 相关信号，保留 `Review` 是提醒读者继续检查，不是模型发现了一种叫作 Review 的细胞。
+
+::: details 检查：为何使用 counts 而不是回归后矩阵？
+这里的“检出”指至少观察到一个分子。中心化后的零是相对于均值的位置，正值不再代表该基因是否被检出。对数归一化若没有插补、加背景或中心化，一般保留零的位置，但计数层能把判据写得最明确。
+:::
+
+[怎样解释两种判据的差别](/methods/annotation) · [更换主成分后邻居还一样吗？](/algorithms/pca-knn#neighbor-overlap)
+
 ## 源码核对
 
 ::: details 细胞识别与双细胞标记

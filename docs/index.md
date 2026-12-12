@@ -15,6 +15,12 @@
   </figure>
 </div>
 
+<script setup>
+import ReadingShelf from './.vitepress/theme/ReadingShelf.vue'
+</script>
+
+<ReadingShelf />
+
 ## 按研究问题出发
 
 | 现在的问题 | 推荐阅读顺序 |
@@ -24,6 +30,12 @@
 | 想知道组间差异是否可信 | [独立重复](/statistics/design) → [差异表达与组成](/methods/comparisons) → [配对案例](/practice/paired) → [逐供体重算](/practice/sensitivity) |
 | 看到干扰素应答，能找到信号来源吗？ | [应答机制](/biology/interferon) → [通讯推断](/algorithms/cellchat) → [候选网络](/practice/communication) → [论文读图](/papers/cellchat) |
 | 多批数据整合后差异消失了 | [近邻图](/algorithms/pca-knn) → [整合对照](/practice/integration) → [结果解释](/papers/kang) |
+
+## 首页这张图，怎样读出一个结论？
+
+从图里的第 3 群和第 5 群开始。两群都有 `NKG7` 阳性细胞，但这是两群共有的线索，还不能区分身份。在 [PBMC3k 交互图](/practice/raw-matrix-to-report#joint-detection)里，要求同一细胞同时检出 `NKG7`、`CD3D` 和 `CD3E`，第 3 群有 **195/317**，第 5 群只有 **14/158**。
+
+这条差异支持优先复核第 3 群的 T 细胞谱系。第 5 群还要看哪些标志？为什么不能把那 14 个条形码全部判作双细胞？带着这两个问题对照[细胞图谱](/biology/common-cell-types)和[注释证据](/methods/annotation)。
 
 ## 系统学习
 

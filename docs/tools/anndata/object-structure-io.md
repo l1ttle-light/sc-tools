@@ -26,8 +26,16 @@ AnnData 可以理解为一个“矩阵 + 两张表 + 若干结果仓库”。如
     <span>细胞级多维结果。PCA、UMAP、t-SNE 和空间坐标通常在这里。</span>
   </article>
   <article>
+    <strong>obsp</strong>
+    <span>细胞之间的成对关系，行列同时对齐细胞。例如 Scanpy 的距离矩阵和加权邻接矩阵。</span>
+  </article>
+  <article>
+    <strong>varm</strong>
+    <span>按基因对齐的多维结果，例如保留在完整特征轴上的主成分载荷。</span>
+  </article>
+  <article>
     <strong>uns</strong>
-    <span>非结构化结果。邻居图、标志基因排序、绘图颜色和参数经常在这里。</span>
+    <span>非结构化结果。邻居图的参数与键名、标志基因排序和绘图颜色经常在这里。</span>
   </article>
 </div>
 
@@ -73,6 +81,26 @@ Python 与 R 生态互转常用 `.h5ad`、`.h5seurat`、`.h5` 或 loom 等格式
 3. 原始计数是否仍然存在。
 4. 细胞群/细胞类型元数据是否保留。
 5. UMAP/PCA 坐标是否被正确映射。
+
+## 切片实验：为什么删了基因还能画出来？
+
+假设三列依次是 A、B、C，先备份再只保留 A、C。行切片会同步筛选细胞，列切片对 `layers` 和 `raw` 的作用却不一样。先猜下面三个形状，再执行这段独立示例。[AnnData 的 raw 约定](https://anndata.scverse.org/en/stable/generated/anndata.AnnData.raw.html)
+
+```python
+import anndata as ad
+import numpy as np
+
+toy = ad.AnnData(np.array([[3, 0, 2], [1, 5, 0]], dtype=float))
+toy.var_names = ["A", "B", "C"]
+toy.layers["counts"] = toy.X.copy()
+toy.X = np.log1p(toy.X)
+toy.raw = toy.copy()
+sub = toy[[1], ["A", "C"]].copy()
+print(sub.shape, sub.layers["counts"].shape, sub.raw.shape)
+print(sub.raw[:, "B"].X)
+```
+
+结果是 `(1, 2), (1, 2), (1, 3)`。B 在第二个细胞的原计数是 5，快照里却是 `log(6) ≈ 1.792`。这次只为展示切片而取对数，没有做文库归一化。由此可见，**能找到 B 和能找回 B 的原始计数是两件事**。若后续要按样本汇总全基因计数，要在截列前保留完整对象；把子集的 `counts` 改个名字并不能补回 B。
 
 ## 自检问题
 

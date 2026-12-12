@@ -1,0 +1,118 @@
+{
+  "all": {
+    "0": {
+      "total": 1136,
+      "NKG7": 154,
+      "either": 147,
+      "both": 106,
+      "pair": 16
+    },
+    "1": {
+      "total": 478,
+      "NKG7": 92,
+      "either": 14,
+      "both": 1,
+      "pair": 17
+    },
+    "2": {
+      "total": 340,
+      "NKG7": 28,
+      "either": 5,
+      "both": 1,
+      "pair": 4
+    },
+    "3": {
+      "total": 317,
+      "NKG7": 290,
+      "either": 277,
+      "both": 195,
+      "pair": 86
+    },
+    "4": {
+      "total": 160,
+      "NKG7": 52,
+      "either": 10,
+      "both": 1,
+      "pair": 9
+    },
+    "5": {
+      "total": 158,
+      "NKG7": 158,
+      "either": 70,
+      "both": 14,
+      "pair": 151
+    },
+    "6": {
+      "total": 36,
+      "NKG7": 12,
+      "either": 4,
+      "both": 2,
+      "pair": 3
+    },
+    "7": {
+      "total": 13,
+      "NKG7": 2,
+      "either": 1,
+      "both": 0,
+      "pair": 0
+    }
+  },
+  "filtered": {
+    "0": {
+      "total": 1084,
+      "NKG7": 144,
+      "either": 137,
+      "both": 99,
+      "pair": 15
+    },
+    "1": {
+      "total": 463,
+      "NKG7": 88,
+      "either": 11,
+      "both": 0,
+      "pair": 15
+    },
+    "2": {
+      "total": 328,
+      "NKG7": 26,
+      "either": 3,
+      "both": 0,
+      "pair": 3
+    },
+    "3": {
+      "total": 286,
+      "NKG7": 262,
+      "either": 249,
+      "both": 172,
+      "pair": 75
+    },
+    "4": {
+      "total": 157,
+      "NKG7": 50,
+      "either": 9,
+      "both": 0,
+      "pair": 9
+    },
+    "5": {
+      "total": 148,
+      "NKG7": 148,
+      "either": 63,
+      "both": 12,
+      "pair": 141
+    },
+    "6": {
+      "total": 30,
+      "NKG7": 10,
+      "either": 2,
+      "both": 0,
+      "pair": 2
+    },
+    "7": {
+      "total": 13,
+      "NKG7": 2,
+      "either": 1,
+      "both": 0,
+      "pair": 0
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
 import { withBase } from 'vitepress'
+import RelatedReading from './RelatedReading.vue'
 import ReaderTools from './ReaderTools.vue'
 import CellAtlas from './CellAtlas.vue'
 import { h } from 'vue'
@@ -17,7 +18,7 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'doc-before': () => h(BackButton),
-      'doc-after': () => h(ReaderTools)
+      'doc-after': () => [h(RelatedReading), h(ReaderTools)]
     })
   }
 }

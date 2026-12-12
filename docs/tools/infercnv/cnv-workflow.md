@@ -90,6 +90,30 @@ adata.obs[["cell_type"]].to_csv(
 4. 与标志基因、样本来源、病理信息和 DNA 层证据互相验证。
 5. 不要把 inferCNV 当作精确断点或小片段 CNV 检测。
 
+## 运行前：三张表能否对齐？
+
+先导出下面的文件并准备基因排序表，再运行本节检查，最后创建 R 对象。以下沿用小数据示例；排序表为无表头的基因、染色体、起点、终点四列。
+
+```r
+root <- "results/infercnv"
+x <- read.delim(file.path(root, "counts_matrix.tsv"), row.names = 1,
+                check.names = FALSE)
+a <- read.delim(file.path(root, "cell_annotations.tsv"), header = FALSE)
+g <- read.delim(file.path(root, "gene_order.tsv"), header = FALSE)
+stopifnot(ncol(a) == 2, ncol(g) == 4, !anyDuplicated(a[[1]]),
+          !anyDuplicated(colnames(x)), !anyDuplicated(g[[1]]),
+          setequal(colnames(x), a[[1]]), all(g[[3]] <= g[[4]]))
+print(table(a[[2]]))
+print(head(setdiff(rownames(x), g[[1]])))
+print(table(g[[2]], g[[1]] %in% rownames(x)))
+```
+
+总重叠率高也可能有局部盲区。最后一张表按染色体显示哪些排序表条目在计数里缺失。若某条染色体覆盖极少，在图上记作“信息不足”，不能按“没有改变”解读。基因符号与稳定编号混用时，先核对注释版本和一对多映射，不应简单删去重复符号。
+
+### 反向检查参考群
+
+轮流将一类参考群当作待测对象，用其余参考群估计背景。若正常谱系间也出现与目标群相似的长段偏移，优先考虑谱系特异表达或背景选择的影响。保留每次使用的细胞清单与独立输出目录，避免复用上次运行的中间文件。
+
 ## 自检问题
 
 ::: details 1. 你的参考细胞群是否足够可信？

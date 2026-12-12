@@ -13,6 +13,36 @@
 | ISGF3 / ISRE | 干扰素刺激基因因子 3 / 干扰素刺激应答元件 | [干扰素信号](/biology/interferon) |
 | BH | Benjamini-Hochberg 多重检验校正 | [阈值和稳定性](/statistics/sensitivity) |
 
+## 中英文对照：容易混用的词
+
+| 中文 | 英文或代码 | 判别要点 |
+| --- | --- | --- |
+| 原始计数 | raw counts | [AnnData](/tools/anndata/object-structure-io) 的 `raw` 只是快照，不承诺计数单位 |
+| 按样本汇总 | pseudobulk | 按供体、条件和类型把细胞计数求和，保留重复 |
+| 检出率 | detection rate | 至少检出一次的细胞比例，不是该基因在总计数中的占比 |
+| 细胞丰度 | abundance | [组成变化](/methods/comparisons)依赖分母，不等于表达差异 |
+| 技术批次 | batch | 采集或处理来源，不能默认等同于供体或实验条件 |
+| 对数倍数变化 | log fold change | 分子、分母调换时符号相反；对数底决定数值 |
+| 邻接矩阵 | adjacency matrix | 行列都对应细胞或点位，边权不一定是距离 |
+| 逆离散度 | inverse dispersion | [负二项模型](/algorithms/scvi/)中需核对方差参数化 |
+| 标签置换 | label permutation | 交换什么标签决定所检验的零假设 |
+| 逐一剔除 | leave-one-out | [P6](/practice/sensitivity)去掉的是一位供体的完整配对 |
+
+## 核心论文与引用导出
+
+<a :href="$docPath('/core-studies.bib')" download>下载核心论文 BibTeX（6 篇）</a>
+
+| 主题与期刊 | 原文 DOI | 对应阅读 |
+| --- | --- | --- |
+| Kang 等，2018，Nature Biotechnology | [10.1038/nbt.4042](https://doi.org/10.1038/nbt.4042) | [多供体设计](/papers/kang) |
+| Squair 等，2021，Nature Communications | [10.1038/s41467-021-25960-2](https://doi.org/10.1038/s41467-021-25960-2) | [差异表达假阳性](/papers/squair) |
+| Jin 等，2021，Nature Communications | [10.1038/s41467-021-21246-9](https://doi.org/10.1038/s41467-021-21246-9) | [通讯图阅读](/papers/cellchat) |
+| Korsunsky 等，2019，Nature Methods | [10.1038/s41592-019-0619-0](https://doi.org/10.1038/s41592-019-0619-0) | [Harmony](/algorithms/harmony/) |
+| Lopez 等，2018，Nature Methods | [10.1038/s41592-018-0229-2](https://doi.org/10.1038/s41592-018-0229-2) | [scVI](/algorithms/scvi/) |
+| Wolf 等，2018，Genome Biology | [10.1186/s13059-017-1382-0](https://doi.org/10.1186/s13059-017-1382-0) | [Scanpy](/tools/scanpy/) |
+
+条目来自 [Crossref](https://www.crossref.org/)。Kang 论文在线发表于 2017 年 12 月，卷期使用 2018 年。论文解释方法设计，当前接口与默认参数仍应核对对应软件版本。
+
 ## 官方资料
 
 - [Scanpy documentation](https://scanpy.readthedocs.io/)

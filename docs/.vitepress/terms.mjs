@@ -17,6 +17,18 @@ const terms = {
   ISGF3: '干扰素刺激基因因子 3，由 STAT1、STAT2 和 IRF9 组成',
   ISRE: '干扰素刺激应答元件',
   BH: 'Benjamini-Hochberg 多重检验校正方法',
+  IFN: '干扰素，一组参与免疫信号传递的细胞因子',
+  ISG: '干扰素刺激基因',
+  DC: '树突状细胞',
+  APC: '抗原提呈细胞，需结合上下文确认缩写',
+  HLA: '人类白细胞抗原',
+  TSS: '转录起始位点',
+  KNN: 'K 近邻，按距离为每个观测选择邻居',
+  UTR: '非翻译区',
+  LFC: '对数倍数变化，需确认对数底和比较方向',
+  CPM: '每百万计数',
+  ATAC: '转座酶可及染色质测定',
+  ADT: '抗体衍生标签',
   NK: '自然杀伤细胞'
 }
 const pattern = new RegExp('\\b(' + Object.keys(terms).join('|') + ')\\b', 'g')

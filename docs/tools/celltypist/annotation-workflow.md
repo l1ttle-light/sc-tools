@@ -83,6 +83,24 @@ sc.tl.rank_genes_groups(adata, "leiden", method="wilcoxon")
   </article>
 </div>
 
+## 多数投票改了谁的标签？
+
+[多数投票](https://celltypist.readthedocs.io/en/latest/celltypist.annotate.html)把同一细分群内的逐细胞预测汇总，再赋回细胞。它不是第二个独立分类器。保留两列，按原预测标签统计改判的方向和比例。
+
+```python
+import pandas as pd
+
+labels = pred.predicted_labels.reindex(adata.obs_names)
+a, b = labels["predicted_labels"], labels["majority_voting"]
+assert a.notna().all() and b.notna().all()
+changed = a.astype(str) != b.astype(str)
+print(pd.crosstab(a, b))
+print(changed.groupby(a, observed=True).agg(["sum", "size", "mean"]))
+print(pd.crosstab(adata.obs["leiden"], changed))
+```
+
+举例：1,000 个细胞里只改了 20 个，整体一致率有 98%。但若这 20 个刚好是某种稀有细胞的全部候选，该类就从投票结果里消失了。优先回看改判最集中的细分群，检查同一细胞内是否有成套的谱系标志，比较不同样本能否重复。没有外部真值时，把 98% 写成“一致率”，不要写成“准确率”。
+
 ## 自检问题
 
 ::: details 1. CellTypist 的参考模型是否匹配你的物种和组织？

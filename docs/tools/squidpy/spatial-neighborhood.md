@@ -73,6 +73,27 @@ Moran's I 可用于判断基因表达是否有空间聚集模式。实践中应�
   </article>
 </div>
 
+## 先读邻接矩阵，再读富集图
+
+```python
+import numpy as np
+
+w = adata.obsp["spatial_connectivities"].tocsr(copy=True)
+w.setdiag(0)
+w.eliminate_zeros()
+degree = np.diff(w.indptr)
+print(np.unique(degree, return_counts=True))
+print("isolated:", (degree == 0).sum(), "asymmetric entries:", (w != w.T).nnz)
+i = int(np.argmax(degree))
+print(adata.obs_names[i], adata.obs_names[w[i:i+1].indices])
+```
+
+对六边形网格的一圈邻域，组织边缘和缺损附近的点位常少于六个邻居。把低度数点画回切片：若沿边缘分布，可能是几何边界；若在组织中间形成一条缝，应排查裁剪和坐标。若两个独立切片的原点都在左上角，混在一起按坐标寻邻还会引入跨切片的假边。
+
+### 同一个基因，为什么 Moran 指数不能直接对照？
+
+二值邻接下，一个有六个邻居的点贡献六条单位权边；按行归一化后每条边权重约 1/6，一个只有两位邻居的点则每条占 1/2。比较 [Squidpy 的 transformation 参数](https://squidpy.scverse.org/en/stable/api/squidpy.gr.spatial_autocorr.html) 和 [P5 的构图方案](/practice/spatial) 时，应逐项对齐点位、表达层、边、权重和置换方法。只对齐基因名远远不够。
+
 ## 自检问题
 
 ::: details 1. `adata.obsm["spatial"]` 里的坐标代表点位还是单细胞？

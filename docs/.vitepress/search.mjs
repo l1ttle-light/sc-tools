@@ -1,0 +1,56 @@
+// Only the index uses these terms. Visible titles and anchor IDs stay unchanged.
+const topics = {
+  'biology/interferon.html': '干扰素 I型干扰素 一型干扰素 干扰素应答 IFN IFNB IFNAR ISG',
+  'biology/antigen-recognition-presentation.html': '抗原 抗原提呈 抗原呈递 交叉提呈 交叉呈递 MHC',
+  'biology/common-cell-types.html': '细胞图谱 细胞类型 常见细胞类型 标志基因 marker markers 细胞标记',
+  'biology/immunology-roadmap.html': '詹韦 Janeway 免疫学 免疫系统',
+  'biology/central-dogma-omics.html': '中心法则 基因组 转录组 代谢组 蛋白组 宏基因组 多组学',
+  'biology/sequencing-principles.html': '测序原理 测序技术 测序方法 UMI 条形码',
+  'methods/annotation.html': '细胞注释 细胞类型注释 手工注释',
+  'methods/comparisons.html': '差异表达 差异分析 差异表达分析 差异丰度 组成分析 pseudobulk 伪批量',
+  'methods/qc.html': '质量控制 质量评估 环境RNA 空液滴',
+  'algorithms/harmony/': '批次效应 批次校正 去批次 Harmony',
+  'algorithms/scvi/': '变分自编码器 生成模型 VAE ELBO scVI',
+  'algorithms/cellchat.html': '细胞通讯 细胞通信 配体受体 CellChat',
+  'algorithms/pca-knn.html': '主成分分析 主成分 PCA KNN 近邻图 邻居图',
+  'algorithms/umap-leiden.html': 'UMAP Leiden 聚类 社区发现',
+  'statistics/counts.html': '错误发现率 FDR 多重检验 负二项分布',
+  'statistics/design.html': '独立重复 伪重复 配对设计 混杂',
+  'statistics/sensitivity.html': '置换检验 置换 敏感性分析 蒙特卡洛 P值',
+  'practice/paired.html': '配对 配对分析 配对差异表达 edgeR P2',
+  'practice/raw-matrix-to-report.html': 'PBMC3k 可复现 实战模板 h5ad P1',
+  'practice/integration.html': '批次整合 数据整合 多样本整合 P3',
+  'practice/spatial.html': '空间邻域 空间分析 空间转录组 P5',
+  'tools/anndata/object-structure-io.html': 'AnnData 矩阵 数据结构 计数层 raw layers',
+  'tools/scanpy/qc-preprocessing.html': 'Scanpy 质控 质量控制 双细胞 双细胞检测 Scrublet 归一化 高变基因 HVG QC',
+  'tools/celltypist/annotation-workflow.html': '自动注释 CellTypist 多数投票',
+  'tools/infercnv/cnv-workflow.html': '拷贝数变异 拷贝数 CNV inferCNV',
+  'tools/common-tools/': '工具清单 常用工具 工具选择',
+  'references/': '术语 中英文对照 缩写 参考资料 参考文献 BibTeX'
+}
+
+const segmenter = new Intl.Segmenter('zh-CN', { granularity: 'word' })
+
+export function searchIndex(base) {
+  return {
+    options: {
+      fields: ['title', 'titles', 'text', 'topic', 'words'],
+      extractField(doc, field) {
+        if (field === 'topic') {
+          if (doc.titles.length) return ''
+          return topics[doc.id.slice(base.length).split('#')[0]] || ''
+        }
+        if (field === 'words') {
+          return Array.from(segmenter.segment(doc.title || ''))
+            .filter(word => word.isWordLike && word.segment.length > 1)
+            .map(word => word.segment).join(' ')
+        }
+        return doc[field]
+      }
+    },
+    searchOptions: {
+      boost: { topic: 14, title: 5, words: 3, text: 1, titles: 0.5 },
+      fuzzy: 0.1
+    }
+  }
+}

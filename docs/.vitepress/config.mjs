@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { buildSidebar } from './navigation.mjs'
+import { searchIndex } from './search.mjs'
 import { glossary } from './terms.mjs'
 
 const atlas = JSON.parse(readFileSync(new URL('./theme/cells.json', import.meta.url), 'utf8'))
@@ -18,6 +19,7 @@ export default {
     search: {
       provider: 'local',
       options: {
+        miniSearch: searchIndex(process.env.BASE_PATH || '/'),
         // The local indexer only sees Markdown files, not generated routes or Vue content.
         _render(source, env, md) {
           if (env.relativePath === 'biology/common-cell-types.md') {
