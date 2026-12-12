@@ -46,7 +46,7 @@
   </article>
 </div>
 
-[专题：免疫器官、信号与耐受](./immune-states) · [从一张配对图读干扰素应答](/practice/paired)
+[专题：免疫器官、信号与耐受](./immune-states) · [干扰素信号图](./interferon) · [从一张配对图读干扰素应答](/practice/paired)
 
 ## 推荐阅读顺序
 

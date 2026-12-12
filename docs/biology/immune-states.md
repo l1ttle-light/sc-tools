@@ -29,4 +29,4 @@
 
 <span id="ref-2">[2]</span> [跨组织细胞图谱综述](https://www.nature.com/articles/s41576-022-00449-w) · [肿瘤免疫微环境综述](https://www.nature.com/articles/s41591-018-0014-x)。
 
-[干扰素应答案例](/practice/paired) · [抗原提呈](./antigen-recognition-presentation) · [适应性免疫应答](./adaptive-effector-immunity)
+[I 型干扰素机制图](./interferon) · [干扰素应答案例](/practice/paired) · [抗原提呈](./antigen-recognition-presentation) · [适应性免疫应答](./adaptive-effector-immunity)

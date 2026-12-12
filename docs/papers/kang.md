@@ -24,3 +24,5 @@
 [P2 的配对图](/practice/paired)中，两项应答基因与 CD14 变化方向不同。这提示一个常见陷阱：用可能受条件影响的标志重新划群，再比较组间表达，可能改变纳入的细胞。复核时应把不同注释规则下的结果并列。
 
 [后续阅读：同一批数据的整合对照](/practice/integration)
+
+[八次逐供体重算](/practice/sensitivity) · [干扰素信号与应答](/biology/interferon)

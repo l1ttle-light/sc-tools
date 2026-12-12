@@ -6,6 +6,7 @@ dependencies:
   - python=3.11
   - scanpy=1.11.2
   - r-base>=4.4
+  - r-jsonlite
   - bioconductor-scdblfinder
   - bioconductor-dropletutils
   - bioconductor-edger

@@ -34,7 +34,11 @@ function visit(dir) {
       }
       for (const child of node.children || []) inspect(child)
     }
-    inspect(baseParse(readFileSync(file, 'utf8'), {
+    const html = readFileSync(file, 'utf8')
+    if (html.includes('§§§') || html.includes('&lt;&lt;&lt; ../../scripts/') || /<pre\b[^>]*>\s*<code[^>]*>\s*<\/code>/.test(html)) {
+      errors.push([file, 'unrendered code snippet'])
+    }
+    inspect(baseParse(html, {
       // VitePress repeats scoped data-v attributes on nested sidebar components.
       onError(err) { if (err.code !== 2) throw err },
       parseMode: 'html', isVoidTag: tag => /^(meta|link|input|br|img|hr|source|wbr)$/.test(tag)

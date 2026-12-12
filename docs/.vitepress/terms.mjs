@@ -13,6 +13,10 @@ const terms = {
   CNV: '拷贝数变异',
   VAE: '变分自编码器',
   ZINB: '零膨胀负二项分布',
+  IFNAR: 'I 型干扰素受体',
+  ISGF3: '干扰素刺激基因因子 3，由 STAT1、STAT2 和 IRF9 组成',
+  ISRE: '干扰素刺激应答元件',
+  BH: 'Benjamini-Hochberg 多重检验校正方法',
   NK: '自然杀伤细胞'
 }
 const pattern = new RegExp('\\b(' + Object.keys(terms).join('|') + ')\\b', 'g')

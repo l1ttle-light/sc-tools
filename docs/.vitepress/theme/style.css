@@ -349,3 +349,8 @@
   .home-hero h2 { font-size: 20px; }
   .home-hero p { font-size: 16px; }
 }
+
+.experiment { border-block: 1px solid var(--vp-c-divider); margin: 22px 0; padding: 18px 0; }
+.experiment figcaption { margin-top: 12px; color: var(--vp-c-text-2); font-size: 13px; line-height: 1.65; }
+.experiment select { border: 1px solid var(--sc-border); background: var(--vp-c-bg); color: inherit; padding: 5px 10px; border-radius: 5px; appearance: auto; font: inherit; font-size: 14px; max-width: 100%; }
+.experiment button:focus-visible, .experiment select:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }

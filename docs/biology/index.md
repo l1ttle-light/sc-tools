@@ -29,6 +29,10 @@
     <strong>固有免疫</strong>
     <span>屏障、补体、模式识别、炎症、干扰素、NK 细胞和固有淋巴样细胞。</span>
   </a>
+  <a :href="$docPath('/biology/interferon.html')">
+    <strong>I 型干扰素与细胞应答</strong>
+    <span>对照受体、信号传递与靶基因，区分信号来源和接收端应答。</span>
+  </a>
   <a :href="$docPath('/biology/antigen-recognition-presentation.html')">
     <strong>抗原识别与抗原提呈</strong>
     <span>BCR、TCR、MHC、抗原加工、交叉提呈和非经典抗原识别。</span>

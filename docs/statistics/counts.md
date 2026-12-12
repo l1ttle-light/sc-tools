@@ -33,4 +33,4 @@ P 值是零假设及其模型成立时，得到至少同样极端统计量的概
 
 ## 参考与实战
 
-[edgeR 用户指南](https://bioconductor.org/packages/release/bioc/html/edgeR.html) · [BH 原论文](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) · [实测配对结果](/practice/paired)
+[edgeR 用户指南](https://bioconductor.org/packages/release/bioc/html/edgeR.html) · [BH 原论文](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) · [实测配对结果](/practice/paired) · [敏感性与置换](./sensitivity)

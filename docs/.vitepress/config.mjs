@@ -71,13 +71,13 @@ export default {
         ['', '知识总览'], ['central-dogma-omics','中心法则与组学层级'], ['regulation','从基因调控到细胞命运'],
         ['sequencing-principles','测序与技术偏倚'], ['common-cell-types','细胞图谱与标志基因'],
         ['immunology-microenvironment','免疫系统与微环境'], ['immunology-roadmap','詹韦免疫学图谱'],
-        ['innate-immunity','固有免疫'], ['antigen-recognition-presentation','抗原识别与提呈'],
+        ['innate-immunity','固有免疫'], ['interferon','I 型干扰素与应答'], ['antigen-recognition-presentation','抗原识别与提呈'],
         ['lymphocyte-development-activation','淋巴细胞发育与活化'], ['adaptive-effector-immunity','适应性免疫应答'],
         ['immune-states','免疫器官、信号与耐受'], ['mucosal-disease-immunotherapy','黏膜免疫、疾病与治疗']
       ]),
       '/statistics/': section('statistics', [
         ['', '统计问题导航'], ['design', '实验设计与独立重复'], ['counts', '计数分布与统计推断'],
-        ['geometry','线性代数与贝叶斯推断']
+        ['geometry','线性代数与贝叶斯推断'], ['sensitivity','敏感性分析与置换检验']
       ]),
       '/methods/': section('methods', [
         ['', '从问题选择分析方法'], ['qc','液滴识别与质量控制'], ['annotation','降维、聚类与注释'],
@@ -102,13 +102,14 @@ export default {
       ].map(([slug, tool, page, title]) => ['/tools/' + slug + '/', section('tools/' + slug, [['', tool + ' 教程'], [page, title]])])),
       '/algorithms/': section('algorithms', [
         ['', '按任务选算法'], ['pca-knn', '主成分与近邻图'], ['umap-leiden', 'UMAP 与 Leiden'],
-        ['harmony/','Harmony'], ['scvi/','scVI']
+        ['harmony/','Harmony'], ['scvi/','scVI'], ['cellchat','CellChat 通讯模型']
       ]),
       '/practice/': section('practice', [
         ['', '案例总览'], ['raw-matrix-to-report', 'P1 · PBMC3k 质控与注释'], ['paired','P2 · 配对差异表达'],
-        ['integration','P3 · 三种表示对照'], ['tumor','P4 · 肿瘤免疫微环境'], ['spatial','P5 · 空间邻域']
+        ['integration','P3 · 三种表示对照'], ['tumor','P4 · 肿瘤免疫微环境'], ['spatial','P5 · 空间邻域'],
+        ['sensitivity','P6 · 逐供体重算'], ['communication','P7 · 通讯网络与置换']
       ]),
-      '/papers/': section('papers', [['','精读索引'], ['kang','Kang · 多供体应答'], ['squair','Squair · 假阳性']])
+      '/papers/': section('papers', [['','精读索引'], ['kang','Kang · 多供体应答'], ['squair','Squair · 假阳性'], ['cellchat','Jin · CellChat 读图']])
     },
     outline: {
       level: [2, 3],

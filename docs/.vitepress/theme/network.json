@@ -1,0 +1,549 @@
+{
+  "groups": ["B cells", "CD14+ Monocytes", "CD4 T cells", "CD8 T cells", "Dendritic cells", "FCGR3A+ Monocytes", "Megakaryocytes", "NK cells"],
+  "edges": [
+    {
+      "source": 6,
+      "target": 3,
+      "pair": "PF4_CXCR3",
+      "score": 0.0592616397474,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 6,
+      "target": 7,
+      "pair": "PF4_CXCR3",
+      "score": 0.05641445824817,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 1,
+      "target": 1,
+      "pair": "ANXA1_FPR1",
+      "score": 0.04874288949937,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 2,
+      "target": 1,
+      "pair": "ANXA1_FPR1",
+      "score": 0.03571310147581,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 3,
+      "target": 1,
+      "pair": "ANXA1_FPR1",
+      "score": 0.03884000829564,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 1,
+      "pair": "ANXA1_FPR1",
+      "score": 0.0485470441534,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 5,
+      "target": 1,
+      "pair": "ANXA1_FPR1",
+      "score": 0.04260190567171,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 6,
+      "target": 1,
+      "pair": "ANXA1_FPR1",
+      "score": 0.0289268222539,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 7,
+      "target": 1,
+      "pair": "ANXA1_FPR1",
+      "score": 0.03594811935574,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 1,
+      "target": 5,
+      "pair": "ANXA1_FPR1",
+      "score": 0.04674643120957,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 2,
+      "target": 5,
+      "pair": "ANXA1_FPR1",
+      "score": 0.0342311250229,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 3,
+      "target": 5,
+      "pair": "ANXA1_FPR1",
+      "score": 0.03723328566153,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 5,
+      "pair": "ANXA1_FPR1",
+      "score": 0.04655821487688,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 5,
+      "target": 5,
+      "pair": "ANXA1_FPR1",
+      "score": 0.04084617530762,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 6,
+      "target": 5,
+      "pair": "ANXA1_FPR1",
+      "score": 0.02771835929601,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 7,
+      "target": 5,
+      "pair": "ANXA1_FPR1",
+      "score": 0.03445673891623,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 5,
+      "pair": "LGALS9_HAVCR2",
+      "score": 0.004828462551046,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 0,
+      "pair": "LGALS9_CD44",
+      "score": 0.006980506560268,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 1,
+      "pair": "LGALS9_CD44",
+      "score": 0.01825137335327,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 2,
+      "pair": "LGALS9_CD44",
+      "score": 0.008301743976891,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 3,
+      "pair": "LGALS9_CD44",
+      "score": 0.008710073501357,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 4,
+      "pair": "LGALS9_CD44",
+      "score": 0.009855937591175,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 5,
+      "pair": "LGALS9_CD44",
+      "score": 0.01841886486311,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 6,
+      "pair": "LGALS9_CD44",
+      "score": 0.02124276311602,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 7,
+      "pair": "LGALS9_CD44",
+      "score": 0.008050119246765,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 4,
+      "pair": "LGALS9_P4HB",
+      "score": 0.003962048920269,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 0,
+      "target": 1,
+      "pair": "PPIA_BSG",
+      "score": 0.007721761660681,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 1,
+      "target": 1,
+      "pair": "PPIA_BSG",
+      "score": 0.005298048541798,
+      "p100": 0.01,
+      "p1000": 0.002
+    },
+    {
+      "source": 2,
+      "target": 1,
+      "pair": "PPIA_BSG",
+      "score": 0.007359980503495,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 1,
+      "pair": "PPIA_BSG",
+      "score": 0.0145797596871,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 5,
+      "target": 1,
+      "pair": "PPIA_BSG",
+      "score": 0.005499547029685,
+      "p100": 0.01,
+      "p1000": 0.002
+    },
+    {
+      "source": 6,
+      "target": 1,
+      "pair": "PPIA_BSG",
+      "score": 0.007009228849348,
+      "p100": 0.01,
+      "p1000": 0.001
+    },
+    {
+      "source": 7,
+      "target": 1,
+      "pair": "PPIA_BSG",
+      "score": 0.008132980018934,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 0,
+      "target": 3,
+      "pair": "PPIA_BSG",
+      "score": 0.004082419629409,
+      "p100": 0.1,
+      "p1000": 0.11
+    },
+    {
+      "source": 1,
+      "target": 3,
+      "pair": "PPIA_BSG",
+      "score": 0.002797805424092,
+      "p100": 0.11,
+      "p1000": 0.145
+    },
+    {
+      "source": 2,
+      "target": 3,
+      "pair": "PPIA_BSG",
+      "score": 0.003890480949074,
+      "p100": 0.1,
+      "p1000": 0.11
+    },
+    {
+      "source": 4,
+      "target": 3,
+      "pair": "PPIA_BSG",
+      "score": 0.007733366526247,
+      "p100": 0.06,
+      "p1000": 0.035
+    },
+    {
+      "source": 5,
+      "target": 3,
+      "pair": "PPIA_BSG",
+      "score": 0.002904490861236,
+      "p100": 0.11,
+      "p1000": 0.133
+    },
+    {
+      "source": 6,
+      "target": 3,
+      "pair": "PPIA_BSG",
+      "score": 0.003704456797563,
+      "p100": 0.08,
+      "p1000": 0.075
+    },
+    {
+      "source": 7,
+      "target": 3,
+      "pair": "PPIA_BSG",
+      "score": 0.004300666744721,
+      "p100": 0.09,
+      "p1000": 0.102
+    },
+    {
+      "source": 0,
+      "target": 4,
+      "pair": "PPIA_BSG",
+      "score": 0.007760430502279,
+      "p100": 0.17,
+      "p1000": 0.153
+    },
+    {
+      "source": 1,
+      "target": 4,
+      "pair": "PPIA_BSG",
+      "score": 0.005324645104816,
+      "p100": 0.29,
+      "p1000": 0.291
+    },
+    {
+      "source": 2,
+      "target": 4,
+      "pair": "PPIA_BSG",
+      "score": 0.007396851131914,
+      "p100": 0.22,
+      "p1000": 0.183
+    },
+    {
+      "source": 4,
+      "target": 4,
+      "pair": "PPIA_BSG",
+      "score": 0.01465226471362,
+      "p100": 0.02,
+      "p1000": 0.009
+    },
+    {
+      "source": 5,
+      "target": 4,
+      "pair": "PPIA_BSG",
+      "score": 0.005527149508088,
+      "p100": 0.26,
+      "p1000": 0.275
+    },
+    {
+      "source": 6,
+      "target": 4,
+      "pair": "PPIA_BSG",
+      "score": 0.007044354818556,
+      "p100": 0.15,
+      "p1000": 0.147
+    },
+    {
+      "source": 7,
+      "target": 4,
+      "pair": "PPIA_BSG",
+      "score": 0.00817369118639,
+      "p100": 0.12,
+      "p1000": 0.127
+    },
+    {
+      "source": 0,
+      "target": 5,
+      "pair": "PPIA_BSG",
+      "score": 0.009944338531473,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 1,
+      "target": 5,
+      "pair": "PPIA_BSG",
+      "score": 0.006827801400791,
+      "p100": 0.05,
+      "p1000": 0.041
+    },
+    {
+      "source": 2,
+      "target": 5,
+      "pair": "PPIA_BSG",
+      "score": 0.009479419660496,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 5,
+      "pair": "PPIA_BSG",
+      "score": 0.01873901598897,
+      "p100": 0,
+      "p1000": 0.001
+    },
+    {
+      "source": 5,
+      "target": 5,
+      "pair": "PPIA_BSG",
+      "score": 0.007087065821255,
+      "p100": 0.02,
+      "p1000": 0.032
+    },
+    {
+      "source": 6,
+      "target": 5,
+      "pair": "PPIA_BSG",
+      "score": 0.009028581435978,
+      "p100": 0.01,
+      "p1000": 0.009
+    },
+    {
+      "source": 7,
+      "target": 5,
+      "pair": "PPIA_BSG",
+      "score": 0.01047266983868,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 0,
+      "target": 6,
+      "pair": "PPIA_BSG",
+      "score": 0.01051576245884,
+      "p100": 0.07,
+      "p1000": 0.027
+    },
+    {
+      "source": 1,
+      "target": 6,
+      "pair": "PPIA_BSG",
+      "score": 0.007221448365728,
+      "p100": 0.25,
+      "p1000": 0.222
+    },
+    {
+      "source": 2,
+      "target": 6,
+      "pair": "PPIA_BSG",
+      "score": 0.01002439880448,
+      "p100": 0.08,
+      "p1000": 0.047
+    },
+    {
+      "source": 4,
+      "target": 6,
+      "pair": "PPIA_BSG",
+      "score": 0.01980569217389,
+      "p100": 0.02,
+      "p1000": 0.003
+    },
+    {
+      "source": 5,
+      "target": 6,
+      "pair": "PPIA_BSG",
+      "score": 0.00749554748945,
+      "p100": 0.22,
+      "p1000": 0.199
+    },
+    {
+      "source": 6,
+      "target": 6,
+      "pair": "PPIA_BSG",
+      "score": 0.009547891383373,
+      "p100": 0.06,
+      "p1000": 0.072
+    },
+    {
+      "source": 7,
+      "target": 6,
+      "pair": "PPIA_BSG",
+      "score": 0.01107411328734,
+      "p100": 0.04,
+      "p1000": 0.017
+    },
+    {
+      "source": 0,
+      "target": 7,
+      "pair": "PPIA_BSG",
+      "score": 0.01532322991122,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 1,
+      "target": 7,
+      "pair": "PPIA_BSG",
+      "score": 0.01053890249924,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 2,
+      "target": 7,
+      "pair": "PPIA_BSG",
+      "score": 0.01461054757044,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 4,
+      "target": 7,
+      "pair": "PPIA_BSG",
+      "score": 0.02873687171373,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 5,
+      "target": 7,
+      "pair": "PPIA_BSG",
+      "score": 0.01093753250092,
+      "p100": 0,
+      "p1000": 0
+    },
+    {
+      "source": 6,
+      "target": 7,
+      "pair": "PPIA_BSG",
+      "score": 0.01391910376611,
+      "p100": 0,
+      "p1000": 0.008
+    },
+    {
+      "source": 7,
+      "target": 7,
+      "pair": "PPIA_BSG",
+      "score": 0.01613267893924,
+      "p100": 0,
+      "p1000": 0
+    }
+  ]
+}

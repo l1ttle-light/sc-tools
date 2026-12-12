@@ -39,7 +39,7 @@
 
 ## 专题延伸
 
-[CellChat：读懂候选通讯网络](./cellchat) · [空间邻域实测](/practice/spatial) · [算法比较](/practice/integration)
+[CellChat：读懂候选通讯网络](./cellchat) · [通讯网络实测](/practice/communication) · [空间邻域实测](/practice/spatial) · [算法比较](/practice/integration)
 
 ## 基础工具
 

@@ -2,6 +2,8 @@
 
 CellChat 根据已知配体与受体关系及细胞群表达推断候选通讯。这里采用 [CellChat v2 官方示例](https://github.com/jinworks/CellChat/blob/main/tutorial/CellChat-vignette.Rmd) 的对象结构。下面是接口示例，不属于 PBMC3k 默认脚本。
 
+[查看可运行的单样本案例](/practice/communication) · [核对源码和公式](/algorithms/cellchat) · [论文图 3 精读](/papers/cellchat)
+
 ## 输入约定
 
 `expr` 是基因 × 细胞的非负归一化表达矩阵，`meta` 是以相同细胞名为行名的注释表，包含人工复核过的 `cell_type`。每次先分析一个可比较的样本。使用与物种相符的基因符号，不输入 PCA 坐标或中心化矩阵。

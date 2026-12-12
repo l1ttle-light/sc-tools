@@ -21,7 +21,8 @@
 |---|---|
 | 第一次拿到计数矩阵 | [测序原理](/biology/sequencing-principles) → [AnnData](/tools/anndata/object-structure-io) → [质控](/methods/qc) → [PBMC3k 案例](/practice/raw-matrix-to-report) |
 | 有一群细胞不知道怎么命名 | [标志基因反查](/biology/common-cell-types) → [注释证据](/methods/annotation) → [自动注释复核](/tools/celltypist/annotation-workflow) |
-| 想知道组间差异是否可信 | [独立重复](/statistics/design) → [差异表达与组成](/methods/comparisons) → [配对案例](/practice/paired) |
+| 想知道组间差异是否可信 | [独立重复](/statistics/design) → [差异表达与组成](/methods/comparisons) → [配对案例](/practice/paired) → [逐供体重算](/practice/sensitivity) |
+| 看到干扰素应答，能找到信号来源吗？ | [应答机制](/biology/interferon) → [通讯推断](/algorithms/cellchat) → [候选网络](/practice/communication) → [论文读图](/papers/cellchat) |
 | 多批数据整合后差异消失了 | [近邻图](/algorithms/pca-knn) → [整合对照](/practice/integration) → [结果解释](/papers/kang) |
 
 ## 系统学习
@@ -30,8 +31,8 @@
 2. [数学与统计学基础](/statistics/)：识别独立重复，理解计数、效应量和不确定性。
 3. [单细胞分析方法](/methods/)：为具体问题选择分析策略，判断证据的边界。
 4. [单细胞相关工具](/tools/)：在 Python 和 R 中组织数据、运行分析、复核输出。
-5. [算法详解](/algorithms/)：理解低维空间、聚类、批次整合的输入和假设。
-6. [实战模拟](/practice/)：复算公开数据，阅读质控图、配对图与整合对照图。
+5. [算法详解](/algorithms/)：理解低维空间、聚类、批次整合和细胞通讯的输入与假设。
+6. [实战模拟](/practice/)：复算公开数据，阅读质控图、配对图、整合对照图与通讯网络。
 7. [文献精读与复现](/papers/)：对照原论文、复算结果和仍需验证的解释。
 
 [常用术语与参考资料](/references/)

@@ -10,6 +10,8 @@
 | FDR | 错误发现率 | [统计推断](/statistics/counts) |
 | VAE / ELBO | 变分自编码器 / 证据下界 | [scVI](/algorithms/scvi/) |
 | BCR / TCR | B 细胞受体 / T 细胞受体 | [抗原识别](/biology/antigen-recognition-presentation) |
+| ISGF3 / ISRE | 干扰素刺激基因因子 3 / 干扰素刺激应答元件 | [干扰素信号](/biology/interferon) |
+| BH | Benjamini-Hochberg 多重检验校正 | [阈值和稳定性](/statistics/sensitivity) |
 
 ## 官方资料
 
@@ -56,6 +58,14 @@
 - Murphy, K. & Weaver, C. *Janeway's Immunobiology*. 9th ed. Garland Science (2017). 中文版：《詹韦免疫生物学：原书第九版》，科学出版社，2022。
 - Janeway, C. A. Jr. & Medzhitov, R. Innate immune recognition. *Annual Review of Immunology* 20, 197-216 (2002). [Annual Reviews](https://www.annualreviews.org/doi/10.1146/annurev.immunol.20.083001.084359)
 - Binnewies, M. et al. Understanding the tumor immune microenvironment (TIME) for effective therapy. *Nature Medicine* 24, 541-550 (2018). [Nature Medicine](https://www.nature.com/articles/s41591-018-0014-x)
+- [Blum 等，抗原加工途径，Annual Review of Immunology, 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC4026165/)
+- [Ivashkiv 与 Donlin，I 型干扰素应答的调节，Nature Reviews Immunology, 2014](https://www.nature.com/articles/nri3581)
+
+## 方法与复算
+
+- [Kang 等，多供体单细胞测序](https://www.nature.com/articles/nbt.4042) · [配对与敏感性案例](/practice/sensitivity)
+- [Jin 等，CellChat 模型](https://pmc.ncbi.nlm.nih.gov/articles/PMC7889871/) · [源码解读](/algorithms/cellchat)
+- [Phipson 与 Smyth，随机置换 P 值](https://pubmed.ncbi.nlm.nih.gov/21044043/) · [置换次数对照](/practice/communication)
 
 ## 实践型补充
 
