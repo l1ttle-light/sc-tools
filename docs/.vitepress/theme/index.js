@@ -3,6 +3,7 @@ import { withBase } from 'vitepress'
 import ReaderTools from './ReaderTools.vue'
 import CellAtlas from './CellAtlas.vue'
 import { h } from 'vue'
+import SiteNav from './SiteNav.vue'
 import BackButton from './BackButton.vue'
 import './style.css'
 
@@ -11,6 +12,7 @@ export default {
   enhanceApp({ app }) {
     app.config.globalProperties.$docPath = withBase
     app.component('CellAtlas', CellAtlas)
+    app.component('SiteNav', SiteNav)
   },
   Layout() {
     return h(DefaultTheme.Layout, null, {

@@ -15,7 +15,13 @@ function visit(dir) {
     const ids = new Set()
     pages.set(file, ids)
     const page = new URL(relative(root, file), home)
-    function inspect(node) {
+    const nav = { sections: 0, currentLinks: 0, crumbs: 0, back: 0 }
+    function inspect(node, inSidebar = false) {
+      const attr = name => node.props?.find(p => p.name === name)?.value?.content
+      if (attr('id') === 'VPSidebarNav') inSidebar = true
+      if (attr('aria-current') === 'location') nav.sections++
+      if (attr('aria-current') === 'page') nav.crumbs++
+      if (attr('class')?.split(' ').includes('page-back-button')) nav.back++
       for (const prop of node.props || []) {
         const value = prop.value?.content
         if (!value) continue
@@ -29,10 +35,11 @@ function visit(dir) {
           }
           const path = decodeURIComponent(url.pathname.slice(home.pathname.length))
           const dest = join(root, path, url.pathname.endsWith('/') ? 'index.html' : '')
+          if (inSidebar && dest === file) nav.currentLinks++
           refs.push({ file, dest, anchor: decodeURIComponent(url.hash.slice(1)), value })
         }
       }
-      for (const child of node.children || []) inspect(child)
+      for (const child of node.children || []) inspect(child, inSidebar)
     }
     const html = readFileSync(file, 'utf8')
     if (html.includes('§§§') || html.includes('&lt;&lt;&lt; ../../scripts/') || /<pre\b[^>]*>\s*<code[^>]*>\s*<\/code>/.test(html)) {
@@ -43,6 +50,10 @@ function visit(dir) {
       onError(err) { if (err.code !== 2) throw err },
       parseMode: 'html', isVoidTag: tag => /^(meta|link|input|br|img|hr|source|wbr)$/.test(tag)
     }))
+    const expected = file === join(root, 'index.html') ? 0 : 1
+    if (nav.sections !== 1 || nav.back !== expected || nav.crumbs !== expected || nav.currentLinks !== expected) {
+      errors.push([file, 'inconsistent navigation', nav])
+    }
   }
 }
 visit(root)
@@ -52,6 +63,6 @@ for (const { file, value, dest, anchor } of refs) {
 }
 if (errors.length) {
   console.error(errors.slice(0, 20))
-  throw Error(errors.length + ' invalid site links')
+  throw Error(errors.length + ' site checks failed')
 }
 console.log('Verified', pages.size, 'pages and', refs.length, 'links and assets under', home.pathname)

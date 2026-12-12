@@ -24,7 +24,7 @@ export default {
         params: { cell: cell.slug },
         content: `# ${cell.name}
 
-[细胞图谱](/biology/common-cell-types) / ${cell.group} / ${cell.family}
+**细胞分类**：${cell.group} · ${cell.family}
 
 ${cell.desc}
 
