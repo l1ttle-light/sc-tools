@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { buildSidebar } from './navigation.mjs'
 import { searchIndex } from './search.mjs'
+import { formulas } from './formulas.mjs'
 import { glossary } from './terms.mjs'
 
 const atlas = JSON.parse(readFileSync(new URL('./theme/cells.json', import.meta.url), 'utf8'))
@@ -11,7 +12,7 @@ export default {
   base: process.env.BASE_PATH || '/',
   head: [['link', { rel: 'icon', href: (process.env.BASE_PATH || '/') + 'brand-mark.svg', type: 'image/svg+xml' }]],
   cleanUrls: false,
-  markdown: { config: glossary },
+  markdown: { config(md) { glossary(md); formulas(md) } },
   lastUpdated: true,
   themeConfig: {
     logo: '/brand-mark.svg',

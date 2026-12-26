@@ -16,6 +16,8 @@ pbmc <- CreateSeuratObject(
 )
 ```
 
+先比较 `dim(pbmc.data)` 与 `dim(pbmc)`。这里先读基因数，再读细胞数。`min.cells=3` 指一个基因至少在几个细胞检出，`min.features=200` 指一个细胞至少检出几种特征。两个参数的名字描述的是计数单位，实际被删掉的分别是基因和细胞。
+
 对应 Scanpy 里大致是 `sc.read_10x_mtx()` 加 AnnData 的 `obs` 和 `var` 元数据。
 
 ## QC 指标
@@ -44,6 +46,8 @@ pbmc <- FindVariableFeatures(pbmc, selection.method = "vst", nfeatures = 2000)
 all.genes <- rownames(pbmc)
 pbmc <- ScaleData(pbmc, features = all.genes)
 ```
+
+看一个细胞的同一个基因。假设原始计数为 4，所在列总和为 2419。`LogNormalize` 先算 4/2419×10000≈16.536，再取 ln(1+16.536)≈2.864。后面的特征选择记录参与降维的基因名，而 `ScaleData` 对每个基因跨细胞缩放；所以后者出现负值不说明计数有负数。下文用真实对象的一个非零格子检查这种对应。
 
 Scanpy 中对应 `normalize_total()`、`log1p()`、`highly_variable_genes()` 和 `scale()`。
 

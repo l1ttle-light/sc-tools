@@ -2,22 +2,11 @@
 
 Scanpy 是 Python 生态中最常用的单细胞 RNA-seq 分析框架之一。本页参考[官方 PBMC3k 经典工作流](https://scanpy.scverse.org/en/stable/tutorials/basics/clustering-2017.html)，展示了从读取表达矩阵到聚类、标志基因和细胞类型注释的完整路径。
 
-本教程以官方教程为主线，同时补充一些实践判断：QC 阈值不要机械照抄、过滤最好按样本分布看、双细胞和低质量细胞要分开理解、归一化选择要服务下游任务。
+## 开始前先分清三条路线
 
-<div class="scanpy-panel">
-  <div>
-    <span class="eyebrow">Scanpy 流程</span>
-    <h2>一个标准分析闭环</h2>
-    <p>读入数据后，先确认 AnnData 结构，再计算 QC 指标、过滤低质量细胞和低表达基因，随后归一化、对数转换、选择高变基因，最后进入 PCA、邻居图、UMAP、Leiden 和标志基因注释。</p>
-  </div>
-  <div class="metrics">
-    <span>数据容器 <strong>AnnData</strong></span>
-    <span>主要矩阵 <strong>adata.X</strong></span>
-    <span>细胞元数据 <strong>adata.obs</strong></span>
-    <span>基因元数据 <strong>adata.var</strong></span>
-    <span>降维结果 <strong>adata.obsm</strong></span>
-  </div>
-</div>
+- **第一次见到矩阵**：先做[三个细胞的纸笔练习](/statistics/matrix)，再把同样的三行数输入[归一化演算](/methods/normalization)。全程不需要下载数据。
+- **已经有 10x 计数目录**：按下面四节连续读。前一页中的 `adata` 是下一页的输入，若中途重新读原文件，刚才增加的字段就不在了。
+- **希望核对真实数字**：读 [P1 同一格计数的去向](/practice/raw-matrix-to-report#trace-entry)。那里只对选中的特征副本做回归和缩放，最后的 `X` 仍保留全部过滤后基因的对数值。本页末尾的短代码是另一条独立演示。
 
 ## 推荐阅读顺序
 

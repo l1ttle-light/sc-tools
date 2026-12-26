@@ -22,6 +22,12 @@ const routes = [
     'biology/immunology-microenvironment', 'statistics/sensitivity', 'algorithms/cellchat',
     'tools/cellchat', 'practice/communication', 'papers/cellchat'
   ]],
+  [/statistics\/(bayes|variational|probability)/, [
+    'statistics/probability', 'statistics/bayes', 'statistics/variational', 'algorithms/scvi/'
+  ]],
+  [/statistics\/(matrix|variation)|methods\/(normalization|features)/, [
+    'statistics/matrix', 'methods/normalization', 'statistics/variation', 'methods/features', 'algorithms/pca-knn'
+  ]],
   [/harmony|scvi|integration|geometry/, [
     'statistics/geometry', 'algorithms/pca-knn', 'algorithms/harmony/', 'algorithms/scvi/',
     'tools/scvi-tools/integration-latent-space', 'practice/integration'

@@ -1,6 +1,36 @@
 # 经验与排坑
 
-这一页记录一些实践里比代码更重要的判断。它们不是替代官方教程，而是帮助你知道什么时候该停下来检查。
+两次分析读入同一份数据，最后相差一个细胞。先不要调聚类参数，回到最后一次行数相同的位置。下面用一个只差等号的例子，从症状定位到具体条形码。
+
+## 哪个细胞在何处消失了？
+
+对照本站 [Scanpy 的筛选条件](./qc-preprocessing)和 [Seurat 的筛选条件](../seurat/pbmc-workflow)。为单独观察不等号的作用，假设两边使用**同一份**基因检出数和线粒体比例，不引入别的过滤差异。
+
+| 模拟条形码 | 检出基因数 | 线粒体占比 | 至少 200 | 多于 200 |
+| --- | ---: | ---: | --- | --- |
+| a | 199 | 1% | 去掉 | 去掉 |
+| b | 200 | 2% | 保留 | 去掉 |
+| c | 201 | 2% | 保留 | 保留 |
+| d | 230 | 5% | 去掉 | 去掉 |
+
+最后一行虽然满足两种基因数条件，但两边还要求线粒体占比严格小于 5%，因此一起被排除。把每一步的真假都保留下来：
+
+```python
+import pandas as pd
+
+qc = pd.DataFrame({
+    "genes": [199, 200, 201, 230],
+    "mt_pct": [1, 2, 2, 5],
+}, index=["a", "b", "c", "d"])
+other = (qc.genes < 2500) & (qc.mt_pct < 5)
+first = (qc.genes >= 200) & other
+second = (qc.genes > 200) & other
+print(first.sum(), second.sum())      # 2 1
+print(qc.loc[first != second])        # b: 200, 2
+assert qc.index[first != second].tolist() == ["b"]
+```
+
+`first != second` 在恰好一边保留时为真。即使两边剩余总数相等，也要比较条形码集合，防止一边多保留一个又少保留另一个。若重跑后 b 的检出数本身不同，则再退一步：确认两边是否都在删低表达基因之前计算这个数，是否使用同一列集合。这个模拟只隔离了比较符号，不声称两个真实流程只差这一项。
 
 ## 常见风险
 
@@ -25,17 +55,20 @@
 
 ## 推荐的项目记录
 
-```python
-import scanpy as sc
+接续[聚类与注释](./clustering-annotation)得到的 `adata`。先查对象内已经记录的参数，再补上函数无法自动记录的人工理由；不要把示例阈值写成自己实际使用过的阈值。
 
-sc.settings.verbosity = 3
-sc.settings.set_figure_params(dpi=100, frameon=False)
+```python
+from pathlib import Path
+
+print(adata.uns["neighbors"]["params"])
+print(adata.uns["leiden"]["params"])
+Path("results").mkdir(exist_ok=True)
 
 adata.uns["analysis_notes"] = {
-    "qc_strategy": "thresholds chosen per-sample after violin/scatter inspection",
+    "qc_strategy": "tutorial example: genes >= 200 and < 2500, mt_pct < 5",
     "normalization": "normalize_total target_sum=1e4 followed by log1p",
-    "neighbors": {"n_neighbors": 10, "n_pcs": 40},
-    "clustering": {"method": "leiden", "resolution": 1.0},
+    "neighbors": dict(adata.uns["neighbors"]["params"]),
+    "clustering": dict(adata.uns["leiden"]["params"]),
 }
 
 adata.write_h5ad("results/pbmc_scanpy_processed.h5ad")

@@ -23,30 +23,7 @@ inferCNV 通常在 R 中运行，需要三个核心输入：原始计数矩阵�
   </article>
 </div>
 
-## R 代码骨架
-
-```r
-library(infercnv)
-
-infercnv_obj <- CreateInfercnvObject(
-  raw_counts_matrix = "results/infercnv/counts_matrix.tsv",
-  annotations_file = "results/infercnv/cell_annotations.tsv",
-  delim = "\t",
-  gene_order_file = "results/infercnv/gene_order.tsv",
-  ref_group_names = c("T_cells", "Myeloid", "Fibroblast")
-)
-
-infercnv_obj <- infercnv::run(
-  infercnv_obj,
-  cutoff = 0.1,
-  out_dir = "results/infercnv",
-  cluster_by_groups = TRUE,
-  denoise = TRUE,
-  HMM = TRUE
-)
-```
-
-## 从 AnnData/Scanpy 导出输入
+## 1. 从 AnnData/Scanpy 导出输入
 
 P1 的外周血对象只演示数据格式，不是肿瘤样本。请改用人工复核过的肿瘤数据，确认含完整基因计数和 `cell_type`。不要把 `cell_type_guess` 直接更名作为真值。以下稠密表导出只适合小数据；从项目根目录运行。
 
@@ -82,17 +59,9 @@ adata.obs[["cell_type"]].to_csv(
   <p>inferCNV 是相对比较。若参考细胞群里混入恶性细胞，或目标组织没有真正正常对照，推断结果会偏弱或产生假信号。</p>
 </div>
 
-## 结果解释
+## 2. 运行前：三张表能否对齐？
 
-1. 看染色体臂级别的一致增益/缺失，而不是单个基因。
-2. 看同一细胞群内是否有一致模式。
-3. 看肿瘤样细胞是否和参考细胞明显分开。
-4. 与标志基因、样本来源、病理信息和 DNA 层证据互相验证。
-5. 不要把 inferCNV 当作精确断点或小片段 CNV 检测。
-
-## 运行前：三张表能否对齐？
-
-先导出下面的文件并准备基因排序表，再运行本节检查，最后创建 R 对象。以下沿用小数据示例；排序表为无表头的基因、染色体、起点、终点四列。
+先导出上面的文件并准备基因排序表，再运行本节检查，最后创建 R 对象。以下沿用小数据示例；排序表为无表头的基因、染色体、起点、终点四列。
 
 ```r
 root <- "results/infercnv"
@@ -113,6 +82,43 @@ print(table(g[[2]], g[[1]] %in% rownames(x)))
 ### 反向检查参考群
 
 轮流将一类参考群当作待测对象，用其余参考群估计背景。若正常谱系间也出现与目标群相似的长段偏移，优先考虑谱系特异表达或背景选择的影响。保留每次使用的细胞清单与独立输出目录，避免复用上次运行的中间文件。
+
+## 3. 从排序表到相对表达偏移
+
+将下面的两次函数调用分开看。创建对象时，计数矩阵的列名与分组表第一列相配，基因名与位置表第一列相配。缺失位置的基因无法按染色体排列。只有对齐之后，“相邻几行”才开始有基因组距离的含义。
+
+假设在同一条染色体上按位置排好五个基因，相对参考的中心化表达偏移为 (0.1, 0.4, 0.7, 0.4, 0.1)。用三个基因的等权窗口举例，中间三处分别变成 0.4、0.5、0.4。一个孤立尖峰会影响周围位置，故相邻的颜色不再是三份独立证据。这只是平滑的教学演算，并非下方软件的实际默认窗口或状态模型。
+
+运行时 `ref_group_names` 告诉程序用哪些群作相对参照；`denoise` 涉及去噪，`HMM` 则增加根据连续位置推断隐藏状态的步骤。先确认参照和覆盖可信，再考虑离散状态解释。
+
+```r
+library(infercnv)
+
+infercnv_obj <- CreateInfercnvObject(
+  raw_counts_matrix = "results/infercnv/counts_matrix.tsv",
+  annotations_file = "results/infercnv/cell_annotations.tsv",
+  delim = "\t",
+  gene_order_file = "results/infercnv/gene_order.tsv",
+  ref_group_names = c("T_cells", "Myeloid", "Fibroblast")
+)
+
+infercnv_obj <- infercnv::run(
+  infercnv_obj,
+  cutoff = 0.1,
+  out_dir = "results/infercnv",
+  cluster_by_groups = TRUE,
+  denoise = TRUE,
+  HMM = TRUE
+)
+```
+
+## 结果解释
+
+1. 看染色体臂级别的一致增益/缺失，而不是单个基因。
+2. 看同一细胞群内是否有一致模式。
+3. 看肿瘤样细胞是否和参考细胞明显分开。
+4. 与标志基因、样本来源、病理信息和 DNA 层证据互相验证。
+5. 不要把 inferCNV 当作精确断点或小片段 CNV 检测。
 
 ## 自检问题
 

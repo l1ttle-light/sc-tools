@@ -5,6 +5,7 @@ import { baseParse } from '@vue/compiler-dom'
 const root = 'docs/.vitepress/dist'
 const home = new URL(process.env.BASE_PATH || '/', 'https://example.org')
 const pages = new Map()
+const equations = new Map()
 const refs = []
 const errors = []
 function visit(dir) {
@@ -16,6 +17,8 @@ function visit(dir) {
     pages.set(file, ids)
     const page = new URL(relative(root, file), home)
     const nav = { sections: 0, currentLinks: 0, crumbs: 0, back: 0, save: 0 }
+    let number = 0
+    let mathCount = 0
     function inspect(node, inSidebar = false) {
       const attr = name => node.props?.find(p => p.name === name)?.value?.content
       if (attr('id') === 'VPSidebarNav') inSidebar = true
@@ -23,6 +26,18 @@ function visit(dir) {
       if (attr('aria-current') === 'page') nav.crumbs++
       if (attr('class')?.split(' ').includes('page-back-button')) nav.back++
       if (attr('class')?.split(' ').includes('save-page')) nav.save++
+      if (node.tag === 'math') mathCount++
+      if (attr('class') === 'equation') {
+        const id = attr('id')
+        const link = node.children.find(c => c.tag === 'a')
+        const href = link?.props.find(p => p.name === 'href')?.value?.content
+        number++
+        if (!id?.startsWith('eq-') || ids.has(id) || href !== '#' + id ||
+            link?.children[0]?.content !== '(' + number + ')') {
+          errors.push([file, 'invalid equation id or number', id, number])
+        }
+        equations.set(file + '#' + id, number)
+      }
       if (attr('class') === 'related-reading' && !node.children.some(c => c.tag === 'a')) {
         errors.push([file, 'empty reading route'])
       }
@@ -40,7 +55,9 @@ function visit(dir) {
           const path = decodeURIComponent(url.pathname.slice(home.pathname.length))
           const dest = join(root, path, url.pathname.endsWith('/') ? 'index.html' : '')
           if (inSidebar && dest === file) nav.currentLinks++
-          refs.push({ file, dest, anchor: decodeURIComponent(url.hash.slice(1)), value })
+          const label = node.tag === 'a' && node.children[0]?.content
+          const cited = label && /^式 \((\d+)\)$/.exec(label)?.[1]
+          refs.push({ file, dest, anchor: decodeURIComponent(url.hash.slice(1)), value, cited })
         }
       }
       for (const child of node.children || []) inspect(child, inSidebar)
@@ -54,6 +71,7 @@ function visit(dir) {
       onError(err) { if (err.code !== 2) throw err },
       parseMode: 'html', isVoidTag: tag => /^(meta|link|input|br|img|hr|source|wbr)$/.test(tag)
     }))
+    if (mathCount !== number) errors.push([file, 'missing MathML', mathCount, number])
     const expected = file === join(root, 'index.html') ? 0 : 1
     if (nav.sections !== 1 || nav.back !== expected || nav.save !== expected || nav.crumbs !== expected || nav.currentLinks !== expected) {
       errors.push([file, 'inconsistent navigation', nav])
@@ -61,12 +79,15 @@ function visit(dir) {
   }
 }
 visit(root)
-for (const { file, value, dest, anchor } of refs) {
+for (const { file, value, dest, anchor, cited } of refs) {
   if (!existsSync(dest)) errors.push([file, value, 'missing file'])
   else if (anchor && !pages.get(dest)?.has(anchor)) errors.push([file, value, 'missing anchor'])
+  else if (cited && equations.get(dest + '#' + anchor) !== Number(cited)) {
+    errors.push([file, value, 'wrong formula reference', cited])
+  }
 }
 if (errors.length) {
   console.error(errors.slice(0, 20))
   throw Error(errors.length + ' site checks failed')
 }
-console.log('Verified', pages.size, 'pages and', refs.length, 'links and assets under', home.pathname)
+console.log('Verified', pages.size, 'pages,', equations.size, 'equations and', refs.length, 'links and assets under', home.pathname)

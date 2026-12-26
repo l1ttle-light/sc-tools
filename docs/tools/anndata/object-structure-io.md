@@ -2,6 +2,23 @@
 
 AnnData 可以理解为一个“矩阵 + 两张表 + 若干结果仓库”。如果把单细胞项目看成数据库，AnnData 就是最常用的数据表结构。
 
+## 从一个问题决定打开哪一层
+
+用[三细胞例子](../scanpy/setup-anndata)中的 `toy`。先把 `toy.obs["group"] = ["A", "A", "B"]` 这三个标签写进去，再回答“第一组的基因 C 总共检出了多少计数”。
+
+```python
+toy.obs["group"] = ["A", "A", "B"]
+which = toy.obs["group"] == "A"
+print(which.tolist())                # [True, True, False]
+part = toy[which, ["C"]].copy()
+print(part.shape, part.X.sum())      # (2, 1) 210
+print(part.obs_names.tolist())       # ['c1', 'c2']
+```
+
+第一步查的是细胞属性。第二步用三个真假值在行轴保留两个细胞；逗号后面的列表只留基因 C。第三步才把 70 和 140 相加。这里字母 A 既可以是一个组名，也可以是一个基因名，两个名字并不会自动关联。
+
+把 `which` 取反会剩 c3。相同的 C 列只剩 20。两个子集再相加等于原列 230，用这个守恒关系检查有没有漏行或重复取行。
+
 ## 核心字段
 
 <div class="check-grid">

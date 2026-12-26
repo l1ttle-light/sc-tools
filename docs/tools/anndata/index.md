@@ -53,6 +53,25 @@ AnnData 是 Python/scverse 生态里的核心数据容器。Scanpy、scvi-tools�
 
 另一个陷阱是形状不变、顺序改变。把外部标签表按细胞名重新索引，检查是否有未匹配和重复项，再写回 `obs`。直接赋值一个恰好同长的数组并不保证每个标签落在正确的细胞上。
 
+### 三个标签长度正确，为什么全错了？
+
+对象中的行名依次为 c1、c2、c3，外部表却按 c3、c1、c2 排列。若把外部表的第一项直接填给 c1，那么 c1 会拿到 c3 的标签。下面先故意按位置取一次，再按名字取一次。
+
+```python
+import pandas as pd
+
+cells = pd.Index(["c1", "c2", "c3"])
+labels = pd.Series(["B", "T", "NK"], index=["c3", "c1", "c2"])
+print(labels.to_list())                  # ['B', 'T', 'NK']
+assert cells.is_unique and labels.index.is_unique
+print(cells.difference(labels.index))    # 没有漏掉的细胞
+aligned = labels.reindex(cells)
+assert aligned.notna().all()
+print(aligned.to_list())                 # ['T', 'NK', 'B']
+```
+
+列表长度都为 3，逐行比较却没有一个相同。用真实对象时将 `cells` 换成 `adata.obs_names`，把对齐后的序列赋给 `adata.obs["candidate"]`。若不同样本复用了同一条形码，先在两张表中都用“样本名 + 条形码”确定身份，不能只给其中一张表的重复项加序号。
+
 ## 资料来源
 
 - [AnnData official documentation](https://anndata.readthedocs.io/)

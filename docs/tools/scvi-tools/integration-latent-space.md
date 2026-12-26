@@ -51,6 +51,19 @@ model.train(max_epochs=100)
 adata.obsm["X_scVI"] = model.get_latent_representation()
 ```
 
+### 在构图前停一下
+
+设对象一共有 n 个细胞、g 个基因。注册前后的计数层都是 n×g。`n_latent=30` 只改变模型对每个细胞输出多少个数，并不删除基因。`model.train` 让模型根据观测调整参数；`get_latent_representation` 才提取表示。下面核对同一行的两种用途：
+
+```python
+print(adata.layers["counts"].shape)
+print(adata.obsm["X_scVI"].shape)
+print(adata.obsm["X_scVI"][0, :3])
+assert adata.obsm["X_scVI"].shape == (adata.n_obs, 30)
+```
+
+最后打印的三个值是坐标，不是前三个基因表达，也不宜跨独立训练逐维比较。要研究这些坐标怎样受批次条件影响，先看[两基因解码实验](/algorithms/scvi/)。
+
 ## 回到 Scanpy 做图
 
 ```python

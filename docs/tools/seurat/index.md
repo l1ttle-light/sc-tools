@@ -36,6 +36,28 @@ Seurat 是 R 生态中最常用的单细胞分析框架之一。官方教程以 
 
 做一个对照：在同一套坐标上分别按原聚类与样本着色。若某群几乎只来自一个样本，先检查样本内是否有相同谱系、是否存在批次或质量差异，再决定是否细分。保留原群号，不要用人工名称覆盖唯一一列。
 
+### 把“改颜色”和“改分组”分开验证
+
+假设对象有六个细胞，按聚类分为 0、0、0、1、1、1，按样本分为甲、乙、乙、甲、甲、乙。两种分法都是三对三。若只看各组总数，无法发现换过分组。把每个位置的两个标签配在一起，就能看见差别：
+
+| 聚类 | 甲 | 乙 | 合计 |
+| --- | ---: | ---: | ---: |
+| 0 | 1 | 2 | 3 |
+| 1 | 2 | 1 | 3 |
+
+所以先问图的点有没有动，再问每个点的颜色来自哪一列，最后问比较函数用了哪一种分组。接续[工作流](./pbmc-workflow)中已经完成降维的对象：
+
+```r
+before <- Idents(pbmc)
+xy <- Embeddings(pbmc, "umap")
+print(table(before, pbmc$orig.ident))
+DimPlot(pbmc, reduction = "umap", group.by = "orig.ident")
+stopifnot(identical(before, Idents(pbmc)))
+stopifnot(identical(xy, Embeddings(pbmc, "umap")))
+```
+
+`orig.ident` 在单个示例项目里可能只有一个取值，此时只会看到一种颜色。例子中两个断言分别核对活动身份和坐标，不要求真实对象恰好有两个样本。
+
 ## 资料来源
 
 - [Seurat official website](https://satijalab.org/seurat/)

@@ -1,50 +1,118 @@
-# 单细胞研究知识路径
-
-<div class="home-hero">
-  <div>
-    <h2>怎样给图中的细胞群命名？</h2>
-    <p>一组细胞高表达 NKG7，就能叫作 NK 细胞吗？沿着外周血案例，比较谱系标志、细胞状态与供体差异。</p>
-    <div class="hero-actions">
-      <a class="secondary-action" :href="$docPath('/biology/')">先读生物学知识</a>
-      <a class="secondary-action" :href="$docPath('/practice/raw-matrix-to-report.html')">查看实战模板</a>
-    </div>
-  </div>
-  <figure>
-    <img :src="$docPath('/cases/umap_leiden.png')" alt="PBMC3k 的八个聚类" />
-    <figcaption>PBMC3k · 2,638 个细胞，8 个聚类</figcaption>
-  </figure>
-</div>
+---
+pageClass: study-home
+sidebar: false
+aside: false
+outline: false
+prev: false
+next: false
+description: 从基因表达、测序和计数矩阵出发，学习单细胞分析方法，用公开数据练习细胞注释、样本比较与空间分析。
+---
 
 <script setup>
 import ReadingShelf from './.vitepress/theme/ReadingShelf.vue'
 </script>
 
-<ReadingShelf />
+# 单细胞研究笔记
 
-## 按研究问题出发
+<div class="study-intro">
+  <p>从基因表达与测序原理，到数据分析与论文复现。</p>
+  <p>一份组织里有哪些细胞？它们在不同条件下如何变化？在组织中又是怎样分布的？</p>
+  <div class="study-actions">
+    <a :href="$docPath('/biology/')">先读生物学知识<span class="vpi-arrow-right" aria-hidden="true"></span></a>
+    <a :href="$docPath('/practice/raw-matrix-to-report.html')">查看实战模板<span class="vpi-arrow-right" aria-hidden="true"></span></a>
+  </div>
+</div>
 
-| 现在的问题 | 推荐阅读顺序 |
-|---|---|
-| 第一次拿到计数矩阵 | [测序原理](/biology/sequencing-principles) → [AnnData](/tools/anndata/object-structure-io) → [质控](/methods/qc) → [PBMC3k 案例](/practice/raw-matrix-to-report) |
-| 有一群细胞不知道怎么命名 | [标志基因反查](/biology/common-cell-types) → [注释证据](/methods/annotation) → [自动注释复核](/tools/celltypist/annotation-workflow) |
-| 想知道组间差异是否可信 | [独立重复](/statistics/design) → [差异表达与组成](/methods/comparisons) → [配对案例](/practice/paired) → [逐供体重算](/practice/sensitivity) |
-| 看到干扰素应答，能找到信号来源吗？ | [应答机制](/biology/interferon) → [通讯推断](/algorithms/cellchat) → [候选网络](/practice/communication) → [论文读图](/papers/cellchat) |
-| 多批数据整合后差异消失了 | [近邻图](/algorithms/pca-knn) → [整合对照](/practice/integration) → [结果解释](/papers/kang) |
+<div class="study-columns">
+<div class="study-path">
 
-## 首页这张图，怎样读出一个结论？
+## 学习路线 {#系统学习}
 
-从图里的第 3 群和第 5 群开始。两群都有 `NKG7` 阳性细胞，但这是两群共有的线索，还不能区分身份。在 [PBMC3k 交互图](/practice/raw-matrix-to-report#joint-detection)里，要求同一细胞同时检出 `NKG7`、`CD3D` 和 `CD3E`，第 3 群有 **195/317**，第 5 群只有 **14/158**。
+1. **从基因表达认识细胞**
 
-这条差异支持优先复核第 3 群的 T 细胞谱系。第 5 群还要看哪些标志？为什么不能把那 14 个条形码全部判作双细胞？带着这两个问题对照[细胞图谱](/biology/common-cell-types)和[注释证据](/methods/annotation)。
+   同一个体的细胞大多拥有相同的基因。为什么它们表达不同的基因，承担不同的功能？
 
-## 系统学习
+   [中心法则与组学](/biology/central-dogma-omics) [基因调控](/biology/regulation) [免疫系统与微环境](/biology/immunology-microenvironment)
 
-1. [生物学知识](/biology/)：从分子调控到组织微环境，区分细胞身份与状态。
-2. [数学与统计学基础](/statistics/)：识别独立重复，理解计数、效应量和不确定性。
-3. [单细胞分析方法](/methods/)：为具体问题选择分析策略，判断证据的边界。
-4. [单细胞相关工具](/tools/)：在 Python 和 R 中组织数据、运行分析、复核输出。
-5. [算法详解](/algorithms/)：理解低维空间、聚类、批次整合和细胞通讯的输入与假设。
-6. [实战模拟](/practice/)：复算公开数据，阅读质控图、配对图、整合对照图与通讯网络。
-7. [文献精读与复现](/papers/)：对照原论文、复算结果和仍需验证的解释。
+2. **<span id="从第一格计数开始"></span>从测序读段到计数矩阵**
 
-[常用术语与参考资料](/references/)
+   从一条测序记录追溯到一个细胞和一个基因，再看这些记录如何汇总成表、怎样检查质量。
+
+   [测序原理](/biology/sequencing-principles#count-example) [表达矩阵](/statistics/matrix) [数据读写](/tools/anndata/object-structure-io) [质量控制](/methods/qc)
+
+3. **从表达差异到细胞类型**
+
+   先考虑测序深度的影响，再按表达相似性分群，最后用多种标志基因核对细胞身份。
+
+   [归一化](/methods/normalization) [高变基因](/methods/features) [降维与近邻](/algorithms/pca-knn) [聚类与可视化](/algorithms/umap-leiden) [细胞注释](/methods/annotation)
+
+4. **从样本比较到研究结论**
+
+   先区分细胞内的表达变化和细胞占比的变化，再看差异能否在不同样本中重现。
+
+   [实验设计](/statistics/design) [差异表达与组成](/methods/comparisons) [稳健性检验](/statistics/sensitivity) [文献精读](/papers/)
+
+</div>
+<aside class="study-side" aria-label="速查与阅读记录">
+  <nav aria-label="常用速查">
+    <h2>常用速查</h2>
+    <a :href="$docPath('/biology/common-cell-types.html')">细胞图谱与标志基因<span class="vpi-chevron-right" aria-hidden="true"></span></a>
+    <a :href="$docPath('/tools/common-tools/')">常用分析工具<span class="vpi-chevron-right" aria-hidden="true"></span></a>
+    <a :href="$docPath('/references/')">中英文术语对照<span class="vpi-chevron-right" aria-hidden="true"></span></a>
+    <a :href="$docPath('/references/#核心论文与引用导出')">核心论文与引用导出<span class="vpi-chevron-right" aria-hidden="true"></span></a>
+  </nav>
+  <ReadingShelf />
+  <nav class="study-tools" aria-label="工具教程">
+    <h2>工具教程</h2>
+    <a :href="$docPath('/tools/anndata/')">AnnData</a>
+    <a :href="$docPath('/tools/scanpy/')">Scanpy</a>
+    <a :href="$docPath('/tools/seurat/')">Seurat</a>
+    <a :href="$docPath('/tools/scvi-tools/')">scvi-tools</a>
+    <a :href="$docPath('/tools/celltypist/')">CellTypist</a>
+    <a :href="$docPath('/tools/squidpy/')">Squidpy</a>
+    <a :href="$docPath('/tools/infercnv/')">inferCNV</a>
+    <a :href="$docPath('/tools/cellchat.html')">CellChat</a>
+  </nav>
+</aside>
+</div>
+
+## 按研究问题找案例 {#按研究问题出发}
+
+<div class="study-cases">
+  <article id="首页这张图-怎样读出一个结论">
+    <a :href="$docPath('/practice/raw-matrix-to-report.html')">
+      <img :src="$docPath('/cases/umap_leiden.png')" alt="外周血细胞按表达相似性分成八群" width="1081" height="773" loading="lazy">
+      <small>细胞注释 · 外周血单细胞测序</small>
+      <strong>图上的一个群就是一种细胞吗？</strong>
+    </a>
+    <p>从一张分群图回到原始计数，检查多个标志是否出现在同一个细胞里。</p>
+    <a :href="$docPath('/practice/raw-matrix-to-report.html#joint-detection')">核对标志组合</a>
+    <a :href="$docPath('/tools/celltypist/annotation-workflow.html')">复核自动注释</a>
+  </article>
+  <article>
+    <a :href="$docPath('/practice/paired.html')">
+      <img :src="$docPath('/cases/paired.png')" alt="三种基因在八名供体中的配对表达变化" width="1500" height="640" loading="lazy">
+      <small>差异表达 · 八名供体的配对样本</small>
+      <strong>每位供体的变化方向都相同吗？</strong>
+    </a>
+    <p>沿着每条连线比较同一人的两份样本，再看去掉一位供体会不会改变结论。</p>
+    <a :href="$docPath('/practice/sensitivity.html')">逐一移除供体</a>
+    <a :href="$docPath('/papers/kang.html')">对照原论文</a>
+  </article>
+  <article>
+    <a :href="$docPath('/practice/spatial.html')">
+      <img :src="$docPath('/cases/field.png')" alt="乳腺肿瘤组织成像视野中不同细胞的位置" width="1360" height="850" loading="lazy">
+      <small>空间分析 · 肿瘤组织成像</small>
+      <strong>两类细胞是否经常相邻？</strong>
+    </a>
+    <p>先统计各类细胞的数量，再固定位置、打乱标签，比较实际和随机的相邻次数。</p>
+    <a :href="$docPath('/practice/tumor.html')">查看组织视野</a>
+    <a :href="$docPath('/tools/squidpy/spatial-neighborhood.html')">空间分析教程</a>
+  </article>
+</div>
+
+<div class="study-more">
+
+[多批数据整合对照](/practice/integration) [细胞通讯与置换检验](/practice/communication) [全部实战案例及运行环境](/practice/)
+
+</div>

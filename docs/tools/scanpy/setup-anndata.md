@@ -12,6 +12,24 @@ conda activate scverse
 pip install "scanpy[leiden]==1.11.2" scikit-image
 ```
 
+## 先在内存里造一个对象
+
+还没有数据目录也可以先运行这段。`import … as …` 给模块起短名，`np.array` 把三行数字组织成二维矩阵。这里有意把对象叫 `toy`，避免与下面的真实对象混用。
+
+```python
+import anndata as ad
+import numpy as np
+
+toy = ad.AnnData(np.array([[10, 20, 70], [20, 40, 140], [50, 30, 20]]))
+toy.obs_names = ["c1", "c2", "c3"]
+toy.var_names = ["A", "B", "C"]
+toy.obs["total"] = toy.X.sum(axis=1)
+print(toy["c2", "B"].X[0, 0])     # 40
+print(toy.obs.loc["c2", "total"])  # 200
+```
+
+第一句输出先按名称截取一行一列，得到 1×1 的小对象，再用 `[0, 0]` 取唯一的数字。第二句输出从细胞表中取乙的总计数。若把 `total` 误放进 `var`，由于此处恰好三行三列，程序未必报错，但标签已经配错。接下来的质控阈值是给真实数据的，不要用来过滤这张三列表。
+
 ## 读取 10x 数据
 
 ```python

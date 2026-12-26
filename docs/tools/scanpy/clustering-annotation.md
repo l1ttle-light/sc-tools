@@ -9,7 +9,9 @@ sc.tl.pca(adata, svd_solver="arpack")
 sc.pl.pca_variance_ratio(adata, log=True)
 ```
 
-PCA 不只是为了画图，它决定了后续邻居图看到的主要变化。`n_pcs` 太小可能丢掉细胞类型差异，太大可能引入噪声。
+先读 `adata.obsm["X_pca"].shape`。第一维仍是细胞，第二维变成主成分。取 `adata.obsm["X_pca"][0, :2]` 得到第一枚细胞的前两个投影坐标；它们不再对应前两个基因。回到[三点投影实验](/algorithms/pca-knn)看这两个数怎样产生。
+
+`n_pcs` 太小可能丢掉细胞类型差异，太大可能引入噪声。
 
 ## 邻居图、UMAP 和 Leiden
 
@@ -20,6 +22,18 @@ sc.tl.leiden(adata, resolution=1.0)
 
 sc.pl.umap(adata, color=["leiden"])
 ```
+
+暂停看一次对象。`neighbors` 写下细胞间距离和连接，`umap` 为每一行新增两个显示坐标，`leiden` 为每一行新增一个分组标签。最后一行把分组标签当颜色画在已有坐标上，没有再计算一次聚类。
+
+```python
+n = adata.n_obs
+assert adata.obsp["connectivities"].shape == (n, n)
+assert adata.obsm["X_umap"].shape == (n, 2)
+assert len(adata.obs["leiden"]) == n
+print(adata.obs["leiden"].value_counts())
+```
+
+如果想看“不同聚类画在同一张图上”，只改分辨率并给结果不同的列名，不重新生成坐标。若想看“不同图上的同一批标签”，只改布局参数。参见[同图的两个去向](/algorithms/umap-leiden)。
 
 <div class="check-grid">
   <article>

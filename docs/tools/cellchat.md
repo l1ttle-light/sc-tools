@@ -25,6 +25,14 @@ edges <- subsetCommunication(obj)
 head(edges[, c("source", "target", "ligand", "receptor", "prob", "pval")])
 ```
 
+## 每一步缩小了哪个集合？
+
+1. `createCellChat` 先把矩阵列与 `meta` 行按细胞对应，`group.by` 指明哪些细胞汇成一群。若索引不对齐，先停止，不能靠强制改行名修复。
+2. `subsetData` 用指定物种数据库限制信号相关基因。某个基因在全矩阵中存在，却不在这部分特征里，先检查基因名和数据库覆盖。
+3. `identifyOverExpressedGenes` 与 `identifyOverExpressedInteractions` 再限定候选。只存在表达、未进入候选的组合，不能称为“模型预测它的强度恰好为零”。
+4. `computeCommunProb` 生成带有方向和分子对的数组。若有 8 群、175 对，第一维取一个发送者后仍有 8×175 个位置，第二维再固定一个接收者后留下 175 个。对应[两方向手算](/algorithms/cellchat)。
+5. 过滤和汇总后才得到群间矩阵。若这时只保留群间数字，将无法复原到底哪些分子对贡献了它。下面保留原数组逐项核查。
+
 ## 逐列复核
 
 `source` 与 `target` 表示推断方向；`prob` 是模型定义的通讯强度指标，不是两者真实发生物理接触的概率。`pval` 对应模型内置置换，不能替代供体间检验。最小细胞数 10 为示例，应报告每群被排除的样本。

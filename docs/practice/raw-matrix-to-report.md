@@ -44,6 +44,47 @@ bash scripts/run_pbmc_pipeline.sh
 
 scDblFinder 另标记 129 个疑似双细胞，保留以便复核，并非确认的双细胞。血红蛋白转录本占比只作背景提示；没有空液滴参考，未进行环境 RNA 去污染。这些标记也意味着当前结果只能作探索。
 
+## 一格 CD3D 从 4 到 2.864242 的全过程 {#trace-entry}
+
+为了能不看结果就确定一行，取本次公开 PBMC3k **过滤后的第一行**，并检查前面讨论过的 T 细胞标志 `CD3D`。这是本站保存的三个中间文件中的实测记录，不是上一课的三细胞模拟表。读者换过输入、顺序或过滤参数后，第一行未必相同。
+
+| 停在哪一步 | 看到什么 | 为什么 |
+| --- | --- | --- |
+| 02 过滤后 | 这一行合计 2419，CD3D 为 4 | 此时主矩阵仍是保留基因的计数 |
+| 03 归一化 | 4 ÷ 2419 × 10000 ≈ 16.53576 | 按前一行记录的总数换算，这个中间值由计数手算得到 |
+| 03 取对数 | ln(1 + 16.53576) ≈ 2.864242 | 这是文件里主矩阵的值；计数层仍是 4 |
+| 03 选择基因 | CD3D 的高变标记为假 | 没有进入 1826 列的缩放副本，仍在原来的 13656 列中 |
+| 04 构图后 | 同一格仍为 2.864242，计数仍为 4 | 新坐标写到另一处，未覆盖表达 |
+
+### 用三个文件逐行对账
+
+```python
+from pathlib import Path
+import os
+import anndata as ad
+import numpy as np
+
+d = Path(os.getenv("SC_OUTPUT", ".")) / "data/interim"
+a = ad.read_h5ad(d / "02_qc_filtered.h5ad")
+cell, gene = a.obs_names[0], "CD3D"
+total = float(a[cell, :].X.sum())
+count = float(a[cell, gene].X.sum())
+assert total > 0
+expected = np.log1p(10000 * count / total)
+print(total, count, expected)
+for file in ["03_normalized_hvg.h5ad", "04_clustered.h5ad"]:
+    b = ad.read_h5ad(d / file)
+    np.testing.assert_allclose(b[cell, gene].X.sum(), expected, rtol=1e-5)
+    assert b[cell, gene].layers["counts"].sum() == count
+    print(file, b.var.loc[gene, "highly_variable"], list(b.obsm))
+```
+
+第一行的身份只在 02 读一次，之后按名字取值，不能假定保存和读取后行号永远不变。代码按本例 `target_sum=10000` 且开启 `log1p` 编写。如果第一项断言失败，先查[缩放分母](../methods/normalization#eq-scale)和配置，再查用的是否是同一批保留基因。
+
+::: details 为什么 03 里的行和不是 10000？为什么 04 看不到 scaled_hvg？
+本行取过对数的 13656 格相加约 1605.82。10000 是取对数**之前**的行和。脚本 04 通过 `pop("scaled_hvg")` 取出缩放副本后计算主成分，因此 04 保存了 50 维主成分和 2 维显示坐标，不再存这份缩放副本。
+:::
+
 ## 聚类与候选标签
 
 ![PBMC3k 的 Leiden 聚类结果](/cases/umap_leiden.png)

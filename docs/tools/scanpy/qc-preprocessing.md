@@ -1,6 +1,6 @@
 # 质控与预处理
 
-质控不是为了把数据“洗干净”到好看，而是为了尽量保留真实生物信号，同时减少低质量细胞、空液滴、双细胞和技术噪声对结论的影响。
+从[上一节读入的对象](./setup-anndata)开始。先确认 `adata.X` 是未取对数的计数，列名是人类基因符号。若是稳定编号，`MT-` 前缀不能识别线粒体基因；需先核对基因注释。只要这一列全为假，后面每个细胞的线粒体占比都可能显示为零。
 
 ## 计算 QC 指标
 
@@ -15,7 +15,23 @@ sc.pp.calculate_qc_metrics(
 )
 ```
 
-常看的指标包括：
+第一行产生与基因列同长的真假标签。函数按行计算总数和非零个数，再只取标签为真的列求和。`percent_top=None` 关闭高表达基因占比统计，`log1p=False` 表示这里不额外生成对数指标，`inplace=True` 把结果写回对象。以下只核对第一行，不需要把整张矩阵转成稠密表。
+
+```python
+import numpy as np
+
+mt = adata.var["mt"].to_numpy()
+assert mt.any(), "没有匹配到线粒体基因，请先检查基因名"
+row = adata.X[0:1, :]
+total = float(row.sum())
+if total > 0:
+    observed = [total, (row > 0).sum(), 100 * row[:, mt].sum() / total]
+    keys = ["total_counts", "n_genes_by_counts", "pct_counts_mt"]
+    np.testing.assert_allclose(observed, adata.obs[keys].iloc[0], rtol=1e-5)
+    print(adata.obs[keys].iloc[0])
+```
+
+对照[五列手算](../../methods/qc)。下面前三项由本节得到，最后一项要等双细胞模型运行后才有，不能在这一步直接读取。
 
 <div class="flow-strip">
   <span>n_genes_by_counts</span>
@@ -30,6 +46,8 @@ sc.pp.calculate_qc_metrics(
 </div>
 
 ## 过滤低质量细胞和低表达基因
+
+先看逻辑再切片。`min_genes=200` 保留恰好 200 个基因的细胞；`< 2500` 不保留恰好 2500 的细胞；`< 5` 不保留恰好 5% 的细胞。两个条件用 `&` 连接，必须同时满足。`min_cells=3` 换了方向，删的是在不足三个细胞里检出的**基因**。
 
 ```python
 sc.pp.filter_cells(adata, min_genes=200)
@@ -57,6 +75,15 @@ sc.pp.scrublet(adata)  # 可选的独立教学示例，P1 使用 scDblFinder
 </div>
 
 ## 归一化、log 转换和高变基因
+
+先看[归一化的完整手算](../../methods/normalization)和[高变基因分箱](../../methods/features)。下面是同一个对象经历的四个阶段：
+
+| 执行后 | `X` 存什么 | 哪一项可以检查 |
+| --- | --- | --- |
+| `copy` | 当前保留列的原始计数 | 计数副本与主矩阵数值相同 |
+| `normalize_total` | 统一总数的相对表达 | 非空行加到 10000 |
+| `log1p` | 对数归一化值 | 零仍为零，行和不必相等 |
+| `highly_variable_genes` | 仍是上一行的值 | `var` 新增选择标记，没有自动截列 |
 
 ```python
 adata.layers["counts"] = adata.X.copy()

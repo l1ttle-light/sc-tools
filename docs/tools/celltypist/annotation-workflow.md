@@ -49,10 +49,14 @@ annotated = pred.to_adata()
 
 ## 写回现有对象
 
-以下代码把标签写回原对象，后面的画图步骤使用这两个字段：
+先做一个错位实验：若原表的细胞顺序为 c1、c2，预测表为 c2、c1，两张表都是两行，按行号拼接会交换标签。这里用细胞名称对齐，再检查没有缺失。
 
 ```python
 result = pred.predicted_labels
+assert adata.obs_names.is_unique and result.index.is_unique
+assert set(result.index) == set(adata.obs_names)
+result = result.reindex(adata.obs_names)
+assert not result[["predicted_labels", "majority_voting"]].isna().any().any()
 adata.obs["celltypist_label"] = result["predicted_labels"]
 adata.obs["celltypist_majority"] = result["majority_voting"]
 ```

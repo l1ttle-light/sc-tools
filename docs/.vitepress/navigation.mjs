@@ -60,11 +60,15 @@ export function buildSidebar(cells) {
       ]))
     ],
     '/statistics/': [group('数学与统计学基础', pages('statistics', [
-      ['', '统计问题导航'], ['design', '实验设计与独立重复'], ['counts', '计数分布与统计推断'],
-      ['geometry', '线性代数与贝叶斯推断'], ['sensitivity', '敏感性分析与置换检验']
+      ['', '统计问题导航'], ['matrix', '从一个数字到矩阵'], ['variation', '均值、方差与协方差'],
+      ['probability', '从抽样到计数分布'], ['design', '实验设计与独立重复'],
+      ['counts', '计数分布与统计推断'], ['sensitivity', '敏感性分析与置换检验'],
+      ['geometry', '从距离到矩阵分解'], ['bayes', '似然与贝叶斯更新'],
+      ['variational', '从后验到变分自编码器']
     ]))],
     '/methods/': [group('单细胞分析方法', pages('methods', [
-      ['', '从问题选择分析方法'], ['qc', '液滴识别与质量控制'], ['annotation', '降维、聚类与注释'],
+      ['', '从问题选择分析方法'], ['qc', '液滴识别与质量控制'],
+      ['normalization', '归一化与对数变换'], ['features', '高变基因与标准化'], ['annotation', '降维、聚类与注释'],
       ['comparisons', '差异表达与组成变化'], ['interpretation', '通路、通讯与轨迹']
     ]))],
     '/tools/': [

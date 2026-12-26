@@ -3,6 +3,19 @@ import { readFileSync } from 'node:fs'
 const file = new URL('../../.vitepress/theme/cells.json', import.meta.url)
 const notes = new URL('./interpretation.json', import.meta.url)
 
+const pbmcChecks = {
+  t: '第 0 群的两项交集为 770。若要求二者都检出，会排除多少只检出一项的行？',
+  'cd4-t': '第 0 群检出 CD3D 的有 989 行，同一行还检出 CD4 的只有 108 行。剩下 881 行没有检出 CD4，不能就此全部划成 CD8 T 细胞。',
+  'cd8-t': '第 3 群检出 CD8A 的 152 行中有 140 行同时检出 CD3D。其余 12 行需进一步复核 T 谱系标志和测序深度。',
+  'cytotoxic-t': '第 3 群中这两项的交集为 86。再找出同一行里有 T 谱系证据的部分；颗粒相关基因本身不能确定 T 谱系。',
+  nk: '第 5 群全部 158 行都检出 NKG7，因此交集必然等于 GNLY 的检出数 151。再叠加 T 谱系证据才能检查另一种解释。',
+  b: '第 2 群同时检出两项的有 277 行，但恰好只检出一项的还有 60 行。先回查这些行的其他 B 谱系标志和总计数。',
+  monocyte: '第 1 群的两项交集为 464。用同一批细胞复核 S100A8 与 S100A9，交集也有 462 行。这两条证据共享一个基因，不能算作独立支持。',
+  neutrophil: '第 1 群的两项交集为 462，换成 LYZ 与 S100A8 也有 464 行。先核对样本来源和其他髓系证据，不凭这对基因改名。',
+  macrophage: '第 4 群只有 14/160 行同时检出这两项。少数行的共同信号不足以给整群命名，更不能从外周血直接推断组织驻留。',
+  dendritic: '第 6 群的两项交集为 23/36。只改变一行，比例就变动约 2.8 个百分点；小群比较时应同时列出行数。'
+}
+
 export default {
   watch: [file.pathname, notes.pathname],
   paths() {
@@ -18,6 +31,7 @@ export default {
         const matches = cells.filter(c => c !== cell && c.genes.includes(gene))
         return matches.length ? ['- ' + gene + '：' + matches.map(link).join('、')] : []
       })
+      const check = pbmcChecks[cell.slug]
       const immune = cell.group === '免疫细胞'
       const neural = cell.group === '神经系统相关细胞'
       const example = ['nk', 'cytotoxic-t', 'b', 't', 'cd8-t'].includes(cell.slug)
@@ -46,6 +60,15 @@ ${mechanism}
 **常用人类基因符号**：${cell.genes.join(', ')}。
 
 ${cell.check}
+
+### 先把两个候选分开检验
+
+1. **暂时不命名。** 从本条的 ${cell.genes.slice(0,2).join('、')} 开始，逐个统计检出数。分母写成当前群中有该特征记录的细胞数。若矩阵没有这个基因，记作缺失，不记成零。
+2. **保留另一个解释。** 把 ${link(other)} 也列为对照。${shared.length ? '两份清单都包含 '+shared.join('、')+'，仅凭这些交集无法二选一。' : '两份短清单没有交集，仍不能把未列入的标志当成生物学阴性。'}
+3. **回到同一行。** 在两项都测量过的细胞中，把每一行分到“两项均检出、只检出 ${cell.genes[0]}、只检出 ${cell.genes[1]}、两项均未检出”中的一格。四格相加应回到总行数。[逐步还原四格表](../common-cell-types#four-groups)。
+4. **复核分歧。** 在每个样本内重新数共同检出，并回查下表中的其他标志。前两个基因只是演示如何比较，不能规定两者必须共存，也不能把示例比例用作命名门槛。
+
+${check ? '**[P1 公开数据对照](../common-cell-types#pbmc-pairs)**：' + check : ''}
 
 ### 与${other.name}对照
 
