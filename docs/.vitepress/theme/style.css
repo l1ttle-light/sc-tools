@@ -643,3 +643,17 @@
   .equation math { font-size: 16px; }
   .vp-doc .equation { padding-inline: 2px; gap: 5px; }
 }
+
+.vp-doc :is(.check-grid, .path-grid, .tool-grid) :is(span, strong) { overflow-wrap: anywhere; }
+.vp-doc .study-path li a { display: inline-block; }
+@media(max-width: 640px) {
+  .vp-doc table :is(th, td) { min-width: 4.5em; }
+  .vp-doc table :is(th, td):last-child { min-width: 5em; }
+  .vp-doc table :is(th, td):first-child { min-width: 5em; }
+}
+
+.vp-doc ol.bio-flow { list-style:none; padding:0; counter-reset:step; }
+.vp-doc .bio-flow li { position:relative; border-left:2px solid var(--vp-c-brand-2); margin:0 0 0 15px; padding:0 0 22px 28px; counter-increment:step; }
+.bio-flow li::before { position:absolute; content:counter(step); left:-16px; top:0; width:30px; height:30px; line-height:30px; text-align:center; background:var(--vp-c-brand-1); color:var(--vp-c-bg); border-radius:50%; }
+.vp-doc .bio-flow li:last-child { border-color:transparent; }
+.bio-flow span { display:block; padding-top:4px; }

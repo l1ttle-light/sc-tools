@@ -1,4 +1,4 @@
-# CellChat：读懂候选通讯网络
+# CellChat 候选通讯网络分析
 
 CellChat 根据已知配体与受体关系及细胞群表达推断候选通讯。这里采用 [CellChat v2 官方示例](https://github.com/jinworks/CellChat/blob/main/tutorial/CellChat-vignette.Rmd) 的对象结构。下面是接口示例，不属于 PBMC3k 默认脚本。
 
@@ -25,13 +25,13 @@ edges <- subsetCommunication(obj)
 head(edges[, c("source", "target", "ligand", "receptor", "prob", "pval")])
 ```
 
-## 每一步缩小了哪个集合？
+## 候选基因与分子对的筛选
 
 1. `createCellChat` 先把矩阵列与 `meta` 行按细胞对应，`group.by` 指明哪些细胞汇成一群。若索引不对齐，先停止，不能靠强制改行名修复。
 2. `subsetData` 用指定物种数据库限制信号相关基因。某个基因在全矩阵中存在，却不在这部分特征里，先检查基因名和数据库覆盖。
 3. `identifyOverExpressedGenes` 与 `identifyOverExpressedInteractions` 再限定候选。只存在表达、未进入候选的组合，不能称为“模型预测它的强度恰好为零”。
 4. `computeCommunProb` 生成带有方向和分子对的数组。若有 8 群、175 对，第一维取一个发送者后仍有 8×175 个位置，第二维再固定一个接收者后留下 175 个。对应[两方向手算](/algorithms/cellchat)。
-5. 过滤和汇总后才得到群间矩阵。若这时只保留群间数字，将无法复原到底哪些分子对贡献了它。下面保留原数组逐项核查。
+5. 对各分子对的结果进行过滤和汇总，得到群间通讯矩阵。汇总矩阵不保留每个分子对的贡献，复核时需使用原始数组。
 
 ## 逐列复核
 
@@ -41,7 +41,7 @@ head(edges[, c("source", "target", "ligand", "receptor", "prob", "pval")])
 
 [方法比较](/methods/interpretation) · [空间邻近的边界](/practice/spatial) · [官方仓库](https://github.com/jinworks/CellChat)
 
-## 从汇总结果回查一对细胞群
+## 群间通讯的分子对复核
 
 下面接续上面的对象，按名称取出第一组发送者与接收者。先检查分数和置换结果两张数组是否共用同一套顺序，再比较过滤前后的项数。
 

@@ -1,4 +1,10 @@
 const terms = {
+  RNA: '核糖核酸。测序读段反映捕获到的分子，不能直接代表蛋白活性',
+  DNA: '脱氧核糖核酸，储存遗传信息',
+  mRNA: '信使核糖核酸，为翻译提供模板',
+  GLM: '广义线性模型，用连接函数把响应均值和线性预测量联系起来',
+  GSEA: '基因集富集分析，考察集合成员在排序中的集中程度',
+  NB: '负二项分布，可描述方差超过均值的计数',
   UMI: '唯一分子标识符，用于区分原始分子和扩增副本',
   HVG: '高变基因，变异度相对突出的基因',
   PCA: '主成分分析，寻找解释主要变异的正交方向',
@@ -19,7 +25,7 @@ const terms = {
   BH: 'Benjamini-Hochberg 多重检验校正方法',
   IFN: '干扰素，一组参与免疫信号传递的细胞因子',
   ISG: '干扰素刺激基因',
-  DC: '树突状细胞',
+  DC: '免疫学中常指树突状细胞；皮肤发育图中也可能指真皮凝聚细胞',
   APC: '抗原提呈细胞，需结合上下文确认缩写',
   HLA: '人类白细胞抗原',
   TSS: '转录起始位点',
@@ -31,6 +37,26 @@ const terms = {
   ADT: '抗体衍生标签',
   NK: '自然杀伤细胞'
 }
+const topics = [
+  ['DNA RNA mRNA UTR', '分子与表达', '/biology/central-dogma-omics.html'],
+  ['TSS ATAC ADT UMI', '测序与读段', '/biology/sequencing-principles.html'],
+  ['QC PBMC', '质控实例', '/practice/raw-matrix-to-report.html'],
+  ['HVG', '特征选择', '/methods/features.html'],
+  ['PCA KNN', '降维与近邻', '/algorithms/pca-knn.html'],
+  ['UMAP', '图与布局', '/algorithms/umap-leiden.html'],
+  ['VAE ELBO', '变分推断', '/statistics/variational.html'],
+  ['ZINB NB', '计数模型', '/algorithms/scvi/'],
+  ['GLM LFC CPM', '计数与深度', '/statistics/regression.html'],
+  ['BH FDR', '统计检验', '/statistics/counts.html'],
+  ['GSEA', '富集分析', '/algorithms/rank-enrichment.html'],
+  ['TCR BCR MHC HLA APC', '抗原识别', '/biology/antigen-recognition-presentation.html'],
+  ['IFNAR ISGF3 ISRE IFN ISG', '干扰素信号', '/biology/interferon.html'],
+  ['DC NK', '细胞图谱', '/biology/common-cell-types.html'],
+  ['CNV', '拷贝数分析', '/tools/infercnv/']
+]
+export const entries = topics.flatMap(([keys, topic, link]) =>
+  keys.split(' ').map(key => ({ key, meaning: terms[key], topic, link }))
+)
 const pattern = new RegExp('\\b(' + Object.keys(terms).join('|') + ')\\b', 'g')
 
 export function glossary(md) {

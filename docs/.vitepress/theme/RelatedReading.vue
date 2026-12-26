@@ -18,6 +18,15 @@ const titles = computed(() => {
 })
 
 const routes = [
+  [/molecule-balance|t-cell-signal/, [
+    'biology/central-dogma-omics', 'biology/regulation', 'biology/antigen-recognition-presentation', 'biology/interferon'
+  ]],
+  [/regression|sctransform|rank-enrichment|calculus|notation/, [
+    'statistics/notation', 'statistics/calculus', 'statistics/regression', 'statistics/counts', 'algorithms/sctransform', 'algorithms/rank-enrichment'
+  ]],
+  [/worked-matrix|neighbors|trajectory/, [
+    'methods/worked-matrix', 'algorithms/pca-knn', 'algorithms/neighbors', 'algorithms/umap-leiden', 'algorithms/trajectory'
+  ]],
   [/cellchat|communication|interpretation/, [
     'biology/immunology-microenvironment', 'statistics/sensitivity', 'algorithms/cellchat',
     'tools/cellchat', 'practice/communication', 'papers/cellchat'

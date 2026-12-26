@@ -23,10 +23,14 @@ celltypist.models.models_description()
 import scanpy as sc
 import celltypist
 
-adata = sc.read_h5ad("data/processed/processed_scanpy.h5ad")
+import os
+from pathlib import Path
+
+root = Path(os.getenv("SC_OUTPUT", "."))
+adata = sc.read_h5ad(root / "data/processed/processed_scanpy.h5ad")
 ```
 
-P1 最终对象的 `X` 已按每个细胞 10,000 计数归一化并取 `log1p`，与此处输入一致。若你的 `adata.X` 是标准化矩阵或只保留高变基因，要回到更合适的表达矩阵。实践中建议保留一个用于注释的全基因对数归一化矩阵。
+P1 最终对象的 `X` 已按每个细胞 10,000 计数归一化并取 `log1p`，与此处输入一致。若 `adata.X` 已按基因标准化或仅保留高变基因，注释时应改用保留全部基因的对数归一化矩阵。
 
 <div class="doc-callout warning">
   <strong>输入矩阵要检查清楚</strong>
@@ -54,6 +58,7 @@ annotated = pred.to_adata()
 ```python
 result = pred.predicted_labels
 assert adata.obs_names.is_unique and result.index.is_unique
+assert result.index.is_unique and adata.obs_names.is_unique
 assert set(result.index) == set(adata.obs_names)
 result = result.reindex(adata.obs_names)
 assert not result[["predicted_labels", "majority_voting"]].isna().any().any()
@@ -61,7 +66,20 @@ adata.obs["celltypist_label"] = result["predicted_labels"]
 adata.obs["celltypist_majority"] = result["majority_voting"]
 ```
 
-## 和标志基因对照
+### 预测结果的索引对齐
+
+原对象顺序为 c1、c2，预测结果却先给 c2 的 B 细胞标签，再给 c1 的 T 细胞标签。按位置复制会把两行贴反。下面用模拟标签复核上一步的重排，不需要下载模型：
+
+```python
+import pandas as pd
+labels = pd.Series(["B", "T"], index=["c2", "c1"])
+print(labels.reindex(["c1", "c2"]).tolist())  # ['T', 'B']
+print(labels.reindex(["c1", "c3"]).isna().tolist())  # [False, True]
+```
+
+第二行 c3 没有预测，所以先检查名称唯一、集合一致，再按目标顺序排列，最后检查缺失。即使两个表的行数相同，这三个条件也不一定满足。
+
+## 标志基因验证
 
 ```python
 sc.pl.umap(adata, color=["leiden", "celltypist_majority"])
@@ -87,7 +105,7 @@ sc.tl.rank_genes_groups(adata, "leiden", method="wilcoxon")
   </article>
 </div>
 
-## 多数投票改了谁的标签？
+## 多数投票前后的标签一致性
 
 [多数投票](https://celltypist.readthedocs.io/en/latest/celltypist.annotate.html)把同一细分群内的逐细胞预测汇总，再赋回细胞。它不是第二个独立分类器。保留两列，按原预测标签统计改判的方向和比例。
 
@@ -105,20 +123,20 @@ print(pd.crosstab(adata.obs["leiden"], changed))
 
 举例：1,000 个细胞里只改了 20 个，整体一致率有 98%。但若这 20 个刚好是某种稀有细胞的全部候选，该类就从投票结果里消失了。优先回看改判最集中的细分群，检查同一细胞内是否有成套的谱系标志，比较不同样本能否重复。没有外部真值时，把 98% 写成“一致率”，不要写成“准确率”。
 
-## 自检问题
+## 知识要点
 
-::: details 1. CellTypist 的参考模型是否匹配你的物种和组织？
+::: details 1. 参考模型的物种与组织适用性
 核对模型说明的物种、参考组织与类型粒度；参考中缺失的状态不能凭高分确认。
 :::
 
-::: details 2. 输入矩阵是原始计数、对数归一化矩阵、标准化矩阵，还是只包含高变基因？
+::: details 2. 输入矩阵的尺度与特征覆盖
 检查生成步骤和数据层；应使用全基因、按每细胞一万计数归一化后取对数的输入。
 :::
 
-::: details 3. 多数投票标签和原始预测标签有什么区别？
+::: details 3. 多数投票与原始预测的差异
 原始标签是逐细胞预测，多数投票借助细分群平滑标签，可能掩盖稀有状态。
 :::
 
-::: details 4. 哪些细胞群需要手工复核？
+::: details 4. 人工复核的优先对象
 低置信度、跨谱系混合、单一供体特有或与标志证据冲突的群优先复核。
 :::

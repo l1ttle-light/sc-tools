@@ -2,6 +2,10 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { baseParse } from '@vue/compiler-dom'
 
+import { lessons } from '../docs/.vitepress/course.mjs'
+import { reviews } from '../docs/.vitepress/review.mjs'
+import { entries } from '../docs/.vitepress/terms.mjs'
+
 const root = 'docs/.vitepress/dist'
 const home = new URL(process.env.BASE_PATH || '/', 'https://example.org')
 const pages = new Map()
@@ -79,6 +83,28 @@ function visit(dir) {
   }
 }
 visit(root)
+const destination = path => join(root, path, path.endsWith('/') ? 'index.html' : '')
+const course = new Set(lessons.map(l => l.path))
+if (course.size !== lessons.length || Object.keys(reviews).some(path => !course.has(path))) {
+  errors.push('inconsistent course and review list')
+}
+for (const { path } of lessons) {
+  const quiz = reviews[path]
+  const file = destination(path)
+  if (!quiz?.[1][quiz[2]] || !quiz[3] || !pages.has(file) ||
+      !readFileSync(file, 'utf8').includes('aria-label="课后自测"')) errors.push([file, 'missing lesson or quiz'])
+}
+for (const { key, meaning, link } of entries) {
+  if (!meaning || !pages.has(destination(link)) || !pages.get(destination('/references/'))?.has('term-'+key)) {
+    errors.push([key, 'missing definition or target'])
+  }
+}
+const cells = JSON.parse(readFileSync('docs/.vitepress/theme/cells.json', 'utf8'))
+for (const c of cells) {
+  if (!c.mouse?.length || !c.level || !c.aliases?.length || !cells.some(x => x.slug === c.related)) {
+    errors.push([c.slug, 'incomplete atlas entry'])
+  }
+}
 for (const { file, value, dest, anchor, cited } of refs) {
   if (!existsSync(dest)) errors.push([file, value, 'missing file'])
   else if (anchor && !pages.get(dest)?.has(anchor)) errors.push([file, value, 'missing anchor'])

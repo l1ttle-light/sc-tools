@@ -1,8 +1,8 @@
-# 经验与排坑
+# 常见误差与结果复核
 
-两次分析读入同一份数据，最后相差一个细胞。先不要调聚类参数，回到最后一次行数相同的位置。下面用一个只差等号的例子，从症状定位到具体条形码。
+相同输入产生不同的细胞保留数时，逐步比较两次分析的细胞索引和过滤标记，以定位首次出现差异的步骤。
 
-## 哪个细胞在何处消失了？
+## 过滤步骤与细胞保留情况
 
 对照本站 [Scanpy 的筛选条件](./qc-preprocessing)和 [Seurat 的筛选条件](../seurat/pbmc-workflow)。为单独观察不等号的作用，假设两边使用**同一份**基因检出数和线粒体比例，不引入别的过滤差异。
 
@@ -45,7 +45,7 @@ assert qc.index[first != second].tolist() == ["b"]
   </article>
   <article>
     <strong>忽略批次</strong>
-    <span>如果 UMAP 主要按样本分开，先别急着解释细胞类型，回头看批次和实验设计。</span>
+    <span>若 UMAP 主要按样本分离，需在细胞类型注释前核对批次、样本组成和实验设计。</span>
   </article>
   <article>
     <strong>只看 UMAP</strong>
@@ -74,7 +74,7 @@ adata.uns["analysis_notes"] = {
 adata.write_h5ad("results/pbmc_scanpy_processed.h5ad")
 ```
 
-## 做结果汇报时要说清楚
+## 分析报告的必要信息
 
 <div class="flow-strip">
   <span>数据来源和样本数</span>
@@ -87,7 +87,7 @@ adata.write_h5ad("results/pbmc_scanpy_processed.h5ad")
   <span>细胞注释证据</span>
 </div>
 
-## 定位第一次分歧：两次分析的 UMAP 看起来不同
+## UMAP 结果差异的逐步定位
 
 按数据流顺序比较。第一次不一致的位置通常比最后一张图更容易定位原因。
 
@@ -101,6 +101,6 @@ adata.write_h5ad("results/pbmc_scanpy_processed.h5ad")
 
 若邻居图完全相同、只有布局转了个角度，就不应据此重做注释。反过来，即使两张图外轮廓相似，也可能有大量细胞换了近邻。见 [P1 的近邻重叠实测](/algorithms/pca-knn#neighbor-overlap)。
 
-## 何时查官方文档
+## 接口版本与官方文档核对
 
-当你开始调整参数、改数据结构或接入新函数时，优先查官方 API 和教程。博客适合补经验，但版本差异很常见，尤其是 AnnData、Scanpy 和 scverse 生态的对象结构。
+调整参数、修改数据结构或调用新函数前，核对相应版本的官方 API 和教程。第三方经验需结合软件版本和输入对象验证。

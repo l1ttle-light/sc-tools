@@ -5,21 +5,23 @@ aside: false
 outline: false
 prev: false
 next: false
-description: 从基因表达、测序和计数矩阵出发，学习单细胞分析方法，用公开数据练习细胞注释、样本比较与空间分析。
+description: 单细胞测序原理、表达矩阵分析、细胞类型注释、统计推断与研究案例。
 ---
 
 <script setup>
+import { stages } from './.vitepress/course.mjs'
+import StudyRoute from './.vitepress/theme/StudyRoute.vue'
 import ReadingShelf from './.vitepress/theme/ReadingShelf.vue'
 </script>
 
 # 单细胞研究笔记
 
 <div class="study-intro">
-  <p>从基因表达与测序原理，到数据分析与论文复现。</p>
-  <p>一份组织里有哪些细胞？它们在不同条件下如何变化？在组织中又是怎样分布的？</p>
+  <p>单细胞测序原理、分析方法与研究实例</p>
+  <p>核心内容包括细胞类型鉴定、条件间表达差异、细胞组成及空间分布分析。</p>
   <div class="study-actions">
-    <a :href="$docPath('/biology/')">先读生物学知识<span class="vpi-arrow-right" aria-hidden="true"></span></a>
-    <a :href="$docPath('/practice/raw-matrix-to-report.html')">查看实战模板<span class="vpi-arrow-right" aria-hidden="true"></span></a>
+    <a :href="$docPath('/biology/')">生物学知识<span class="vpi-arrow-right" aria-hidden="true"></span></a>
+    <a :href="$docPath('/practice/raw-matrix-to-report.html')">实战分析模板<span class="vpi-arrow-right" aria-hidden="true"></span></a>
   </div>
 </div>
 
@@ -28,29 +30,29 @@ import ReadingShelf from './.vitepress/theme/ReadingShelf.vue'
 
 ## 学习路线 {#系统学习}
 
-1. **从基因表达认识细胞**
+1. **基因表达与细胞功能**
 
-   同一个体的细胞大多拥有相同的基因。为什么它们表达不同的基因，承担不同的功能？
+   同一个体的多数体细胞具有相近的基因组。基因表达调控是细胞类型和功能差异的重要基础。
 
-   [中心法则与组学](/biology/central-dogma-omics) [基因调控](/biology/regulation) [免疫系统与微环境](/biology/immunology-microenvironment)
+   <a v-for="lesson in stages[0]" :key="lesson.path" :href="$docPath(lesson.link)">{{ lesson.text }}</a>
 
-2. **<span id="从第一格计数开始"></span>从测序读段到计数矩阵**
+2. **<span id="从第一格计数开始"></span>表达矩阵构建与质量控制**
 
-   从一条测序记录追溯到一个细胞和一个基因，再看这些记录如何汇总成表、怎样检查质量。
+   根据细胞条形码和基因注释归属读段，按分子标识去重，构建计数矩阵并评估数据质量。
 
-   [测序原理](/biology/sequencing-principles#count-example) [表达矩阵](/statistics/matrix) [数据读写](/tools/anndata/object-structure-io) [质量控制](/methods/qc)
+   <a v-for="lesson in stages[1]" :key="lesson.path" :href="$docPath(lesson.link)">{{ lesson.text }}</a>
 
-3. **从表达差异到细胞类型**
+3. **表达特征分析与细胞类型注释**
 
-   先考虑测序深度的影响，再按表达相似性分群，最后用多种标志基因核对细胞身份。
+   校正测序深度差异，根据表达相似性聚类，结合标志基因和组织来源鉴定细胞类型。
 
-   [归一化](/methods/normalization) [高变基因](/methods/features) [降维与近邻](/algorithms/pca-knn) [聚类与可视化](/algorithms/umap-leiden) [细胞注释](/methods/annotation)
+   <a v-for="lesson in stages[2]" :key="lesson.path" :href="$docPath(lesson.link)">{{ lesson.text }}</a>
 
-4. **从样本比较到研究结论**
+4. **样本比较与统计推断**
 
-   先区分细胞内的表达变化和细胞占比的变化，再看差异能否在不同样本中重现。
+   分别估计细胞类型内的表达差异和细胞比例变化，评估结果在独立样本间的一致性。
 
-   [实验设计](/statistics/design) [差异表达与组成](/methods/comparisons) [稳健性检验](/statistics/sensitivity) [文献精读](/papers/)
+   <a v-for="lesson in stages[3]" :key="lesson.path" :href="$docPath(lesson.link)">{{ lesson.text }}</a>
 
 </div>
 <aside class="study-side" aria-label="速查与阅读记录">
@@ -61,6 +63,7 @@ import ReadingShelf from './.vitepress/theme/ReadingShelf.vue'
     <a :href="$docPath('/references/')">中英文术语对照<span class="vpi-chevron-right" aria-hidden="true"></span></a>
     <a :href="$docPath('/references/#核心论文与引用导出')">核心论文与引用导出<span class="vpi-chevron-right" aria-hidden="true"></span></a>
   </nav>
+  <StudyRoute summary />
   <ReadingShelf />
   <nav class="study-tools" aria-label="工具教程">
     <h2>工具教程</h2>
@@ -76,16 +79,16 @@ import ReadingShelf from './.vitepress/theme/ReadingShelf.vue'
 </aside>
 </div>
 
-## 按研究问题找案例 {#按研究问题出发}
+## 研究案例 {#按研究问题出发}
 
 <div class="study-cases">
   <article id="首页这张图-怎样读出一个结论">
     <a :href="$docPath('/practice/raw-matrix-to-report.html')">
       <img :src="$docPath('/cases/umap_leiden.png')" alt="外周血细胞按表达相似性分成八群" width="1081" height="773" loading="lazy">
       <small>细胞注释 · 外周血单细胞测序</small>
-      <strong>图上的一个群就是一种细胞吗？</strong>
+      <strong>聚类结果与细胞类型鉴定</strong>
     </a>
-    <p>从一张分群图回到原始计数，检查多个标志是否出现在同一个细胞里。</p>
+    <p>利用原始计数核对同一条形码内多个标志基因的联合检出情况。</p>
     <a :href="$docPath('/practice/raw-matrix-to-report.html#joint-detection')">核对标志组合</a>
     <a :href="$docPath('/tools/celltypist/annotation-workflow.html')">复核自动注释</a>
   </article>
@@ -93,9 +96,9 @@ import ReadingShelf from './.vitepress/theme/ReadingShelf.vue'
     <a :href="$docPath('/practice/paired.html')">
       <img :src="$docPath('/cases/paired.png')" alt="三种基因在八名供体中的配对表达变化" width="1500" height="640" loading="lazy">
       <small>差异表达 · 八名供体的配对样本</small>
-      <strong>每位供体的变化方向都相同吗？</strong>
+      <strong>供体内表达变化与效应稳定性</strong>
     </a>
-    <p>沿着每条连线比较同一人的两份样本，再看去掉一位供体会不会改变结论。</p>
+    <p>计算每位供体的配对差异，逐一剔除供体并重新估计条件效应。</p>
     <a :href="$docPath('/practice/sensitivity.html')">逐一移除供体</a>
     <a :href="$docPath('/papers/kang.html')">对照原论文</a>
   </article>
@@ -103,9 +106,9 @@ import ReadingShelf from './.vitepress/theme/ReadingShelf.vue'
     <a :href="$docPath('/practice/spatial.html')">
       <img :src="$docPath('/cases/field.png')" alt="乳腺肿瘤组织成像视野中不同细胞的位置" width="1360" height="850" loading="lazy">
       <small>空间分析 · 肿瘤组织成像</small>
-      <strong>两类细胞是否经常相邻？</strong>
+      <strong>空间邻接与随机置换检验</strong>
     </a>
-    <p>先统计各类细胞的数量，再固定位置、打乱标签，比较实际和随机的相邻次数。</p>
+    <p>固定细胞位置和各类型数量，随机置换标签，比较观测与随机邻接频率。</p>
     <a :href="$docPath('/practice/tumor.html')">查看组织视野</a>
     <a :href="$docPath('/tools/squidpy/spatial-neighborhood.html')">空间分析教程</a>
   </article>

@@ -1,6 +1,6 @@
-# P2 · 八名供体的配对差异表达
+# P2 · 八名供体的配对差异表达分析
 
-**问题：**在同一位供体内，干扰素 β 条件与对照的 CD14 阳性单核细胞是否呈现一致的表达变化？
+本例按供体配对，比较干扰素 β 处理与对照条件下 CD14 阳性单核细胞的基因表达，并评估各供体内变化方向的一致性。
 
 使用 [Kang 等人的研究](https://www.nature.com/articles/nbt.4042) 在 Bioconductor 发布的 [EH2259](https://bioconductor.org/packages/release/bioc/vignettes/muscat/inst/doc/analysis.html)。这是一项基于公开注释的二次分析，不重新判别供体或重做原论文的全部预处理。
 
@@ -10,11 +10,11 @@
 Rscript --vanilla scripts/07_kang.R
 ```
 
-### 先在纸上把四个细胞压成两列
+### 四个细胞的分组计数汇总
 
 假设同一位供体、同一种细胞有两个对照和两个处理细胞。一个基因的计数依次为 1、2、4、6。对照列填 1+2=3，处理列填 4+6=10。这里只做求和，不先取对数。现在新表只有一对列，仍然只代表一位供体，暂时不能从 10/3 就判断总体效应。
 
-### 再按脚本顺序回到公开数据
+### 公开数据的筛选与建模
 
 1. 从原始 29,065 个条目中，保留 `multiplets` 标为单细胞且供体、细胞类别非空的条目。先写出各类型数量表，再限定 CD14 阳性单核细胞。这样可回查某一群少是从哪一步开始的。
 2. `interaction(a$ind, a$stim)` 把供体和条件连成分组键。只按供体分会把两种条件混在一起；只按条件分会丢失配对。按组合分得到 16 列，每列包含 126 至 779 个细胞。
@@ -22,7 +22,7 @@ Rscript --vanilla scripts/07_kang.R
 4. `~ donor + condition` 为每个人留一个基线，再用同一个条件系数描述整体方向。8 人、16 列，满秩时有 1 个截距、7 个供体对比、1 个条件对比，设计矩阵剩余自由度为 16−9=7。见[设计矩阵手算](../statistics/design)。
 5. edgeR 对低表达基因过滤后重新计算有效文库大小，估计离散度并检验 `conditionstim` 系数。最后对全部 5,125 个通过表达过滤的基因一起校正，才选出下表的例子。不能只对选出的五项重新校正。
 
-### 先读配对图，不看显著性
+### 配对图中的变化方向
 
 ![八位供体在两种条件下的配对表达，每条线是一位供体](/cases/paired.png)
 
@@ -38,20 +38,20 @@ Rscript --vanilla scripts/07_kang.R
 
 [逐位去掉供体后重算这五个基因](./sensitivity) · [理解干扰素信号和标志变化](/biology/interferon)
 
-## 读出效应量，不把它当作每人的倍数
+## 模型效应量与个体变化的区别
 
 P2 输出的 `logFC` 是模型在对数尺度的条件对比。换回倍数时用 `2^logFC`。例如 CD14 的 −2.476 对应约 0.180 倍，即在模型尺度上相对对照低约 82%。这既不是少了 82% 的单核细胞，也不是八个人各自都恰好下降 82%。
 
 ISG15 的 +7.667 对应约 203 倍。这个数会受对照基线很低的影响，不能只按倍数决定哪个基因最重要。先看八条配对线的绝对起点、方向和离散程度，再看校正值与[逐位剔除结果](./sensitivity)。
 
-### 从汇总表回查方向
+### 汇总计数的方向验证
 
 ```r
 library(edgeR)
-y <- readRDS("results/kang/pseudobulk.rds")
-m <- read.csv("results/kang/samples.csv", row.names = 1)
+y <- readRDS(file.path(Sys.getenv("SC_OUTPUT", "."), "results/kang/pseudobulk.rds"))
+m <- read.csv(file.path(Sys.getenv("SC_OUTPUT", "."), "results/kang/samples.csv"), row.names = 1)
 stopifnot(identical(colnames(y), rownames(m)))
-y <- y[rownames(read.csv("results/kang/cd14_de.csv", row.names = 1)), ]
+y <- y[rownames(read.csv(file.path(Sys.getenv("SC_OUTPUT", "."), "results/kang/cd14_de.csv"), row.names = 1)), ]
 z <- cpm(calcNormFactors(DGEList(y)), log = TRUE)
 pair <- function(g) {
   v <- tapply(z[g, ], list(m$donor, m$condition), mean)
@@ -65,7 +65,7 @@ sapply(c("ISG15", "MX1", "CD14"), pair)
 
 配对图使用的是带先验计数的对数每百万计数，便于展示低表达值；模型检验使用的是计数、偏移和离散度。两套量回答相近但不相同的问题，所以逐人的图上差值取平均不必等于回归系数。
 
-## 可以怎样表述
+## 结果报告示例
 
 在本组供体与既有注释下，CD14 阳性单核细胞显示一致的干扰素应答转录变化。不能把 CD14 表达下降解释为该类细胞绝对数量减少；也不能从这一批样本推断所有人群。若用 CD14 表达重新筛选处理组，还可能引入条件相关的选择偏差。
 

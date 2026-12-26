@@ -4,13 +4,13 @@
 
 | 项目 | 研究问题 | 数据与方法 |
 |---|---|---|
-| [P1 · 质控与注释](./raw-matrix-to-report) | 聚类能否直接当作细胞类型？ | PBMC3k，Scanpy 与 scDblFinder |
-| [P2 · 配对差异表达](./paired) | 同一供体的单核细胞如何变化？ | Kang，按样本汇总与 edgeR |
-| [P3 · 整合对照](./integration) | 供体混合和保留生物差异能否兼顾？ | 同一子集，PCA、Harmony、scVI |
-| [P4 · 肿瘤微环境](./tumor) | 细胞比例能代表组织全貌吗？ | 乳腺肿瘤成像质谱，细胞组成 |
-| [P5 · 空间邻域](./spatial) | 观察到的相邻是否超出随机期望？ | 成像视野与 Visium 切片，置换及空间相关 |
-| [P6 · 逐供体重算](./sensitivity) | 少一对样本会改变结论吗？ | Kang，固定基因集合的八次配对重算 |
-| [P7 · 通讯网络](./communication) | 置换次数为什么影响网络边数？ | Kang 对照样本，CellChat 与置换检验 |
+| [P1 · 质控与注释](./raw-matrix-to-report) | 图聚类与细胞类型鉴定 | PBMC3k，Scanpy 与 scDblFinder |
+| [P2 · 配对差异表达](./paired) | 供体内的单核细胞表达差异 | Kang，按样本汇总与 edgeR |
+| [P3 · 整合对照](./integration) | 批次混合与生物学信号保留 | 同一子集，PCA、Harmony、scVI |
+| [P4 · 肿瘤微环境](./tumor) | 成像视野中的细胞组成与密度 | 乳腺肿瘤成像质谱，细胞组成 |
+| [P5 · 空间邻域](./spatial) | 空间邻接的随机参照 | 成像视野与 Visium 切片，置换及空间相关 |
+| [P6 · 逐供体重算](./sensitivity) | 效应估计的样本敏感性 | Kang，固定基因集合的八次配对重算 |
+| [P7 · 通讯网络](./communication) | 置换次数对网络边数的影响 | Kang 对照样本，CellChat 与置换检验 |
 
 ## 运行环境
 
@@ -32,12 +32,12 @@ python scripts/10_visium.py
 
 ## 两条复算路线
 
-- **应答是否稳定**：[干扰素信号](/biology/interferon) → [P2 配对分析](./paired) → [P6 逐供体重算](./sensitivity)。从原始配对方向读到重新拟合后的效应。
-- **网络能否验证机制**：[CellChat 论文](/papers/cellchat) → [算法拆解](/algorithms/cellchat) → [P7 单样本网络](./communication)。从数据库候选读到置换阈值。
+- **干扰素应答的稳定性**：[干扰素信号](/biology/interferon) → [P2 配对分析](./paired) → [P6 逐供体重算](./sensitivity)。比较完整模型与逐供体剔除后的效应估计。
+- **通讯网络的推断范围**：[CellChat 论文](/papers/cellchat) → [算法拆解](/algorithms/cellchat) → [P7 单样本网络](./communication)。核对候选分子对与置换检验阈值。
 
 完成 P2 并安装 P7 的额外依赖后运行 `Rscript --vanilla scripts/11_cellchat.R`。P6、P7 都已完成时，可用 `Rscript --vanilla scripts/13_case_tables.R` 导出两个交互图的汇总数据。
 
-## 七个案例之间，哪些结果能接着用？
+## 案例间的数据依赖关系
 
 | 路线 | 固定什么 | 改变什么 | 对照文件或结果 |
 | --- | --- | --- | --- |
@@ -47,4 +47,4 @@ python scripts/10_visium.py
 | [P4](./tumor) 与 [P5](./spatial) | 同一成像视野 | 统计分母和邻居数 | 细胞占比、空间结构 |
 | [P7](./communication) | 同一输入与候选库 | 置换次数 | 非零得分和通过条目 |
 
-P4 到 P5 沿用同一个成像视野，从细胞计数转到有方向的相邻关系。P5 后半的小鼠脑切片则是另一份数据，不能把点位对应到前面的单细胞。P2 到 P6 则需要保留同一套汇总计数与样本表。复算前先明确是要重建上游输入，还是只改变一项设置。
+P4 的细胞计数与 P5 前半部分的有向邻接分析使用同一成像视野。P5 后半部分使用另一份小鼠脑切片数据，其点位与前述单细胞没有一一对应关系。P6 复用 P2 的汇总计数和样本表，以便比较逐一剔除供体前后的效应估计。

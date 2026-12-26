@@ -31,7 +31,16 @@ def ensure_dirs() -> None:
 
 def load_params() -> dict[str, Any]:
     with (ROOT / "config" / "parameters.yaml").open("r", encoding="utf-8") as handle:
-        return yaml.safe_load(handle)
+        params = yaml.safe_load(handle)
+    if params["clustering"]["method"] != "leiden":
+        raise ValueError("Only clustering.method=leiden is supported by the P1 report.")
+    if "output_prefix" in params["dataset"]:
+        raise ValueError("Use SC_OUTPUT to select the output directory instead of dataset.output_prefix.")
+    if params["normalization"].get("log1p", True) is not True or params["hvg"]["flavor"] != "seurat":
+        raise ValueError("P1 requires log1p=true and hvg.flavor=seurat; other inputs require a separate pipeline.")
+    if params["neighbors"]["n_pcs"] > params["pca"]["n_comps"]:
+        raise ValueError("neighbors.n_pcs cannot exceed pca.n_comps.")
+    return params
 
 
 def write_json(path: Path, payload: dict[str, Any]) -> None:

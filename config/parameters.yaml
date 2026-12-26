@@ -2,7 +2,6 @@ dataset:
   # "scanpy_pbmc3k" downloads/loads Scanpy's public PBMC3k example dataset.
   # Use "tenx_mtx" with config/samples.tsv for real 10x matrix directories.
   source: scanpy_pbmc3k
-  output_prefix: pbmc3k
 
 qc:
   min_genes: 200

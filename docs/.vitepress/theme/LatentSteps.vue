@@ -23,8 +23,9 @@ const n = x => +x.toFixed(4)
       <div class="split"><span :style="{width:r*100+'%'}"></span></div>
       <ol aria-live="polite">
         <li>等距离起点：两个簇各占 0.5。</li>
-        <li>权重修正：簇一 {{ n(r) }}，簇二 {{ n(1-r) }}。</li>
-        <li>假设局部偏移分别为 2/(2+λ) 和 0，加权扣除 {{ n(2*r/(2+offset)) }}。</li>
+        <li>未归一化权重：(5/6) 的 θ 次方 ≈ {{ n((5/6)**theta) }}，(5/4) 的 θ 次方 ≈ {{ n((5/4)**theta) }}。</li>
+        <li>各自除以两项之和：簇一 {{ n(r) }}，簇二 {{ n(1-r) }}。</li>
+        <li>假设局部偏移分别为 2/(2+λ) 和 0，第一项 ≈ {{ n(2/(2+offset)) }}。加权扣除 {{ n(2*r/(2+offset)) }}。</li>
         <li>原坐标 4，校正后 {{ n(4-2*r/(2+offset)) }}。</li>
       </ol>
       <figcaption>单步教学模型。固定两个局部回归样本，仅改变测试点的归属和收缩程度。没有运行完整 Harmony 迭代。</figcaption>
@@ -37,7 +38,8 @@ const n = x => +x.toFixed(4)
       <ol aria-live="polite">
         <li>编码器给出的假设分布：均值 1，标准差 0.5。</li>
         <li>抽样坐标 z = 1 + 0.5 × ({{ epsilon }}) = {{ n(z) }}。</li>
-        <li>解码得分：({{ n(z+batch) }}, 0)。转成比例后为 ({{ n(rho) }}, {{ n(1-rho) }})。</li>
+        <li>解码得分：({{ n(z+batch) }}, 0)。取指数得到 {{ n(Math.exp(z+batch)) }} 和 1。</li>
+        <li>分母为两数之和 {{ n(1+Math.exp(z+batch)) }}，转成比例后为 ({{ n(rho) }}, {{ n(1-rho) }})。</li>
         <li>总数 100，两个基因的计数均值为 {{ n(100*rho) }} 和 {{ n(100*(1-rho)) }}。</li>
       </ol>
       <div class="split"><span :style="{width:rho*100+'%'}"></span></div>

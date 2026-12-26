@@ -1,12 +1,18 @@
 # 对象结构与读写
 
-AnnData 可以理解为一个“矩阵 + 两张表 + 若干结果仓库”。如果把单细胞项目看成数据库，AnnData 就是最常用的数据表结构。
+AnnData 将表达矩阵 `X`、细胞注释表 `obs`、基因注释表 `var` 和分析结果组织在同一对象中。细胞和基因索引决定各数据层的对应关系。
 
-## 从一个问题决定打开哪一层
+## 细胞筛选与基因计数汇总
 
 用[三细胞例子](../scanpy/setup-anndata)中的 `toy`。先把 `toy.obs["group"] = ["A", "A", "B"]` 这三个标签写进去，再回答“第一组的基因 C 总共检出了多少计数”。
 
 ```python
+import anndata as ad
+import numpy as np
+
+toy = ad.AnnData(np.array([[10,20,70], [20,40,140], [50,30,20]]))
+toy.obs_names = ["c1","c2","c3"]
+toy.var_names = ["A","B","C"]
 toy.obs["group"] = ["A", "A", "B"]
 which = toy.obs["group"] == "A"
 print(which.tolist())                # [True, True, False]
@@ -56,17 +62,21 @@ print(part.obs_names.tolist())       # ['c1', 'c2']
   </article>
 </div>
 
-## 最小读写代码
+## 最小读写示例
+
+这段从独立的 10x 基因表达目录开始。先在项目根目录下准备 `data/raw/pbmc3k/filtered_feature_bc_matrix/`，确认里面有 `matrix.mtx.gz`、`features.tsv.gz` 和 `barcodes.tsv.gz`。如果是旧版未压缩的三件套，改用实际包含 `genes.tsv` 的目录。[实战 P1](/practice/raw-matrix-to-report) 默认直接读取公开的 PBMC3k 对象，不生成这个文件夹。
 
 ```python
 import scanpy as sc
 
-adata = sc.read_10x_mtx("data/raw/sample_01/filtered_feature_bc_matrix")
+adata = sc.read_10x_mtx("data/raw/pbmc3k/filtered_feature_bc_matrix")
 adata.var_names_make_unique()
 
 adata.layers["counts"] = adata.X.copy()
 adata.obs["sample_id"] = "sample_01"
 
+from pathlib import Path
+Path("data/processed").mkdir(parents=True, exist_ok=True)
 adata.write_h5ad("data/processed/sample_01_raw_counts.h5ad")
 adata = sc.read_h5ad("data/processed/sample_01_raw_counts.h5ad")
 ```
@@ -76,20 +86,25 @@ adata = sc.read_h5ad("data/processed/sample_01_raw_counts.h5ad")
 下面使用[实战 P1](/practice/raw-matrix-to-report) 已计算质控指标与高变基因的对象，不能直接接在上方的读取步骤之后。
 
 ```python
-adata = sc.read_h5ad("data/processed/processed_scanpy.h5ad")
+import os
+from pathlib import Path
+import scanpy as sc
+
+root = Path(os.getenv("SC_OUTPUT", "."))
+adata = sc.read_h5ad(root / "data/processed/processed_scanpy.h5ad")
 filtered = adata[adata.obs["pct_counts_mt"] < 10, adata.var["highly_variable"]].copy()
 ```
 
 AnnData 支持类似 pandas/numpy 的切片。实践中推荐在过滤后显式 `.copy()`，避免 view/copy 语义导致后续赋值出现警告或难以追踪。
 
-## raw 和 layers 怎么选
+## raw 与 layers 的适用范围
 
 <div class="doc-callout warning">
-  <strong>raw 不是万能保险箱</strong>
-  <p><code>adata.raw</code> 适合保存一个用于绘图或标志基因展示的快照，但不如 <code>layers</code> 灵活。需要长期追踪计数矩阵、归一化矩阵和标准化矩阵时，优先用 layers 并写清楚命名规则。</p>
+  <strong>raw 的保存范围与 layers 的维度约束</strong>
+  <p><code>adata.raw</code> 保存赋值时的表达矩阵和变量注释，不保证其中存放的是原始计数。<code>layers</code> 可保存多个与当前 <code>X</code> 维度一致的矩阵，应分别标明各矩阵的处理步骤。</p>
 </div>
 
-## 和 Seurat 互转
+## AnnData 与 Seurat 的转换
 
 Python 与 R 生态互转常用 `.h5ad`、`.h5seurat`、`.h5` 或 loom 等格式。真实项目中要特别检查：
 
@@ -99,9 +114,9 @@ Python 与 R 生态互转常用 `.h5ad`、`.h5seurat`、`.h5` 或 loom 等格式
 4. 细胞群/细胞类型元数据是否保留。
 5. UMAP/PCA 坐标是否被正确映射。
 
-## 切片实验：为什么删了基因还能画出来？
+## 基因切片对 raw 数据的影响
 
-假设三列依次是 A、B、C，先备份再只保留 A、C。行切片会同步筛选细胞，列切片对 `layers` 和 `raw` 的作用却不一样。先猜下面三个形状，再执行这段独立示例。[AnnData 的 raw 约定](https://anndata.scverse.org/en/stable/generated/anndata.AnnData.raw.html)
+假设三个基因列依次为 A、B、C。设置 `raw` 后，仅保留 A 和 C 两列。按细胞筛选时，`X`、`layers` 和 `raw` 的行同步变化；按基因筛选时，`X` 与 `layers` 的列同步变化，`raw` 仍保留原有基因。以下示例比较三者的维度。参见 [AnnData 的 raw 约定](https://anndata.scverse.org/en/stable/generated/anndata.AnnData.raw.html)
 
 ```python
 import anndata as ad
@@ -119,20 +134,20 @@ print(sub.raw[:, "B"].X)
 
 结果是 `(1, 2), (1, 2), (1, 3)`。B 在第二个细胞的原计数是 5，快照里却是 `log(6) ≈ 1.792`。这次只为展示切片而取对数，没有做文库归一化。由此可见，**能找到 B 和能找回 B 的原始计数是两件事**。若后续要按样本汇总全基因计数，要在截列前保留完整对象；把子集的 `counts` 改个名字并不能补回 B。
 
-## 自检问题
+## 知识要点
 
-::: details 1. `adata.obs` 和 `adata.var` 分别对应矩阵的哪个维度？
+::: details 1. obs 和 var 的索引方向
 分别是细胞和基因，均与主矩阵相应轴对齐。
 :::
 
-::: details 2. 为什么 scvi-tools 这类模型通常需要原始计数？
+::: details 2. 计数模型对输入数据的要求
 模型的计数分布是为未经过对数转换的观测设计的。
 :::
 
-::: details 3. `obsm["X_umap"]` 和 `uns["rank_genes_groups"]` 分别是什么类型的结果？
+::: details 3. obsm 中的坐标与 uns 中的统计结果
 前者通常为细胞坐标数组，后者是含排名和统计量的结构化结果。
 :::
 
-::: details 4. 什么时候该用 `.copy()`？
+::: details 4. 切片复制的适用场景
 准备独立修改切片时显式复制，避免误解视图与原对象的关系。
 :::

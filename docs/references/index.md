@@ -2,16 +2,11 @@
 
 ## 常用术语
 
-| 缩写 | 中文 | 延伸 |
-|---|---|---|
-| UMI | 唯一分子标识符 | [测序原理](/biology/sequencing-principles) |
-| QC / HVG | 质量控制 / 高变基因 | [案例 P1](/practice/raw-matrix-to-report) |
-| PCA / UMAP | 主成分分析 / 统一流形逼近与投影 | [降维原理](/algorithms/) |
-| FDR | 错误发现率 | [统计推断](/statistics/counts) |
-| VAE / ELBO | 变分自编码器 / 证据下界 | [scVI](/algorithms/scvi/) |
-| BCR / TCR | B 细胞受体 / T 细胞受体 | [抗原识别](/biology/antigen-recognition-presentation) |
-| ISGF3 / ISRE | 干扰素刺激基因因子 3 / 干扰素刺激应答元件 | [干扰素信号](/biology/interferon) |
-| BH | Benjamini-Hochberg 多重检验校正 | [阈值和稳定性](/statistics/sensitivity) |
+<script setup>
+import TermList from '../.vitepress/theme/TermList.vue'
+</script>
+
+<TermList />
 
 ## 中英文对照：容易混用的词
 
